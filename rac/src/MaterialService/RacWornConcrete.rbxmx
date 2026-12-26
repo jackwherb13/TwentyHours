@@ -1,0 +1,10 @@
+<roblox version="4">
+  <Item class="MaterialVariant" referent="RBX_RacWornConcrete">
+    <Properties>
+      <string name="Name">RacWornConcrete</string>
+      <token name="BaseMaterial">816</token>
+      <token name="MaterialPattern">1</token>
+      <float name="StudsPerTile">12</float>
+    </Properties>
+  </Item>
+</roblox>

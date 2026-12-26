@@ -1,0 +1,1886 @@
+<roblox version="4">
+  <Item class="Folder" referent="RBX_RacSurfaceDecalsRoot">
+    <Properties><string name="Name">RacSurfaceDecals</string></Properties>
+    <Item class="Folder" referent="RBX_Area_VolleyballGym">
+      <Properties><string name="Name">VolleyballGym</string></Properties>
+      <Item class="Part" referent="RBX_P_VbGymWall_01">
+        <Properties>
+          <string name="Name">VbGymWall_01</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>-13.9990</X><Y>1.5000</Y><Z>130.5425</Z>
+            <R00>0.998863</R00><R01>0.000000</R01><R02>-0.047680</R02>
+            <R10>-0.000000</R10><R11>1.000000</R11><R12>0.000000</R12>
+            <R20>0.047680</R20><R21>0.000000</R21><R22>0.998863</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>3.40</X><Y>2.80</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_VbGymWall_01">
+          <Properties>
+            <string name="Name">VbGymWall_01_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://6217156141</url></Content>
+            <float name="Transparency">0.31</float>
+            <Color3 name="Color3"><R>0.7647</R><G>0.7451</G><B>0.7137</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_VbGymWall_02">
+        <Properties>
+          <string name="Name">VbGymWall_02</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>2.0010</X><Y>1.0000</Y><Z>131.1266</Z>
+            <R00>0.998733</R00><R01>0.000000</R01><R02>-0.050330</R02>
+            <R10>-0.000000</R10><R11>1.000000</R11><R12>0.000000</R12>
+            <R20>0.050330</R20><R21>0.000000</R21><R22>0.998733</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.60</X><Y>1.80</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_VbGymWall_02">
+          <Properties>
+            <string name="Name">VbGymWall_02_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://2906386414</url></Content>
+            <float name="Transparency">0.33</float>
+            <Color3 name="Color3"><R>0.6863</R><G>0.6667</G><B>0.6471</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_VbGymWall_03">
+        <Properties>
+          <string name="Name">VbGymWall_03</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>18.0010</X><Y>1.6000</Y><Z>132.0700</Z>
+            <R00>0.998863</R00><R01>0.000000</R01><R02>-0.047680</R02>
+            <R10>-0.000000</R10><R11>1.000000</R11><R12>0.000000</R12>
+            <R20>0.047680</R20><R21>0.000000</R21><R22>0.998863</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.40</X><Y>2.00</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_VbGymWall_03">
+          <Properties>
+            <string name="Name">VbGymWall_03_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://2906381097</url></Content>
+            <float name="Transparency">0.32</float>
+            <Color3 name="Color3"><R>0.7647</R><G>0.7451</G><B>0.7137</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_VbGymWall_04">
+        <Properties>
+          <string name="Name">VbGymWall_04</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>44.0010</X><Y>1.4000</Y><Z>133.3111</Z>
+            <R00>0.998863</R00><R01>0.000000</R01><R02>-0.047680</R02>
+            <R10>-0.000000</R10><R11>1.000000</R11><R12>0.000000</R12>
+            <R20>0.047680</R20><R21>0.000000</R21><R22>0.998863</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>3.20</X><Y>2.60</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_VbGymWall_04">
+          <Properties>
+            <string name="Name">VbGymWall_04_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://4571977428</url></Content>
+            <float name="Transparency">0.29</float>
+            <Color3 name="Color3"><R>0.7451</R><G>0.7255</G><B>0.6980</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_VbGymWall_05">
+        <Properties>
+          <string name="Name">VbGymWall_05</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>60.0008</X><Y>1.8000</Y><Z>133.3494</Z>
+            <R00>0.999238</R00><R01>0.000000</R01><R02>-0.039040</R02>
+            <R10>-0.000000</R10><R11>1.000000</R11><R12>0.000000</R12>
+            <R20>0.039040</R20><R21>0.000000</R21><R22>0.999238</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.20</X><Y>2.20</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_VbGymWall_05">
+          <Properties>
+            <string name="Name">VbGymWall_05_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://6929424853</url></Content>
+            <float name="Transparency">0.43</float>
+            <Color3 name="Color3"><R>0.1647</R><G>0.1490</G><B>0.1373</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_VbGymWall_07">
+        <Properties>
+          <string name="Name">VbGymWall_07</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>29.9990</X><Y>1.0000</Y><Z>49.5180</Z>
+            <R00>-0.998766</R00><R01>0.000000</R01><R02>0.049670</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>-0.049670</R20><R21>0.000000</R21><R22>-0.998766</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.80</X><Y>1.80</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_VbGymWall_07">
+          <Properties>
+            <string name="Name">VbGymWall_07_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://2906386414</url></Content>
+            <float name="Transparency">0.34</float>
+            <Color3 name="Color3"><R>0.6863</R><G>0.6667</G><B>0.6471</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_VbGymWall_08">
+        <Properties>
+          <string name="Name">VbGymWall_08</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>45.9990</X><Y>1.4000</Y><Z>50.3137</Z>
+            <R00>-0.998766</R00><R01>0.000000</R01><R02>0.049670</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>-0.049670</R20><R21>0.000000</R21><R22>-0.998766</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>3.20</X><Y>2.60</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_VbGymWall_08">
+          <Properties>
+            <string name="Name">VbGymWall_08_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://6217156141</url></Content>
+            <float name="Transparency">0.31</float>
+            <Color3 name="Color3"><R>0.7647</R><G>0.7451</G><B>0.7137</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_VbGymWall_10">
+        <Properties>
+          <string name="Name">VbGymWall_10</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>75.9989</X><Y>1.3000</Y><Z>51.9919</Z>
+            <R00>-0.998519</R00><R01>0.000000</R01><R02>0.054410</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>-0.054410</R20><R21>0.000000</R21><R22>-0.998519</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>3.00</X><Y>2.40</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_VbGymWall_10">
+          <Properties>
+            <string name="Name">VbGymWall_10_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://4571977428</url></Content>
+            <float name="Transparency">0.31</float>
+            <Color3 name="Color3"><R>0.7451</R><G>0.7255</G><B>0.6980</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_VbGymWall_11">
+        <Properties>
+          <string name="Name">VbGymWall_11</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>80.1185</X><Y>1.4000</Y><Z>131.9989</Z>
+            <R00>0.053190</R00><R01>0.000000</R01><R02>0.998584</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>-0.998584</R20><R21>0.000000</R21><R22>0.053190</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>3.00</X><Y>2.20</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_VbGymWall_11">
+          <Properties>
+            <string name="Name">VbGymWall_11_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://146725251</url></Content>
+            <float name="Transparency">0.45</float>
+            <Color3 name="Color3"><R>0.3765</R><G>0.3294</G><B>0.2824</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_VbGymWall_14">
+        <Properties>
+          <string name="Name">VbGymWall_14</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>-23.2157</X><Y>1.2000</Y><Z>50.5011</Z>
+            <R00>-0.055140</R00><R01>0.000000</R01><R02>-0.998479</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>0.000000</R12>
+            <R20>0.998479</R20><R21>0.000000</R21><R22>-0.055140</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.40</X><Y>1.80</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_VbGymWall_14">
+          <Properties>
+            <string name="Name">VbGymWall_14_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://2906381097</url></Content>
+            <float name="Transparency">0.33</float>
+            <Color3 name="Color3"><R>0.7647</R><G>0.7451</G><B>0.7137</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_VbGymBleacher_01">
+        <Properties>
+          <string name="Name">VbGymBleacher_01</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>64.1624</X><Y>0.7500</Y><Z>101.9990</Z>
+            <R00>0.048390</R00><R01>-0.000000</R01><R02>0.998829</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>0.000000</R12>
+            <R20>-0.998829</R20><R21>0.000000</R21><R22>0.048390</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.80</X><Y>1.20</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_VbGymBleacher_01">
+          <Properties>
+            <string name="Name">VbGymBleacher_01_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://2906386414</url></Content>
+            <float name="Transparency">0.44</float>
+            <Color3 name="Color3"><R>0.6863</R><G>0.6667</G><B>0.6471</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_VbGymBleacher_02">
+        <Properties>
+          <string name="Name">VbGymBleacher_02</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>63.3873</X><Y>0.7500</Y><Z>117.9990</Z>
+            <R00>0.048390</R00><R01>-0.000000</R01><R02>0.998829</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>0.000000</R12>
+            <R20>-0.998829</R20><R21>0.000000</R21><R22>0.048390</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>3.00</X><Y>1.30</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_VbGymBleacher_02">
+          <Properties>
+            <string name="Name">VbGymBleacher_02_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://6217156141</url></Content>
+            <float name="Transparency">0.39</float>
+            <Color3 name="Color3"><R>0.7647</R><G>0.7451</G><B>0.7137</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_VbGymBleacher_03">
+        <Properties>
+          <string name="Name">VbGymBleacher_03</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>66.0342</X><Y>0.7500</Y><Z>67.9989</Z>
+            <R00>0.053770</R00><R01>-0.000000</R01><R02>0.998553</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>0.000000</R12>
+            <R20>-0.998553</R20><R21>0.000000</R21><R22>0.053770</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.60</X><Y>1.20</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_VbGymBleacher_03">
+          <Properties>
+            <string name="Name">VbGymBleacher_03_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://2906386414</url></Content>
+            <float name="Transparency">0.34</float>
+            <Color3 name="Color3"><R>0.6863</R><G>0.6667</G><B>0.6471</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_VbGymBleacher_04">
+        <Properties>
+          <string name="Name">VbGymBleacher_04</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>65.1727</X><Y>0.7500</Y><Z>83.9989</Z>
+            <R00>0.053770</R00><R01>-0.000000</R01><R02>0.998553</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>0.000000</R12>
+            <R20>-0.998553</R20><R21>0.000000</R21><R22>0.053770</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.80</X><Y>1.30</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_VbGymBleacher_04">
+          <Properties>
+            <string name="Name">VbGymBleacher_04_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://4571977428</url></Content>
+            <float name="Transparency">0.36</float>
+            <Color3 name="Color3"><R>0.7451</R><G>0.7255</G><B>0.6980</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_VbGymBleacher_05">
+        <Properties>
+          <string name="Name">VbGymBleacher_05</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>-6.6688</X><Y>0.7500</Y><Z>64.0010</Z>
+            <R00>-0.051860</R00><R01>0.000000</R01><R02>-0.998654</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>0.000000</R12>
+            <R20>0.998654</R20><R21>0.000000</R21><R22>-0.051860</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.60</X><Y>1.20</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_VbGymBleacher_05">
+          <Properties>
+            <string name="Name">VbGymBleacher_05_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://2906386414</url></Content>
+            <float name="Transparency">0.32</float>
+            <Color3 name="Color3"><R>0.6863</R><G>0.6667</G><B>0.6471</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_VbGymBleacher_06">
+        <Properties>
+          <string name="Name">VbGymBleacher_06</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>-7.4997</X><Y>0.7500</Y><Z>80.0010</Z>
+            <R00>-0.051860</R00><R01>0.000000</R01><R02>-0.998654</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>0.000000</R12>
+            <R20>0.998654</R20><R21>0.000000</R21><R22>-0.051860</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.80</X><Y>1.30</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_VbGymBleacher_06">
+          <Properties>
+            <string name="Name">VbGymBleacher_06_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://6217156141</url></Content>
+            <float name="Transparency">0.39</float>
+            <Color3 name="Color3"><R>0.7647</R><G>0.7451</G><B>0.7137</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_VbGymBleacher_07">
+        <Properties>
+          <string name="Name">VbGymBleacher_07</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>-8.6819</X><Y>0.7500</Y><Z>100.0011</Z>
+            <R00>-0.057240</R00><R01>0.000000</R01><R02>-0.998360</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>0.000000</R12>
+            <R20>0.998360</R20><R21>0.000000</R21><R22>-0.057240</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.80</X><Y>1.20</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_VbGymBleacher_07">
+          <Properties>
+            <string name="Name">VbGymBleacher_07_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://2906386414</url></Content>
+            <float name="Transparency">0.38</float>
+            <Color3 name="Color3"><R>0.6863</R><G>0.6667</G><B>0.6471</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_VbGymBleacher_08">
+        <Properties>
+          <string name="Name">VbGymBleacher_08</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>-9.5993</X><Y>0.7500</Y><Z>116.0011</Z>
+            <R00>-0.057240</R00><R01>0.000000</R01><R02>-0.998360</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>0.000000</R12>
+            <R20>0.998360</R20><R21>0.000000</R21><R22>-0.057240</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.40</X><Y>1.20</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_VbGymBleacher_08">
+          <Properties>
+            <string name="Name">VbGymBleacher_08_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://2906381097</url></Content>
+            <float name="Transparency">0.29</float>
+            <Color3 name="Color3"><R>0.7647</R><G>0.7451</G><B>0.7137</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="RBX_Area_LynnGym">
+      <Properties><string name="Name">LynnGym</string></Properties>
+      <Item class="Part" referent="RBX_P_LynnGymWall_01">
+        <Properties>
+          <string name="Name">LynnGymWall_01</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>12.4525</X><Y>1.4000</Y><Z>-110.0000</Z>
+            <R00>-0.000000</R00><R01>0.000000</R01><R02>-1.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>0.000000</R12>
+            <R20>1.000000</R20><R21>0.000000</R21><R22>-0.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>3.40</X><Y>2.60</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_LynnGymWall_01">
+          <Properties>
+            <string name="Name">LynnGymWall_01_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://6217156141</url></Content>
+            <float name="Transparency">0.40</float>
+            <Color3 name="Color3"><R>0.7647</R><G>0.7451</G><B>0.7137</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_LynnGymWall_02">
+        <Properties>
+          <string name="Name">LynnGymWall_02</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>12.4525</X><Y>1.0000</Y><Z>-90.0000</Z>
+            <R00>-0.000000</R00><R01>0.000000</R01><R02>-1.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>0.000000</R12>
+            <R20>1.000000</R20><R21>0.000000</R21><R22>-0.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.60</X><Y>1.80</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_LynnGymWall_02">
+          <Properties>
+            <string name="Name">LynnGymWall_02_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://2906386414</url></Content>
+            <float name="Transparency">0.33</float>
+            <Color3 name="Color3"><R>0.6863</R><G>0.6667</G><B>0.6471</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_LynnGymWall_03">
+        <Properties>
+          <string name="Name">LynnGymWall_03</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>12.4525</X><Y>1.6000</Y><Z>-70.0000</Z>
+            <R00>-0.000000</R00><R01>0.000000</R01><R02>-1.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>0.000000</R12>
+            <R20>1.000000</R20><R21>0.000000</R21><R22>-0.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.60</X><Y>2.20</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_LynnGymWall_03">
+          <Properties>
+            <string name="Name">LynnGymWall_03_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://2906381097</url></Content>
+            <float name="Transparency">0.31</float>
+            <Color3 name="Color3"><R>0.7647</R><G>0.7451</G><B>0.7137</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_LynnGymWall_04">
+        <Properties>
+          <string name="Name">LynnGymWall_04</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>12.4525</X><Y>1.4000</Y><Z>-50.0000</Z>
+            <R00>-0.000000</R00><R01>0.000000</R01><R02>-1.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>0.000000</R12>
+            <R20>1.000000</R20><R21>0.000000</R21><R22>-0.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>3.20</X><Y>2.60</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_LynnGymWall_04">
+          <Properties>
+            <string name="Name">LynnGymWall_04_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://4571977428</url></Content>
+            <float name="Transparency">0.39</float>
+            <Color3 name="Color3"><R>0.7451</R><G>0.7255</G><B>0.6980</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_LynnGymWall_05">
+        <Properties>
+          <string name="Name">LynnGymWall_05</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>12.4525</X><Y>1.7000</Y><Z>-30.0000</Z>
+            <R00>-0.000000</R00><R01>0.000000</R01><R02>-1.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>0.000000</R12>
+            <R20>1.000000</R20><R21>0.000000</R21><R22>-0.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.40</X><Y>2.20</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_LynnGymWall_05">
+          <Properties>
+            <string name="Name">LynnGymWall_05_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://6929424853</url></Content>
+            <float name="Transparency">0.35</float>
+            <Color3 name="Color3"><R>0.1647</R><G>0.1490</G><B>0.1373</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_LynnGymWall_06">
+        <Properties>
+          <string name="Name">LynnGymWall_06</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>99.4868</X><Y>1.4000</Y><Z>-107.9999</Z>
+            <R00>-0.003780</R00><R01>0.000000</R01><R02>0.999993</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>-0.999993</R20><R21>0.000000</R21><R22>-0.003780</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>3.20</X><Y>2.60</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_LynnGymWall_06">
+          <Properties>
+            <string name="Name">LynnGymWall_06_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://4571977428</url></Content>
+            <float name="Transparency">0.36</float>
+            <Color3 name="Color3"><R>0.7451</R><G>0.7255</G><B>0.6980</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_LynnGymWall_08">
+        <Properties>
+          <string name="Name">LynnGymWall_08</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>96.5052</X><Y>1.4000</Y><Z>-56.0000</Z>
+            <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>3.40</X><Y>2.60</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_LynnGymWall_08">
+          <Properties>
+            <string name="Name">LynnGymWall_08_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://6217156141</url></Content>
+            <float name="Transparency">0.32</float>
+            <Color3 name="Color3"><R>0.7647</R><G>0.7451</G><B>0.7137</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_LynnGymWall_09">
+        <Properties>
+          <string name="Name">LynnGymWall_09</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>99.5009</X><Y>1.5000</Y><Z>-32.0000</Z>
+            <R00>0.000290</R00><R01>0.000000</R01><R02>1.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000290</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.50</X><Y>2.00</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_LynnGymWall_09">
+          <Properties>
+            <string name="Name">LynnGymWall_09_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://2906381097</url></Content>
+            <float name="Transparency">0.35</float>
+            <Color3 name="Color3"><R>0.7647</R><G>0.7451</G><B>0.7137</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_LynnGymWall_10">
+        <Properties>
+          <string name="Name">LynnGymWall_10</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>22.0000</X><Y>1.3000</Y><Z>-13.6269</Z>
+            <R00>0.999999</R00><R01>0.000000</R01><R02>-0.001220</R02>
+            <R10>-0.000000</R10><R11>1.000000</R11><R12>0.000000</R12>
+            <R20>0.001220</R20><R21>0.000000</R21><R22>0.999999</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>3.00</X><Y>2.40</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_LynnGymWall_10">
+          <Properties>
+            <string name="Name">LynnGymWall_10_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://6217156141</url></Content>
+            <float name="Transparency">0.39</float>
+            <Color3 name="Color3"><R>0.7647</R><G>0.7451</G><B>0.7137</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_LynnGymWall_12">
+        <Properties>
+          <string name="Name">LynnGymWall_12</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>22.0000</X><Y>1.3000</Y><Z>-121.5048</Z>
+            <R00>-0.999999</R00><R01>0.000000</R01><R02>0.001450</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>-0.001450</R20><R21>0.000000</R21><R22>-0.999999</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>3.00</X><Y>2.20</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_LynnGymWall_12">
+          <Properties>
+            <string name="Name">LynnGymWall_12_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://146725251</url></Content>
+            <float name="Transparency">0.46</float>
+            <Color3 name="Color3"><R>0.3765</R><G>0.3294</G><B>0.2824</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_LynnGymWall_13">
+        <Properties>
+          <string name="Name">LynnGymWall_13</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>86.0000</X><Y>1.3000</Y><Z>-121.5266</Z>
+            <R00>-1.000000</R00><R01>0.000000</R01><R02>-0.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>0.000000</R20><R21>-0.000000</R21><R22>-1.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.40</X><Y>2.20</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_LynnGymWall_13">
+          <Properties>
+            <string name="Name">LynnGymWall_13_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://6929424853</url></Content>
+            <float name="Transparency">0.28</float>
+            <Color3 name="Color3"><R>0.1647</R><G>0.1490</G><B>0.1373</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_LynnGymBleacher_01">
+        <Properties>
+          <string name="Name">LynnGymBleacher_01</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>42.0000</X><Y>0.6500</Y><Z>-116.1953</Z>
+            <R00>-1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>0.000000</R12>
+            <R20>0.000000</R20><R21>0.000000</R21><R22>-1.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.60</X><Y>1.00</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_LynnGymBleacher_01">
+          <Properties>
+            <string name="Name">LynnGymBleacher_01_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://2906386414</url></Content>
+            <float name="Transparency">0.48</float>
+            <Color3 name="Color3"><R>0.6863</R><G>0.6667</G><B>0.6471</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_LynnGymBleacher_02">
+        <Properties>
+          <string name="Name">LynnGymBleacher_02</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>63.0000</X><Y>0.6500</Y><Z>-116.1953</Z>
+            <R00>-1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>0.000000</R12>
+            <R20>0.000000</R20><R21>0.000000</R21><R22>-1.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.80</X><Y>1.10</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_LynnGymBleacher_02">
+          <Properties>
+            <string name="Name">LynnGymBleacher_02_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://6217156141</url></Content>
+            <float name="Transparency">0.35</float>
+            <Color3 name="Color3"><R>0.7647</R><G>0.7451</G><B>0.7137</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_LynnGymBleacher_03">
+        <Properties>
+          <string name="Name">LynnGymBleacher_03</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>56.0000</X><Y>0.6500</Y><Z>-18.6139</Z>
+            <R00>1.000000</R00><R01>0.000000</R01><R02>-0.000000</R02>
+            <R10>-0.000000</R10><R11>1.000000</R11><R12>0.000000</R12>
+            <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.60</X><Y>1.00</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_LynnGymBleacher_03">
+          <Properties>
+            <string name="Name">LynnGymBleacher_03_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://2906386414</url></Content>
+            <float name="Transparency">0.43</float>
+            <Color3 name="Color3"><R>0.6863</R><G>0.6667</G><B>0.6471</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_LynnGymBleacher_04">
+        <Properties>
+          <string name="Name">LynnGymBleacher_04</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>76.0000</X><Y>0.6500</Y><Z>-18.6138</Z>
+            <R00>1.000000</R00><R01>0.000000</R01><R02>-0.000000</R02>
+            <R10>-0.000000</R10><R11>1.000000</R11><R12>0.000000</R12>
+            <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.80</X><Y>1.10</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_LynnGymBleacher_04">
+          <Properties>
+            <string name="Name">LynnGymBleacher_04_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://4571977428</url></Content>
+            <float name="Transparency">0.29</float>
+            <Color3 name="Color3"><R>0.7451</R><G>0.7255</G><B>0.6980</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="RBX_Area_NE2Offices">
+      <Properties><string name="Name">NE2Offices</string></Properties>
+      <Item class="Part" referent="RBX_P_Ne2OfficeGrime_01">
+        <Properties>
+          <string name="Name">Ne2OfficeGrime_01</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>140.0000</X><Y>1.3000</Y><Z>-54.7100</Z>
+            <R00>1.000000</R00><R01>0.000000</R01><R02>-0.000000</R02>
+            <R10>-0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.80</X><Y>2.20</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_Ne2OfficeGrime_01">
+          <Properties>
+            <string name="Name">Ne2OfficeGrime_01_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://4571977428</url></Content>
+            <float name="Transparency">0.32</float>
+            <Color3 name="Color3"><R>0.7451</R><G>0.7255</G><B>0.6980</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_Ne2OfficeGrime_02">
+        <Properties>
+          <string name="Name">Ne2OfficeGrime_02</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>149.5000</X><Y>1.1000</Y><Z>-54.7100</Z>
+            <R00>1.000000</R00><R01>0.000000</R01><R02>-0.000000</R02>
+            <R10>-0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.20</X><Y>1.60</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_Ne2OfficeGrime_02">
+          <Properties>
+            <string name="Name">Ne2OfficeGrime_02_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://2906386414</url></Content>
+            <float name="Transparency">0.45</float>
+            <Color3 name="Color3"><R>0.6863</R><G>0.6667</G><B>0.6471</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_Ne2OfficeGrime_03">
+        <Properties>
+          <string name="Name">Ne2OfficeGrime_03</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>154.8100</X><Y>1.4000</Y><Z>-59.0000</Z>
+            <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>-1.000000</R20><R21>0.000000</R21><R22>-0.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.60</X><Y>2.20</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_Ne2OfficeGrime_03">
+          <Properties>
+            <string name="Name">Ne2OfficeGrime_03_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://6217156141</url></Content>
+            <float name="Transparency">0.42</float>
+            <Color3 name="Color3"><R>0.7647</R><G>0.7451</G><B>0.7137</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_Ne2OfficeGrime_04">
+        <Properties>
+          <string name="Name">Ne2OfficeGrime_04</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>154.8100</X><Y>1.5000</Y><Z>-70.6000</Z>
+            <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>-1.000000</R20><R21>0.000000</R21><R22>-0.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.40</X><Y>2.00</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_Ne2OfficeGrime_04">
+          <Properties>
+            <string name="Name">Ne2OfficeGrime_04_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://2906381097</url></Content>
+            <float name="Transparency">0.34</float>
+            <Color3 name="Color3"><R>0.7647</R><G>0.7451</G><B>0.7137</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_Ne2OfficeGrime_05">
+        <Properties>
+          <string name="Name">Ne2OfficeGrime_05</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>154.8100</X><Y>1.3000</Y><Z>-84.5000</Z>
+            <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>-1.000000</R20><R21>0.000000</R21><R22>-0.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.80</X><Y>2.20</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_Ne2OfficeGrime_05">
+          <Properties>
+            <string name="Name">Ne2OfficeGrime_05_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://4571977428</url></Content>
+            <float name="Transparency">0.38</float>
+            <Color3 name="Color3"><R>0.7451</R><G>0.7255</G><B>0.6980</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_Ne2OfficeGrime_06">
+        <Properties>
+          <string name="Name">Ne2OfficeGrime_06</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>154.8100</X><Y>1.6000</Y><Z>-100.5000</Z>
+            <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>-1.000000</R20><R21>0.000000</R21><R22>-0.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.20</X><Y>2.00</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_Ne2OfficeGrime_06">
+          <Properties>
+            <string name="Name">Ne2OfficeGrime_06_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://6929424853</url></Content>
+            <float name="Transparency">0.41</float>
+            <Color3 name="Color3"><R>0.1647</R><G>0.1490</G><B>0.1373</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_Ne2OfficeGrime_07">
+        <Properties>
+          <string name="Name">Ne2OfficeGrime_07</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>138.0000</X><Y>1.2000</Y><Z>-105.3100</Z>
+            <R00>-1.000000</R00><R01>0.000000</R01><R02>-0.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>0.000000</R20><R21>-0.000000</R21><R22>-1.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.60</X><Y>2.00</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_Ne2OfficeGrime_07">
+          <Properties>
+            <string name="Name">Ne2OfficeGrime_07_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://2906386414</url></Content>
+            <float name="Transparency">0.37</float>
+            <Color3 name="Color3"><R>0.6863</R><G>0.6667</G><B>0.6471</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_Ne2OfficeGrime_08">
+        <Properties>
+          <string name="Name">Ne2OfficeGrime_08</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>148.5000</X><Y>1.4000</Y><Z>-105.3100</Z>
+            <R00>-1.000000</R00><R01>0.000000</R01><R02>-0.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>0.000000</R20><R21>-0.000000</R21><R22>-1.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.80</X><Y>2.20</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_Ne2OfficeGrime_08">
+          <Properties>
+            <string name="Name">Ne2OfficeGrime_08_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://6217156141</url></Content>
+            <float name="Transparency">0.32</float>
+            <Color3 name="Color3"><R>0.7647</R><G>0.7451</G><B>0.7137</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_Ne2JayGrime_01">
+        <Properties>
+          <string name="Name">Ne2JayGrime_01</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>118.6100</X><Y>1.4000</Y><Z>-118.5000</Z>
+            <R00>0.000000</R00><R01>0.000000</R01><R02>-1.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>1.000000</R20><R21>0.000000</R21><R22>-0.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.60</X><Y>2.20</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_Ne2JayGrime_01">
+          <Properties>
+            <string name="Name">Ne2JayGrime_01_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://6217156141</url></Content>
+            <float name="Transparency">0.43</float>
+            <Color3 name="Color3"><R>0.7647</R><G>0.7451</G><B>0.7137</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_Ne2JayGrime_02">
+        <Properties>
+          <string name="Name">Ne2JayGrime_02</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>134.4800</X><Y>1.5000</Y><Z>-119.5000</Z>
+            <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>-1.000000</R20><R21>0.000000</R21><R22>-0.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.40</X><Y>2.00</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_Ne2JayGrime_02">
+          <Properties>
+            <string name="Name">Ne2JayGrime_02_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://2906381097</url></Content>
+            <float name="Transparency">0.32</float>
+            <Color3 name="Color3"><R>0.7647</R><G>0.7451</G><B>0.7137</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_Ne2JayGrime_03">
+        <Properties>
+          <string name="Name">Ne2JayGrime_03</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>134.4800</X><Y>1.3000</Y><Z>-109.5000</Z>
+            <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>-1.000000</R20><R21>0.000000</R21><R22>-0.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.20</X><Y>1.80</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_Ne2JayGrime_03">
+          <Properties>
+            <string name="Name">Ne2JayGrime_03_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://6929424853</url></Content>
+            <float name="Transparency">0.35</float>
+            <Color3 name="Color3"><R>0.1647</R><G>0.1490</G><B>0.1373</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_Ne2JayGrime_04">
+        <Properties>
+          <string name="Name">Ne2JayGrime_04</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>120.8000</X><Y>1.2000</Y><Z>-122.4800</Z>
+            <R00>-1.000000</R00><R01>0.000000</R01><R02>-0.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>0.000000</R20><R21>-0.000000</R21><R22>-1.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.40</X><Y>1.80</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_Ne2JayGrime_04">
+          <Properties>
+            <string name="Name">Ne2JayGrime_04_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://2906386414</url></Content>
+            <float name="Transparency">0.44</float>
+            <Color3 name="Color3"><R>0.6863</R><G>0.6667</G><B>0.6471</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="RBX_Area_Basement">
+      <Properties><string name="Name">Basement</string></Properties>
+      <Item class="Part" referent="RBX_P_BaseCorrN_01">
+        <Properties>
+          <string name="Name">BaseCorrN_01</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>-22.0000</X><Y>-14.6000</Y><Z>44.3800</Z>
+            <R00>1.000000</R00><R01>0.000000</R01><R02>-0.000000</R02>
+            <R10>-0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>3.20</X><Y>2.60</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_BaseCorrN_01">
+          <Properties>
+            <string name="Name">BaseCorrN_01_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://6217156141</url></Content>
+            <float name="Transparency">0.42</float>
+            <Color3 name="Color3"><R>0.7647</R><G>0.7451</G><B>0.7137</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_BaseCorrN_02">
+        <Properties>
+          <string name="Name">BaseCorrN_02</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>-14.5000</X><Y>-14.8000</Y><Z>44.3800</Z>
+            <R00>1.000000</R00><R01>0.000000</R01><R02>-0.000000</R02>
+            <R10>-0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.80</X><Y>2.20</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_BaseCorrN_02">
+          <Properties>
+            <string name="Name">BaseCorrN_02_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://146725251</url></Content>
+            <float name="Transparency">0.39</float>
+            <Color3 name="Color3"><R>0.3765</R><G>0.3294</G><B>0.2824</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_BaseCorrN_03">
+        <Properties>
+          <string name="Name">BaseCorrN_03</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>-6.5000</X><Y>-14.5000</Y><Z>44.3800</Z>
+            <R00>1.000000</R00><R01>0.000000</R01><R02>-0.000000</R02>
+            <R10>-0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.60</X><Y>2.20</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_BaseCorrN_03">
+          <Properties>
+            <string name="Name">BaseCorrN_03_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://2906381097</url></Content>
+            <float name="Transparency">0.35</float>
+            <Color3 name="Color3"><R>0.7647</R><G>0.7451</G><B>0.7137</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_BaseCorrN_04">
+        <Properties>
+          <string name="Name">BaseCorrN_04</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>-15.5000</X><Y>-14.7000</Y><Z>40.6200</Z>
+            <R00>-1.000000</R00><R01>0.000000</R01><R02>-0.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>0.000000</R20><R21>-0.000000</R21><R22>-1.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.60</X><Y>2.00</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_BaseCorrN_04">
+          <Properties>
+            <string name="Name">BaseCorrN_04_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://2906386414</url></Content>
+            <float name="Transparency">0.37</float>
+            <Color3 name="Color3"><R>0.6863</R><G>0.6667</G><B>0.6471</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_BaseBoiler_01">
+        <Properties>
+          <string name="Name">BaseBoiler_01</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>-26.4800</X><Y>-14.6000</Y><Z>36.0000</Z>
+            <R00>0.000000</R00><R01>0.000000</R01><R02>-1.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>1.000000</R20><R21>0.000000</R21><R22>-0.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>3.20</X><Y>2.60</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_BaseBoiler_01">
+          <Properties>
+            <string name="Name">BaseBoiler_01_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://146725251</url></Content>
+            <float name="Transparency">0.46</float>
+            <Color3 name="Color3"><R>0.3765</R><G>0.3294</G><B>0.2824</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_BaseBoiler_02">
+        <Properties>
+          <string name="Name">BaseBoiler_02</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>-23.0000</X><Y>-14.6000</Y><Z>27.1200</Z>
+            <R00>-1.000000</R00><R01>0.000000</R01><R02>-0.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>0.000000</R20><R21>-0.000000</R21><R22>-1.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>3.00</X><Y>2.40</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_BaseBoiler_02">
+          <Properties>
+            <string name="Name">BaseBoiler_02_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://6217156141</url></Content>
+            <float name="Transparency">0.39</float>
+            <Color3 name="Color3"><R>0.7647</R><G>0.7451</G><B>0.7137</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_BaseBoiler_03">
+        <Properties>
+          <string name="Name">BaseBoiler_03</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>-18.0000</X><Y>-14.5000</Y><Z>27.1200</Z>
+            <R00>-1.000000</R00><R01>0.000000</R01><R02>-0.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>0.000000</R20><R21>-0.000000</R21><R22>-1.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.40</X><Y>2.00</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_BaseBoiler_03">
+          <Properties>
+            <string name="Name">BaseBoiler_03_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://6929424853</url></Content>
+            <float name="Transparency">0.33</float>
+            <Color3 name="Color3"><R>0.1647</R><G>0.1490</G><B>0.1373</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_BaseBoiler_04">
+        <Properties>
+          <string name="Name">BaseBoiler_04</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>-15.5200</X><Y>-14.7000</Y><Z>34.0000</Z>
+            <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>-1.000000</R20><R21>0.000000</R21><R22>-0.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.80</X><Y>2.20</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_BaseBoiler_04">
+          <Properties>
+            <string name="Name">BaseBoiler_04_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://4571977428</url></Content>
+            <float name="Transparency">0.39</float>
+            <Color3 name="Color3"><R>0.7451</R><G>0.7255</G><B>0.6980</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_BaseStorage_01">
+        <Properties>
+          <string name="Name">BaseStorage_01</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>-2.5200</X><Y>-14.6000</Y><Z>36.5000</Z>
+            <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>-1.000000</R20><R21>0.000000</R21><R22>-0.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>3.00</X><Y>2.40</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_BaseStorage_01">
+          <Properties>
+            <string name="Name">BaseStorage_01_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://6217156141</url></Content>
+            <float name="Transparency">0.43</float>
+            <Color3 name="Color3"><R>0.7647</R><G>0.7451</G><B>0.7137</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_BaseStorage_02">
+        <Properties>
+          <string name="Name">BaseStorage_02</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>-11.5000</X><Y>-14.7000</Y><Z>27.1200</Z>
+            <R00>-1.000000</R00><R01>0.000000</R01><R02>-0.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>0.000000</R20><R21>-0.000000</R21><R22>-1.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.80</X><Y>2.20</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_BaseStorage_02">
+          <Properties>
+            <string name="Name">BaseStorage_02_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://146725251</url></Content>
+            <float name="Transparency">0.43</float>
+            <Color3 name="Color3"><R>0.3765</R><G>0.3294</G><B>0.2824</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_BaseCorrS_01">
+        <Properties>
+          <string name="Name">BaseCorrS_01</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>-3.1200</X><Y>-14.6000</Y><Z>23.0000</Z>
+            <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>-1.000000</R20><R21>0.000000</R21><R22>-0.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.80</X><Y>2.40</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_BaseCorrS_01">
+          <Properties>
+            <string name="Name">BaseCorrS_01_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://4571977428</url></Content>
+            <float name="Transparency">0.36</float>
+            <Color3 name="Color3"><R>0.7451</R><G>0.7255</G><B>0.6980</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_BaseCorrS_02">
+        <Properties>
+          <string name="Name">BaseCorrS_02</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>-6.8800</X><Y>-14.7000</Y><Z>12.5000</Z>
+            <R00>0.000000</R00><R01>0.000000</R01><R02>-1.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>1.000000</R20><R21>0.000000</R21><R22>-0.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.60</X><Y>2.20</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_BaseCorrS_02">
+          <Properties>
+            <string name="Name">BaseCorrS_02_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://2906386414</url></Content>
+            <float name="Transparency">0.45</float>
+            <Color3 name="Color3"><R>0.6863</R><G>0.6667</G><B>0.6471</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_BaseSleep_01">
+        <Properties>
+          <string name="Name">BaseSleep_01</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>-11.5000</X><Y>-14.6000</Y><Z>21.4800</Z>
+            <R00>1.000000</R00><R01>0.000000</R01><R02>-0.000000</R02>
+            <R10>-0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.80</X><Y>2.20</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_BaseSleep_01">
+          <Properties>
+            <string name="Name">BaseSleep_01_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://2906381097</url></Content>
+            <float name="Transparency">0.35</float>
+            <Color3 name="Color3"><R>0.7647</R><G>0.7451</G><B>0.7137</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_BaseSleep_02">
+        <Properties>
+          <string name="Name">BaseSleep_02</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>-12.0000</X><Y>-14.7000</Y><Z>14.1200</Z>
+            <R00>-1.000000</R00><R01>0.000000</R01><R02>-0.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>0.000000</R20><R21>-0.000000</R21><R22>-1.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.60</X><Y>2.00</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_BaseSleep_02">
+          <Properties>
+            <string name="Name">BaseSleep_02_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://146725251</url></Content>
+            <float name="Transparency">0.38</float>
+            <Color3 name="Color3"><R>0.3765</R><G>0.3294</G><B>0.2824</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_BaseJunk_01">
+        <Properties>
+          <string name="Name">BaseJunk_01</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>-1.1200</X><Y>-14.6000</Y><Z>4.0000</Z>
+            <R00>0.000000</R00><R01>0.000000</R01><R02>1.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>-1.000000</R20><R21>0.000000</R21><R22>-0.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>3.20</X><Y>2.60</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_BaseJunk_01">
+          <Properties>
+            <string name="Name">BaseJunk_01_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://6217156141</url></Content>
+            <float name="Transparency">0.36</float>
+            <Color3 name="Color3"><R>0.7647</R><G>0.7451</G><B>0.7137</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_BaseJunk_02">
+        <Properties>
+          <string name="Name">BaseJunk_02</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>-6.0000</X><Y>-14.7000</Y><Z>-1.8800</Z>
+            <R00>-1.000000</R00><R01>0.000000</R01><R02>-0.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>0.000000</R20><R21>-0.000000</R21><R22>-1.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>3.00</X><Y>2.40</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_BaseJunk_02">
+          <Properties>
+            <string name="Name">BaseJunk_02_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://146725251</url></Content>
+            <float name="Transparency">0.45</float>
+            <Color3 name="Color3"><R>0.3765</R><G>0.3294</G><B>0.2824</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_BaseJunk_03">
+        <Properties>
+          <string name="Name">BaseJunk_03</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>-15.0000</X><Y>-14.5000</Y><Z>-1.8800</Z>
+            <R00>-1.000000</R00><R01>0.000000</R01><R02>-0.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>0.000000</R20><R21>-0.000000</R21><R22>-1.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.60</X><Y>2.20</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_BaseJunk_03">
+          <Properties>
+            <string name="Name">BaseJunk_03_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://6929424853</url></Content>
+            <float name="Transparency">0.30</float>
+            <Color3 name="Color3"><R>0.1647</R><G>0.1490</G><B>0.1373</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_BaseJunk_04">
+        <Properties>
+          <string name="Name">BaseJunk_04</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>-16.0000</X><Y>-14.6000</Y><Z>9.0800</Z>
+            <R00>1.000000</R00><R01>0.000000</R01><R02>-0.000000</R02>
+            <R10>-0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.80</X><Y>2.20</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_BaseJunk_04">
+          <Properties>
+            <string name="Name">BaseJunk_04_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://4571977428</url></Content>
+            <float name="Transparency">0.29</float>
+            <Color3 name="Color3"><R>0.7451</R><G>0.7255</G><B>0.6980</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="RBX_Area_Laundry">
+      <Properties><string name="Name">Laundry</string></Properties>
+      <Item class="Part" referent="RBX_P_LaundryWall_03">
+        <Properties>
+          <string name="Name">LaundryWall_03</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>-42.0000</X><Y>1.3000</Y><Z>47.4700</Z>
+            <R00>-1.000000</R00><R01>0.000000</R01><R02>-0.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>0.000000</R20><R21>-0.000000</R21><R22>-1.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.40</X><Y>1.80</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_LaundryWall_03">
+          <Properties>
+            <string name="Name">LaundryWall_03_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://2906386414</url></Content>
+            <float name="Transparency">0.42</float>
+            <Color3 name="Color3"><R>0.6863</R><G>0.6667</G><B>0.6471</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_LaundryWall_04">
+        <Properties>
+          <string name="Name">LaundryWall_04</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>-32.0000</X><Y>1.3000</Y><Z>51.2200</Z>
+            <R00>-1.000000</R00><R01>0.000000</R01><R02>-0.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>0.000000</R20><R21>-0.000000</R21><R22>-1.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.40</X><Y>2.00</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_LaundryWall_04">
+          <Properties>
+            <string name="Name">LaundryWall_04_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://2906381097</url></Content>
+            <float name="Transparency">0.29</float>
+            <Color3 name="Color3"><R>0.7647</R><G>0.7451</G><B>0.7137</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_LaundryWall_06">
+        <Properties>
+          <string name="Name">LaundryWall_06</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>-23.8496</X><Y>1.3000</Y><Z>53.9989</Z>
+            <R00>0.055140</R00><R01>0.000000</R01><R02>0.998479</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>-0.998479</R20><R21>0.000000</R21><R22>0.055140</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.20</X><Y>2.00</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_LaundryWall_06">
+          <Properties>
+            <string name="Name">LaundryWall_06_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://6929424853</url></Content>
+            <float name="Transparency">0.41</float>
+            <Color3 name="Color3"><R>0.1647</R><G>0.1490</G><B>0.1373</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="RBX_Area_Closets">
+      <Properties><string name="Name">Closets</string></Properties>
+      <Item class="Part" referent="RBX_P_ClosetWall_02">
+        <Properties>
+          <string name="Name">ClosetWall_02</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>88.0000</X><Y>1.3000</Y><Z>3.1800</Z>
+            <R00>1.000000</R00><R01>0.000000</R01><R02>0.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>0.000000</R12>
+            <R20>0.000000</R20><R21>0.000000</R21><R22>1.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.00</X><Y>1.60</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_ClosetWall_02">
+          <Properties>
+            <string name="Name">ClosetWall_02_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://2906386414</url></Content>
+            <float name="Transparency">0.41</float>
+            <Color3 name="Color3"><R>0.6863</R><G>0.6667</G><B>0.6471</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_ClosetWall_05">
+        <Properties>
+          <string name="Name">ClosetWall_05</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>79.7200</X><Y>1.3000</Y><Z>0.0000</Z>
+            <R00>0.000000</R00><R01>0.000000</R01><R02>-1.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>-0.000000</R12>
+            <R20>1.000000</R20><R21>0.000000</R21><R22>-0.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>1.80</X><Y>1.80</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_ClosetWall_05">
+          <Properties>
+            <string name="Name">ClosetWall_05_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://6929424853</url></Content>
+            <float name="Transparency">0.38</float>
+            <Color3 name="Color3"><R>0.1647</R><G>0.1490</G><B>0.1373</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX_P_ClosetWall_06">
+        <Properties>
+          <string name="Name">ClosetWall_06</string>
+          <bool name="Anchored">true</bool>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <float name="Transparency">1</float>
+          <CoordinateFrame name="CFrame">
+            <X>94.8800</X><Y>1.3000</Y><Z>0.0000</Z>
+            <R00>0.000000</R00><R01>-0.000000</R01><R02>1.000000</R02>
+            <R10>0.000000</R10><R11>1.000000</R11><R12>0.000000</R12>
+            <R20>-1.000000</R20><R21>0.000000</R21><R22>0.000000</R22>
+          </CoordinateFrame>
+          <Vector3 name="size"><X>2.00</X><Y>1.80</Y><Z>0.02</Z></Vector3>
+        </Properties>
+        <Item class="Decal" referent="RBX_D_ClosetWall_06">
+          <Properties>
+            <string name="Name">ClosetWall_06_Decal</string>
+            <token name="Face">5</token>
+            <Content name="Texture"><url>rbxassetid://146725251</url></Content>
+            <float name="Transparency">0.43</float>
+            <Color3 name="Color3"><R>0.3765</R><G>0.3294</G><B>0.2824</B></Color3>
+          </Properties>
+        </Item>
+      </Item>
+    </Item>
+  </Item>
+</roblox>

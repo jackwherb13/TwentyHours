@@ -1,0 +1,10 @@
+<roblox version="4">
+  <Item class="MaterialVariant" referent="RBX_RacFloorTile">
+    <Properties>
+      <string name="Name">RacFloorTile</string>
+      <token name="BaseMaterial">784</token>
+      <token name="MaterialPattern">0</token>
+      <float name="StudsPerTile">4</float>
+    </Properties>
+  </Item>
+</roblox>

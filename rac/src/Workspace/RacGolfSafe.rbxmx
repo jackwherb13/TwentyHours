@@ -1,0 +1,5304 @@
+<roblox version="4">
+  <Item class="Model" referent="0">
+    <Properties>
+      <string name="Name">RacGolfSafe</string>
+      <Ref name="PrimaryPart">1</Ref>
+    </Properties>
+    <Item class="Part" referent="1">
+      <Properties>
+        <string name="Name">SafeRoot</string>
+        <bool name="Anchored">true</bool>
+        <token name="BottomSurface">0</token>
+        <CoordinateFrame name="CFrame">
+          <X>34.999083</X>
+          <Y>18.16</Y>
+          <Z>129.919218</Z>
+          <R00>0.998863</R00>
+          <R01>0</R01>
+          <R02>-0.04768</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0.04768</R20>
+          <R21>0</R21>
+          <R22>0.998863</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">1579549</Color3uint8>
+        <token name="Material">272</token>
+        <Vector3 name="size">
+          <X>0.19999695</X>
+          <Y>0.19999695</Y>
+          <Z>0.19999695</Z>
+        </Vector3>
+        <token name="TopSurface">0</token>
+        <float name="Transparency">1</float>
+      </Properties>
+    </Item>
+    <Item class="Model" referent="2">
+      <Properties>
+        <string name="Name">SafeBody</string>
+      </Properties>
+      <Item class="Part" referent="3">
+        <Properties>
+          <string name="Name">BasePlinth</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>34.999083</X>
+            <Y>18.385006</Y>
+            <Z>129.919218</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">1579549</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>6</X>
+            <Y>0.44999695</Y>
+            <Z>4.399994</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="4">
+        <Properties>
+          <string name="Name">BasePlinthStep</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>34.999083</X>
+            <Y>18.710003</Y>
+            <Z>129.919218</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">2632496</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>5.699997</X>
+            <Y>0.19999695</Y>
+            <Z>4.100006</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="5">
+        <Properties>
+          <string name="Name">PlinthBolt</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>37.700541</X>
+            <Y>18.639996</Y>
+            <Z>132.050448</Z>
+            <R00>0</R00>
+            <R01>-0.998863</R01>
+            <R02>-0.04768</R02>
+            <R10>1</R10>
+            <R11>0</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>-0.04768</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.22000122</Y>
+            <Z>0.22000122</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="6">
+        <Properties>
+          <string name="Name">PlinthBolt</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>32.106904</X>
+            <Y>18.639996</Y>
+            <Z>131.783439</Z>
+            <R00>0</R00>
+            <R01>-0.998863</R01>
+            <R02>-0.04768</R02>
+            <R10>1</R10>
+            <R11>0</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>-0.04768</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.22000122</Y>
+            <Z>0.22000122</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="7">
+        <Properties>
+          <string name="Name">PlinthBolt</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>37.891262</X>
+            <Y>18.639996</Y>
+            <Z>128.054992</Z>
+            <R00>0</R00>
+            <R01>-0.998863</R01>
+            <R02>-0.04768</R02>
+            <R10>1</R10>
+            <R11>0</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>-0.04768</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.22000122</Y>
+            <Z>0.22000122</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="8">
+        <Properties>
+          <string name="Name">PlinthBolt</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>32.297625</X>
+            <Y>18.639996</Y>
+            <Z>127.787982</Z>
+            <R00>0</R00>
+            <R01>-0.998863</R01>
+            <R02>-0.04768</R02>
+            <R10>1</R10>
+            <R11>0</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>-0.04768</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.22000122</Y>
+            <Z>0.22000122</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="9">
+        <Properties>
+          <string name="Name">VaultBack</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>34.918027</X>
+            <Y>22.260006</Y>
+            <Z>131.617275</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">3817028</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>5.399994</X>
+            <Y>6.899994</Y>
+            <Z>0.3999939</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="10">
+        <Properties>
+          <string name="Name">VaultSideL</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>37.496239</X>
+            <Y>22.260006</Y>
+            <Z>130.038419</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">3817028</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>0.3999939</X>
+            <Y>6.899994</Y>
+            <Z>3.399994</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="11">
+        <Properties>
+          <string name="Name">VaultSideR</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>32.501926</X>
+            <Y>22.260006</Y>
+            <Z>129.800018</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">3817028</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>0.3999939</X>
+            <Y>6.899994</Y>
+            <Z>3.399994</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="12">
+        <Properties>
+          <string name="Name">VaultTop</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>34.999083</X>
+            <Y>25.535</Y>
+            <Z>129.919218</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">3817028</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>5.399994</X>
+            <Y>0.44999695</Y>
+            <Z>3.800003</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="13">
+        <Properties>
+          <string name="Name">VaultFloor</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>34.989547</X>
+            <Y>18.984997</Y>
+            <Z>130.118981</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">2632496</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>4.600006</X>
+            <Y>0.3500061</Y>
+            <Z>3.199997</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="14">
+        <Properties>
+          <string name="Name">FrontTrimTop</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.083953</X>
+            <Y>25.460003</Y>
+            <Z>128.141243</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">4869974</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>5.600006</X>
+            <Y>0.55000305</Y>
+            <Z>0.17999268</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="15">
+        <Properties>
+          <string name="Name">FrontTrimBottom</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.083953</X>
+            <Y>19.059994</Y>
+            <Z>128.141243</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">4869974</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>5.600006</X>
+            <Y>0.5</Y>
+            <Z>0.17999268</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="16">
+        <Properties>
+          <string name="Name">FrontTrimL</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>37.601091</X>
+            <Y>22.260006</Y>
+            <Z>128.261397</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">4869974</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>0.55000305</X>
+            <Y>6</Y>
+            <Z>0.17999268</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="17">
+        <Properties>
+          <string name="Name">FrontTrimR</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>32.566815</X>
+            <Y>22.260006</Y>
+            <Z>128.021089</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">4869974</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>0.55000305</X>
+            <Y>6</Y>
+            <Z>0.17999268</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="18">
+        <Properties>
+          <string name="Name">CornerBracket</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>37.402276</X>
+            <Y>19.210003</Y>
+            <Z>128.231874</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">2632496</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>0.8999939</X>
+            <Y>0.8999939</Y>
+            <Z>0.2599945</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="19">
+        <Properties>
+          <string name="Name">CornerBracket</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>37.402276</X>
+            <Y>25.309994</Y>
+            <Z>128.231874</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">2632496</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>0.8999939</X>
+            <Y>0.8999939</Y>
+            <Z>0.2599945</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="20">
+        <Properties>
+          <string name="Name">CornerBracket</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>32.767554</X>
+            <Y>19.210003</Y>
+            <Z>128.010638</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">2632496</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>0.8999939</X>
+            <Y>0.8999939</Y>
+            <Z>0.2599945</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="21">
+        <Properties>
+          <string name="Name">CornerBracket</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>32.767554</X>
+            <Y>25.309994</Y>
+            <Z>128.010638</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">2632496</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>0.8999939</X>
+            <Y>0.8999939</Y>
+            <Z>0.2599945</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="22">
+        <Properties>
+          <string name="Name">Rivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>32.69241</X>
+            <Y>25.460003</Y>
+            <Z>127.906947</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.19999695</Y>
+            <Z>0.19999695</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="23">
+        <Properties>
+          <string name="Name">Rivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>32.69241</X>
+            <Y>19.059994</Y>
+            <Z>127.906947</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.19999695</Y>
+            <Z>0.19999695</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="24">
+        <Properties>
+          <string name="Name">Rivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>33.491504</X>
+            <Y>25.460003</Y>
+            <Z>127.945092</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.19999695</Y>
+            <Z>0.19999695</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="25">
+        <Properties>
+          <string name="Name">Rivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>33.491504</X>
+            <Y>19.059994</Y>
+            <Z>127.945092</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.19999695</Y>
+            <Z>0.19999695</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="26">
+        <Properties>
+          <string name="Name">Rivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>34.290582</X>
+            <Y>25.460003</Y>
+            <Z>127.983235</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.19999695</Y>
+            <Z>0.19999695</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="27">
+        <Properties>
+          <string name="Name">Rivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>34.290582</X>
+            <Y>19.059994</Y>
+            <Z>127.983235</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.19999695</Y>
+            <Z>0.19999695</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="28">
+        <Properties>
+          <string name="Name">Rivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.089675</X>
+            <Y>25.460003</Y>
+            <Z>128.021379</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.19999695</Y>
+            <Z>0.19999695</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="29">
+        <Properties>
+          <string name="Name">Rivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.089675</X>
+            <Y>19.059994</Y>
+            <Z>128.021379</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.19999695</Y>
+            <Z>0.19999695</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="30">
+        <Properties>
+          <string name="Name">Rivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.888768</X>
+            <Y>25.460003</Y>
+            <Z>128.059524</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.19999695</Y>
+            <Z>0.19999695</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="31">
+        <Properties>
+          <string name="Name">Rivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.888768</X>
+            <Y>19.059994</Y>
+            <Z>128.059524</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.19999695</Y>
+            <Z>0.19999695</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="32">
+        <Properties>
+          <string name="Name">Rivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>36.687861</X>
+            <Y>25.460003</Y>
+            <Z>128.097668</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.19999695</Y>
+            <Z>0.19999695</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="33">
+        <Properties>
+          <string name="Name">Rivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>36.687861</X>
+            <Y>19.059994</Y>
+            <Z>128.097668</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.19999695</Y>
+            <Z>0.19999695</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="34">
+        <Properties>
+          <string name="Name">Rivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>37.486955</X>
+            <Y>25.460003</Y>
+            <Z>128.135812</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.19999695</Y>
+            <Z>0.19999695</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="35">
+        <Properties>
+          <string name="Name">Rivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>37.486955</X>
+            <Y>19.059994</Y>
+            <Z>128.135812</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.19999695</Y>
+            <Z>0.19999695</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="36">
+        <Properties>
+          <string name="Name">Rivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>37.606813</X>
+            <Y>19.859997</Y>
+            <Z>128.141533</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.19999695</Y>
+            <Z>0.19999695</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="37">
+        <Properties>
+          <string name="Name">Rivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>32.572537</X>
+            <Y>19.859997</Y>
+            <Z>127.901225</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.19999695</Y>
+            <Z>0.19999695</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="38">
+        <Properties>
+          <string name="Name">Rivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>37.606813</X>
+            <Y>20.809994</Y>
+            <Z>128.141533</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.19999695</Y>
+            <Z>0.19999695</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="39">
+        <Properties>
+          <string name="Name">Rivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>32.572537</X>
+            <Y>20.809994</Y>
+            <Z>127.901225</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.19999695</Y>
+            <Z>0.19999695</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="40">
+        <Properties>
+          <string name="Name">Rivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>37.606813</X>
+            <Y>21.760006</Y>
+            <Z>128.141533</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.19999695</Y>
+            <Z>0.19999695</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="41">
+        <Properties>
+          <string name="Name">Rivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>32.572537</X>
+            <Y>21.760006</Y>
+            <Z>127.901225</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.19999695</Y>
+            <Z>0.19999695</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="42">
+        <Properties>
+          <string name="Name">Rivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>37.606813</X>
+            <Y>22.710003</Y>
+            <Z>128.141533</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.19999695</Y>
+            <Z>0.19999695</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="43">
+        <Properties>
+          <string name="Name">Rivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>32.572537</X>
+            <Y>22.710003</Y>
+            <Z>127.901225</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.19999695</Y>
+            <Z>0.19999695</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="44">
+        <Properties>
+          <string name="Name">Rivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>37.606813</X>
+            <Y>23.66</Y>
+            <Z>128.141533</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.19999695</Y>
+            <Z>0.19999695</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="45">
+        <Properties>
+          <string name="Name">Rivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>32.572537</X>
+            <Y>23.66</Y>
+            <Z>127.901225</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.19999695</Y>
+            <Z>0.19999695</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="46">
+        <Properties>
+          <string name="Name">Rivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>37.606813</X>
+            <Y>24.609997</Y>
+            <Z>128.141533</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.19999695</Y>
+            <Z>0.19999695</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="47">
+        <Properties>
+          <string name="Name">Rivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>32.572537</X>
+            <Y>24.609997</Y>
+            <Z>127.901225</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.19999695</Y>
+            <Z>0.19999695</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="48">
+        <Properties>
+          <string name="Name">VaultNamePlate</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.089675</X>
+            <Y>25.460003</Y>
+            <Z>128.021379</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>2.600006</X>
+            <Y>0.41999817</Y>
+            <Z>0.05000305</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+        <Item class="SurfaceGui" referent="49">
+          <Properties>
+            <string name="Name">Label</string>
+            <bool name="AlwaysOnTop">false</bool>
+            <token name="Face">5</token>
+            <float name="LightInfluence">1</float>
+            <float name="PixelsPerStud">80</float>
+            <token name="SizingMode">1</token>
+          </Properties>
+          <Item class="TextLabel" referent="50">
+            <Properties>
+              <string name="Name">Text</string>
+              <float name="BackgroundTransparency">1</float>
+              <Font name="FontFace">
+                <Family>
+                  <url>rbxasset://fonts/families/GothamSSm.json</url>
+                </Family>
+                <Weight>900</Weight>
+                <Style>Normal</Style>
+              </Font>
+              <UDim2 name="Position">
+                <XS>0.03</XS>
+                <XO>0</XO>
+                <YS>0.14</YS>
+                <YO>0</YO>
+              </UDim2>
+              <UDim2 name="Size">
+                <XS>0.94</XS>
+                <XO>0</XO>
+                <YS>0.72</YS>
+                <YO>0</YO>
+              </UDim2>
+              <string name="Text">RAC ATHLETICS  -  VAULT No. 9</string>
+              <Color3 name="TextColor3">
+                <R>0.13333334</R>
+                <G>0.101960786</G>
+                <B>0.039215688</B>
+              </Color3>
+              <bool name="TextScaled">true</bool>
+              <bool name="TextWrapped">true</bool>
+            </Properties>
+          </Item>
+        </Item>
+      </Item>
+      <Item class="Part" referent="51">
+        <Properties>
+          <string name="Name">FeltBack</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>34.928993</X>
+            <Y>22.210003</Y>
+            <Z>131.387547</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">5116440</Color3uint8>
+          <token name="Material">1312</token>
+          <Vector3 name="size">
+            <X>4.5599976</X>
+            <Y>6.100006</Y>
+            <Z>0.05999756</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="52">
+        <Properties>
+          <string name="Name">FeltSideL</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>37.264121</X>
+            <Y>22.210003</Y>
+            <Z>130.077396</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">5116440</Color3uint8>
+          <token name="Material">1312</token>
+          <Vector3 name="size">
+            <X>0.05999756</X>
+            <Y>6.100006</Y>
+            <Z>2.899994</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="53">
+        <Properties>
+          <string name="Name">FeltSideR</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>32.729276</X>
+            <Y>22.210003</Y>
+            <Z>129.860927</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">5116440</Color3uint8>
+          <token name="Material">1312</token>
+          <Vector3 name="size">
+            <X>0.05999756</X>
+            <Y>6.100006</Y>
+            <Z>2.899994</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="54">
+        <Properties>
+          <string name="Name">FeltFloor</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>34.996698</X>
+            <Y>19.180004</Y>
+            <Z>129.969162</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">4067348</Color3uint8>
+          <token name="Material">1312</token>
+          <Vector3 name="size">
+            <X>4.5599976</X>
+            <Y>0.039993286</Y>
+            <Z>2.899994</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="55">
+        <Properties>
+          <string name="Name">CradleBase</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>34.977627</X>
+            <Y>19.370007</Y>
+            <Z>130.368697</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">6044706</Color3uint8>
+          <token name="Material">512</token>
+          <Vector3 name="size">
+            <X>2.199997</X>
+            <Y>0.38000488</Y>
+            <Z>1.5</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="56">
+        <Properties>
+          <string name="Name">CradleBackBoard</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>34.945681</X>
+            <Y>20.260006</Y>
+            <Z>131.037935</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">5256222</Color3uint8>
+          <token name="Material">512</token>
+          <Vector3 name="size">
+            <X>2.199997</X>
+            <Y>1.5</Y>
+            <Z>0.13999939</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="57">
+        <Properties>
+          <string name="Name">CradleDivider</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.596917</X>
+            <Y>19.829998</Y>
+            <Z>130.398258</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">5256222</Color3uint8>
+          <token name="Material">512</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.55000305</Y>
+            <Z>1.199997</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="58">
+        <Properties>
+          <string name="Name">CradleDivider</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>34.358337</X>
+            <Y>19.829998</Y>
+            <Z>130.339135</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">5256222</Color3uint8>
+          <token name="Material">512</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.55000305</Y>
+            <Z>1.199997</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="59">
+        <Properties>
+          <string name="Name">CradleBrassBar</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>34.952356</X>
+            <Y>20.710003</Y>
+            <Z>130.898094</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>2.100006</X>
+            <Y>0.11999512</Y>
+            <Z>0.11999512</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="60">
+        <Properties>
+          <string name="Name">CradleBrassPost</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.950265</X>
+            <Y>20.510006</Y>
+            <Z>130.965761</Z>
+            <R00>0</R00>
+            <R01>-0.998863</R01>
+            <R02>-0.04768</R02>
+            <R10>1</R10>
+            <R11>0</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>-0.04768</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.5</X>
+            <Y>0.08000183</Y>
+            <Z>0.08000183</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="61">
+        <Properties>
+          <string name="Name">CradleBrassPost</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>33.95254</X>
+            <Y>20.510006</Y>
+            <Z>130.870401</Z>
+            <R00>0</R00>
+            <R01>-0.998863</R01>
+            <R02>-0.04768</R02>
+            <R10>1</R10>
+            <R11>0</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>-0.04768</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.5</X>
+            <Y>0.08000183</Y>
+            <Z>0.08000183</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="62">
+        <Properties>
+          <string name="Name">InteriorShelf</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>34.953787</X>
+            <Y>23.760006</Y>
+            <Z>130.868128</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">2632496</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>4.399994</X>
+            <Y>0.1000061</Y>
+            <Z>1</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="63">
+        <Properties>
+          <string name="Name">ShelfBall</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>36.551973</X>
+            <Y>24.120007</Y>
+            <Z>130.944416</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">14079694</Color3uint8>
+          <token name="Material">272</token>
+          <token name="shape">0</token>
+          <Vector3 name="size">
+            <X>0.6199951</X>
+            <Y>0.6199951</Y>
+            <Z>0.6199951</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="64">
+        <Properties>
+          <string name="Name">ShelfBall</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.503164</X>
+            <Y>24.120007</Y>
+            <Z>130.894352</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">14079694</Color3uint8>
+          <token name="Material">272</token>
+          <token name="shape">0</token>
+          <Vector3 name="size">
+            <X>0.6199951</X>
+            <Y>0.6199951</Y>
+            <Z>0.6199951</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="65">
+        <Properties>
+          <string name="Name">ShelfBall</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>34.404409</X>
+            <Y>24.120007</Y>
+            <Z>130.841904</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">14079694</Color3uint8>
+          <token name="Material">272</token>
+          <token name="shape">0</token>
+          <Vector3 name="size">
+            <X>0.6199951</X>
+            <Y>0.6199951</Y>
+            <Z>0.6199951</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="66">
+        <Properties>
+          <string name="Name">ShelfBall</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>33.355617</X>
+            <Y>24.120007</Y>
+            <Z>130.79184</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">14079694</Color3uint8>
+          <token name="Material">272</token>
+          <token name="shape">0</token>
+          <Vector3 name="size">
+            <X>0.6199951</X>
+            <Y>0.6199951</Y>
+            <Z>0.6199951</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="67">
+        <Properties>
+          <string name="Name">CautionMat</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.147368</X>
+            <Y>17.979499</Y>
+            <Z>126.812755</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">14068764</Color3uint8>
+          <token name="Material">2311</token>
+          <Vector3 name="size">
+            <X>3.84</X>
+            <Y>0.05999756</Y>
+            <Z>1.7399969</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="68">
+        <Properties>
+          <string name="Name">CautionStripe</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.121747</X>
+            <Y>18.019507</Y>
+            <Z>127.349492</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">1447448</Color3uint8>
+          <token name="Material">272</token>
+          <Vector3 name="size">
+            <X>3.84</X>
+            <Y>0.020004272</Y>
+            <Z>0.1637685</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="69">
+        <Properties>
+          <string name="Name">CautionStripe</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.135167</X>
+            <Y>18.019507</Y>
+            <Z>127.068347</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">1447448</Color3uint8>
+          <token name="Material">272</token>
+          <Vector3 name="size">
+            <X>3.84</X>
+            <Y>0.020004272</Y>
+            <Z>0.1637685</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="70">
+        <Properties>
+          <string name="Name">CautionStripe</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.148588</X>
+            <Y>18.019507</Y>
+            <Z>126.787196</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">1447448</Color3uint8>
+          <token name="Material">272</token>
+          <Vector3 name="size">
+            <X>3.84</X>
+            <Y>0.020004272</Y>
+            <Z>0.1637685</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="71">
+        <Properties>
+          <string name="Name">CautionStripe</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.162008</X>
+            <Y>18.019507</Y>
+            <Z>126.506046</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">1447448</Color3uint8>
+          <token name="Material">272</token>
+          <Vector3 name="size">
+            <X>3.84</X>
+            <Y>0.020004272</Y>
+            <Z>0.1637685</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="72">
+        <Properties>
+          <string name="Name">CautionStripe</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.175429</X>
+            <Y>18.019507</Y>
+            <Z>126.224892</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">1447448</Color3uint8>
+          <token name="Material">272</token>
+          <Vector3 name="size">
+            <X>3.84</X>
+            <Y>0.020004272</Y>
+            <Z>0.1637685</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="73">
+        <Properties>
+          <string name="Name">MatBorder</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.107594</X>
+            <Y>18.027503</Y>
+            <Z>127.645978</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">1447448</Color3uint8>
+          <token name="Material">2311</token>
+          <Vector3 name="size">
+            <X>3.84</X>
+            <Y>0.035003662</Y>
+            <Z>0.153531</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="74">
+        <Properties>
+          <string name="Name">MatBorder</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.187141</X>
+            <Y>18.027503</Y>
+            <Z>125.979528</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">1447448</Color3uint8>
+          <token name="Material">2311</token>
+          <Vector3 name="size">
+            <X>3.84</X>
+            <Y>0.035003662</Y>
+            <Z>0.153531</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Model" referent="75">
+      <Properties>
+        <string name="Name">SafeHatchGroup</string>
+      </Properties>
+      <Item class="Part" referent="76">
+        <Properties>
+          <string name="Name">SafeHatch</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.070603</X>
+            <Y>22.260006</Y>
+            <Z>128.420924</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">4869974</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>4.5</X>
+            <Y>6.300003</Y>
+            <Z>0.5</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="77">
+        <Properties>
+          <string name="Name">HatchFlange</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.084907</X>
+            <Y>22.260006</Y>
+            <Z>128.121256</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">3817028</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>4.199997</X>
+            <Y>6</Y>
+            <Z>0.13999939</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="78">
+        <Properties>
+          <string name="Name">HatchInnerPanel</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.056299</X>
+            <Y>22.260006</Y>
+            <Z>128.720583</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">2632496</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>4.100006</X>
+            <Y>5.899994</Y>
+            <Z>0.11999512</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="79">
+        <Properties>
+          <string name="Name">BarrelHinge</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>37.509306</X>
+            <Y>20.359997</Y>
+            <Z>128.086822</Z>
+            <R00>0</R00>
+            <R01>-0.998863</R01>
+            <R02>-0.04768</R02>
+            <R10>1</R10>
+            <R11>0</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>-0.04768</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">1579549</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>1.300003</X>
+            <Y>0.6199951</Y>
+            <Z>0.6199951</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="80">
+        <Properties>
+          <string name="Name">HingePin</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>37.509306</X>
+            <Y>20.359997</Y>
+            <Z>128.086822</Z>
+            <R00>0</R00>
+            <R01>-0.998863</R01>
+            <R02>-0.04768</R02>
+            <R10>1</R10>
+            <R11>0</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>-0.04768</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>1.6000061</X>
+            <Y>0.30000305</Y>
+            <Z>0.30000305</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="81">
+        <Properties>
+          <string name="Name">HingeStrap</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>36.882863</X>
+            <Y>20.359997</Y>
+            <Z>128.20708</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">2632496</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>1.1000061</X>
+            <Y>0.5</Y>
+            <Z>0.13999939</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="82">
+        <Properties>
+          <string name="Name">BarrelHinge</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>37.509306</X>
+            <Y>24.16</Y>
+            <Z>128.086822</Z>
+            <R00>0</R00>
+            <R01>-0.998863</R01>
+            <R02>-0.04768</R02>
+            <R10>1</R10>
+            <R11>0</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>-0.04768</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">1579549</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>1.300003</X>
+            <Y>0.6199951</Y>
+            <Z>0.6199951</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="83">
+        <Properties>
+          <string name="Name">HingePin</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>37.509306</X>
+            <Y>24.16</Y>
+            <Z>128.086822</Z>
+            <R00>0</R00>
+            <R01>-0.998863</R01>
+            <R02>-0.04768</R02>
+            <R10>1</R10>
+            <R11>0</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>-0.04768</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>1.6000061</X>
+            <Y>0.30000305</Y>
+            <Z>0.30000305</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="84">
+        <Properties>
+          <string name="Name">HingeStrap</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>36.882863</X>
+            <Y>24.16</Y>
+            <Z>128.20708</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">2632496</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>1.1000061</X>
+            <Y>0.5</Y>
+            <Z>0.13999939</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="85">
+        <Properties>
+          <string name="Name">SafeHinge</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>37.509306</X>
+            <Y>22.260006</Y>
+            <Z>128.086822</Z>
+            <R00>0</R00>
+            <R01>-0.998863</R01>
+            <R02>-0.04768</R02>
+            <R10>1</R10>
+            <R11>0</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>-0.04768</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">1579549</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>5.399994</X>
+            <Y>0.22000122</Y>
+            <Z>0.22000122</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+          <float name="Transparency">1</float>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="86">
+        <Properties>
+          <string name="Name">HatchRivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>33.191842</X>
+            <Y>25.16</Y>
+            <Z>127.930787</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.08000183</X>
+            <Y>0.17999268</Y>
+            <Z>0.17999268</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="87">
+        <Properties>
+          <string name="Name">HatchRivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>33.191842</X>
+            <Y>19.359997</Y>
+            <Z>127.930787</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.08000183</X>
+            <Y>0.17999268</Y>
+            <Z>0.17999268</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="88">
+        <Properties>
+          <string name="Name">HatchRivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>34.140758</X>
+            <Y>25.16</Y>
+            <Z>127.976083</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.08000183</X>
+            <Y>0.17999268</Y>
+            <Z>0.17999268</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="89">
+        <Properties>
+          <string name="Name">HatchRivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>34.140758</X>
+            <Y>19.359997</Y>
+            <Z>127.976083</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.08000183</X>
+            <Y>0.17999268</Y>
+            <Z>0.17999268</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="90">
+        <Properties>
+          <string name="Name">HatchRivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.089675</X>
+            <Y>25.16</Y>
+            <Z>128.021379</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.08000183</X>
+            <Y>0.17999268</Y>
+            <Z>0.17999268</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="91">
+        <Properties>
+          <string name="Name">HatchRivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.089675</X>
+            <Y>19.359997</Y>
+            <Z>128.021379</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.08000183</X>
+            <Y>0.17999268</Y>
+            <Z>0.17999268</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="92">
+        <Properties>
+          <string name="Name">HatchRivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>36.038591</X>
+            <Y>25.16</Y>
+            <Z>128.066675</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.08000183</X>
+            <Y>0.17999268</Y>
+            <Z>0.17999268</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="93">
+        <Properties>
+          <string name="Name">HatchRivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>36.038591</X>
+            <Y>19.359997</Y>
+            <Z>128.066675</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.08000183</X>
+            <Y>0.17999268</Y>
+            <Z>0.17999268</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="94">
+        <Properties>
+          <string name="Name">HatchRivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>36.987524</X>
+            <Y>25.16</Y>
+            <Z>128.111972</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.08000183</X>
+            <Y>0.17999268</Y>
+            <Z>0.17999268</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="95">
+        <Properties>
+          <string name="Name">HatchRivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>36.987524</X>
+            <Y>19.359997</Y>
+            <Z>128.111972</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.08000183</X>
+            <Y>0.17999268</Y>
+            <Z>0.17999268</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="96">
+        <Properties>
+          <string name="Name">HatchRivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>37.037454</X>
+            <Y>20.359997</Y>
+            <Z>128.114355</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.08000183</X>
+            <Y>0.17999268</Y>
+            <Z>0.17999268</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="97">
+        <Properties>
+          <string name="Name">HatchRivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>33.141896</X>
+            <Y>20.359997</Y>
+            <Z>127.928403</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.08000183</X>
+            <Y>0.17999268</Y>
+            <Z>0.17999268</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="98">
+        <Properties>
+          <string name="Name">HatchRivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>37.037454</X>
+            <Y>21.609997</Y>
+            <Z>128.114355</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.08000183</X>
+            <Y>0.17999268</Y>
+            <Z>0.17999268</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="99">
+        <Properties>
+          <string name="Name">HatchRivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>33.141896</X>
+            <Y>21.609997</Y>
+            <Z>127.928403</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.08000183</X>
+            <Y>0.17999268</Y>
+            <Z>0.17999268</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="100">
+        <Properties>
+          <string name="Name">HatchRivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>37.037454</X>
+            <Y>22.859997</Y>
+            <Z>128.114355</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.08000183</X>
+            <Y>0.17999268</Y>
+            <Z>0.17999268</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="101">
+        <Properties>
+          <string name="Name">HatchRivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>33.141896</X>
+            <Y>22.859997</Y>
+            <Z>127.928403</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.08000183</X>
+            <Y>0.17999268</Y>
+            <Z>0.17999268</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="102">
+        <Properties>
+          <string name="Name">HatchRivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>37.037454</X>
+            <Y>24.109997</Y>
+            <Z>128.114355</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.08000183</X>
+            <Y>0.17999268</Y>
+            <Z>0.17999268</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="103">
+        <Properties>
+          <string name="Name">HatchRivet</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>33.141896</X>
+            <Y>24.109997</Y>
+            <Z>127.928403</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.08000183</X>
+            <Y>0.17999268</Y>
+            <Z>0.17999268</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="104">
+        <Properties>
+          <string name="Name">WheelBoss</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.093489</X>
+            <Y>20.710003</Y>
+            <Z>127.94147</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">1579549</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.30000305</X>
+            <Y>1</Y>
+            <Z>1</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="105">
+        <Properties>
+          <string name="Name">WheelHub</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.108747</X>
+            <Y>20.710003</Y>
+            <Z>127.621824</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.55000305</X>
+            <Y>0.6199951</Y>
+            <Z>0.6199951</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="106">
+        <Properties>
+          <string name="Name">WheelHubCap</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.124005</X>
+            <Y>20.710003</Y>
+            <Z>127.302198</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">1579549</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.11999512</X>
+            <Y>0.30000305</Y>
+            <Z>0.30000305</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="107">
+        <Properties>
+          <string name="Name">WheelSpoke</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.107793</X>
+            <Y>20.710003</Y>
+            <Z>127.641806</Z>
+            <R00>0.706303</R00>
+            <R01>-0.706303</R01>
+            <R02>-0.04768</R02>
+            <R10>0.707108</R10>
+            <R11>0.707108</R11>
+            <R12>0</R12>
+            <R20>0.033715</R20>
+            <R21>-0.033715</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">4869974</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>2.5</X>
+            <Y>0.19999695</Y>
+            <Z>0.19999695</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="108">
+        <Properties>
+          <string name="Name">WheelHandlePeg</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.982356</X>
+            <Y>21.572674</Y>
+            <Z>127.413241</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">1579549</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.5</X>
+            <Y>0.2599945</Y>
+            <Z>0.2599945</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="109">
+        <Properties>
+          <string name="Name">WheelSpoke</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.107793</X>
+            <Y>20.710003</Y>
+            <Z>127.641806</Z>
+            <R00>-0.706303</R00>
+            <R01>-0.706303</R01>
+            <R02>-0.04768</R02>
+            <R10>0.707108</R10>
+            <R11>-0.707108</R11>
+            <R12>0</R12>
+            <R20>-0.033715</R20>
+            <R21>-0.033715</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">4869974</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>2.5</X>
+            <Y>0.19999695</Y>
+            <Z>0.19999695</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="110">
+        <Properties>
+          <string name="Name">WheelHandlePeg</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>34.258978</X>
+            <Y>21.572674</Y>
+            <Z>127.330976</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">1579549</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.5</X>
+            <Y>0.2599945</Y>
+            <Z>0.2599945</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="111">
+        <Properties>
+          <string name="Name">WheelSpoke</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.107793</X>
+            <Y>20.710003</Y>
+            <Z>127.641806</Z>
+            <R00>-0.706303</R00>
+            <R01>0.706303</R01>
+            <R02>-0.04768</R02>
+            <R10>-0.707108</R10>
+            <R11>-0.707108</R11>
+            <R12>0</R12>
+            <R20>-0.033715</R20>
+            <R21>0.033715</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">4869974</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>2.5</X>
+            <Y>0.19999695</Y>
+            <Z>0.19999695</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="112">
+        <Properties>
+          <string name="Name">WheelHandlePeg</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>34.258978</X>
+            <Y>19.847332</Y>
+            <Z>127.330976</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">1579549</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.5</X>
+            <Y>0.2599945</Y>
+            <Z>0.2599945</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="113">
+        <Properties>
+          <string name="Name">WheelSpoke</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.107793</X>
+            <Y>20.710003</Y>
+            <Z>127.641806</Z>
+            <R00>0.706303</R00>
+            <R01>0.706303</R01>
+            <R02>-0.04768</R02>
+            <R10>-0.707108</R10>
+            <R11>0.707108</R11>
+            <R12>0</R12>
+            <R20>0.033715</R20>
+            <R21>0.033715</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">4869974</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>2.5</X>
+            <Y>0.19999695</Y>
+            <Z>0.19999695</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="114">
+        <Properties>
+          <string name="Name">WheelHandlePeg</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.982356</X>
+            <Y>19.847332</Y>
+            <Z>127.413241</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">1579549</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.5</X>
+            <Y>0.2599945</Y>
+            <Z>0.2599945</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="115">
+        <Properties>
+          <string name="Name">WheelRim</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>36.306426</X>
+            <Y>20.710003</Y>
+            <Z>127.699023</Z>
+            <R00>0</R00>
+            <R01>-0.998863</R01>
+            <R02>-0.04768</R02>
+            <R10>1</R10>
+            <R11>0</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>-0.04768</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">4869974</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>0.5</X>
+            <Y>0.22000122</Y>
+            <Z>0.2400055</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="116">
+        <Properties>
+          <string name="Name">WheelRim</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>36.215191</X>
+            <Y>21.169216</Y>
+            <Z>127.694667</Z>
+            <R00>-0.382255</R00>
+            <R01>-0.922823</R01>
+            <R02>-0.04768</R02>
+            <R10>0.923874</R10>
+            <R11>-0.38269</R11>
+            <R12>0</R12>
+            <R20>-0.018247</R20>
+            <R21>-0.04405</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">4869974</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>0.5</X>
+            <Y>0.22000122</Y>
+            <Z>0.2400055</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="117">
+        <Properties>
+          <string name="Name">WheelRim</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.955354</X>
+            <Y>21.558529</Y>
+            <Z>127.682264</Z>
+            <R00>-0.706303</R00>
+            <R01>-0.706303</R01>
+            <R02>-0.04768</R02>
+            <R10>0.707108</R10>
+            <R11>-0.707108</R11>
+            <R12>0</R12>
+            <R20>-0.033715</R20>
+            <R21>-0.033715</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">4869974</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>0.5</X>
+            <Y>0.22000122</Y>
+            <Z>0.2400055</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="118">
+        <Properties>
+          <string name="Name">WheelRim</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.566501</X>
+            <Y>21.818661</Y>
+            <Z>127.663703</Z>
+            <R00>-0.922823</R00>
+            <R01>-0.382255</R01>
+            <R02>-0.04768</R02>
+            <R10>0.38269</R10>
+            <R11>-0.923874</R11>
+            <R12>0</R12>
+            <R20>-0.04405</R20>
+            <R21>-0.018247</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">4869974</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>0.5</X>
+            <Y>0.22000122</Y>
+            <Z>0.2400055</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="119">
+        <Properties>
+          <string name="Name">WheelRim</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.107793</X>
+            <Y>21.91</Y>
+            <Z>127.641806</Z>
+            <R00>-0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>-1</R11>
+            <R12>0</R12>
+            <R20>-0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">4869974</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>0.5</X>
+            <Y>0.22000122</Y>
+            <Z>0.2400055</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="120">
+        <Properties>
+          <string name="Name">WheelRim</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>34.649103</X>
+            <Y>21.818661</Y>
+            <Z>127.619911</Z>
+            <R00>-0.922823</R00>
+            <R01>0.382255</R01>
+            <R02>-0.04768</R02>
+            <R10>-0.38269</R10>
+            <R11>-0.923874</R11>
+            <R12>0</R12>
+            <R20>-0.04405</R20>
+            <R21>0.018247</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">4869974</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>0.5</X>
+            <Y>0.22000122</Y>
+            <Z>0.2400055</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="121">
+        <Properties>
+          <string name="Name">WheelRim</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>34.260233</X>
+            <Y>21.558529</Y>
+            <Z>127.601349</Z>
+            <R00>-0.706303</R00>
+            <R01>0.706303</R01>
+            <R02>-0.04768</R02>
+            <R10>-0.707108</R10>
+            <R11>-0.707108</R11>
+            <R12>0</R12>
+            <R20>-0.033715</R20>
+            <R21>0.033715</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">4869974</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>0.5</X>
+            <Y>0.22000122</Y>
+            <Z>0.2400055</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="122">
+        <Properties>
+          <string name="Name">WheelRim</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>34.000396</X>
+            <Y>21.169216</Y>
+            <Z>127.588946</Z>
+            <R00>-0.382255</R00>
+            <R01>0.922823</R01>
+            <R02>-0.04768</R02>
+            <R10>-0.923874</R10>
+            <R11>-0.38269</R11>
+            <R12>0</R12>
+            <R20>-0.018247</R20>
+            <R21>0.04405</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">4869974</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>0.5</X>
+            <Y>0.22000122</Y>
+            <Z>0.2400055</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="123">
+        <Properties>
+          <string name="Name">WheelRim</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>33.909161</X>
+            <Y>20.710003</Y>
+            <Z>127.58459</Z>
+            <R00>0</R00>
+            <R01>0.998863</R01>
+            <R02>-0.04768</R02>
+            <R10>-1</R10>
+            <R11>0</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0.04768</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">4869974</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>0.5</X>
+            <Y>0.22000122</Y>
+            <Z>0.2400055</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="124">
+        <Properties>
+          <string name="Name">WheelRim</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>34.000396</X>
+            <Y>20.250774</Y>
+            <Z>127.588946</Z>
+            <R00>0.382255</R00>
+            <R01>0.922823</R01>
+            <R02>-0.04768</R02>
+            <R10>-0.923874</R10>
+            <R11>0.38269</R11>
+            <R12>0</R12>
+            <R20>0.018247</R20>
+            <R21>0.04405</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">4869974</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>0.5</X>
+            <Y>0.22000122</Y>
+            <Z>0.2400055</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="125">
+        <Properties>
+          <string name="Name">WheelRim</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>34.260233</X>
+            <Y>19.861477</Y>
+            <Z>127.601349</Z>
+            <R00>0.706303</R00>
+            <R01>0.706303</R01>
+            <R02>-0.04768</R02>
+            <R10>-0.707108</R10>
+            <R11>0.707108</R11>
+            <R12>0</R12>
+            <R20>0.033715</R20>
+            <R21>0.033715</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">4869974</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>0.5</X>
+            <Y>0.22000122</Y>
+            <Z>0.2400055</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="126">
+        <Properties>
+          <string name="Name">WheelRim</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>34.649103</X>
+            <Y>19.601345</Y>
+            <Z>127.619911</Z>
+            <R00>0.922823</R00>
+            <R01>0.382255</R01>
+            <R02>-0.04768</R02>
+            <R10>-0.38269</R10>
+            <R11>0.923874</R11>
+            <R12>0</R12>
+            <R20>0.04405</R20>
+            <R21>0.018247</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">4869974</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>0.5</X>
+            <Y>0.22000122</Y>
+            <Z>0.2400055</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="127">
+        <Properties>
+          <string name="Name">WheelRim</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.107793</X>
+            <Y>19.510006</Y>
+            <Z>127.641806</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">4869974</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>0.5</X>
+            <Y>0.22000122</Y>
+            <Z>0.2400055</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="128">
+        <Properties>
+          <string name="Name">WheelRim</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.566501</X>
+            <Y>19.601345</Y>
+            <Z>127.663703</Z>
+            <R00>0.922823</R00>
+            <R01>-0.382255</R01>
+            <R02>-0.04768</R02>
+            <R10>0.38269</R10>
+            <R11>0.923874</R11>
+            <R12>0</R12>
+            <R20>0.04405</R20>
+            <R21>-0.018247</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">4869974</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>0.5</X>
+            <Y>0.22000122</Y>
+            <Z>0.2400055</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="129">
+        <Properties>
+          <string name="Name">WheelRim</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.955354</X>
+            <Y>19.861477</Y>
+            <Z>127.682264</Z>
+            <R00>0.706303</R00>
+            <R01>-0.706303</R01>
+            <R02>-0.04768</R02>
+            <R10>0.707108</R10>
+            <R11>0.707108</R11>
+            <R12>0</R12>
+            <R20>0.033715</R20>
+            <R21>-0.033715</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">4869974</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>0.5</X>
+            <Y>0.22000122</Y>
+            <Z>0.2400055</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="130">
+        <Properties>
+          <string name="Name">WheelRim</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>36.215191</X>
+            <Y>20.250774</Y>
+            <Z>127.694667</Z>
+            <R00>0.382255</R00>
+            <R01>-0.922823</R01>
+            <R02>-0.04768</R02>
+            <R10>0.923874</R10>
+            <R11>0.38269</R11>
+            <R12>0</R12>
+            <R20>0.018247</R20>
+            <R21>-0.04405</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">4869974</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>0.5</X>
+            <Y>0.22000122</Y>
+            <Z>0.2400055</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="131">
+        <Properties>
+          <string name="Name">LockingBolt</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>32.76368</X>
+            <Y>20.16</Y>
+            <Z>128.511022</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>0.5</X>
+            <Y>0.30000305</Y>
+            <Z>0.30000305</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="132">
+        <Properties>
+          <string name="Name">LockingBolt</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>32.76368</X>
+            <Y>22.260006</Y>
+            <Z>128.511022</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>0.5</X>
+            <Y>0.30000305</Y>
+            <Z>0.30000305</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="133">
+        <Properties>
+          <string name="Name">LockingBolt</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>32.76368</X>
+            <Y>24.359997</Y>
+            <Z>128.511022</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>0.5</X>
+            <Y>0.30000305</Y>
+            <Z>0.30000305</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="134">
+        <Properties>
+          <string name="Name">ControlPanelHousing</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.090629</X>
+            <Y>23.809994</Y>
+            <Z>128.001398</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">1579549</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>3.5</X>
+            <Y>2.550003</Y>
+            <Z>0.16000366</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="135">
+        <Properties>
+          <string name="Name">ControlPanelFace</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.094443</X>
+            <Y>23.809994</Y>
+            <Z>127.921487</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">2632496</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>3.300003</X>
+            <Y>2.350006</Y>
+            <Z>0.05999756</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="136">
+        <Properties>
+          <string name="Name">PanelScrew</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>36.693582</X>
+            <Y>24.880001</Y>
+            <Z>127.977809</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.05999756</X>
+            <Y>0.13999939</Y>
+            <Z>0.13999939</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="137">
+        <Properties>
+          <string name="Name">PanelScrew</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>33.497226</X>
+            <Y>24.880001</Y>
+            <Z>127.825233</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.05999756</X>
+            <Y>0.13999939</Y>
+            <Z>0.13999939</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="138">
+        <Properties>
+          <string name="Name">PanelScrew</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>36.693582</X>
+            <Y>22.740002</Y>
+            <Z>127.977809</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.05999756</X>
+            <Y>0.13999939</Y>
+            <Z>0.13999939</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="139">
+        <Properties>
+          <string name="Name">PanelScrew</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>33.497226</X>
+            <Y>22.740002</Y>
+            <Z>127.825233</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">9861696</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.05999756</X>
+            <Y>0.13999939</Y>
+            <Z>0.13999939</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="140">
+        <Properties>
+          <string name="Name">ProgressRail</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.09635</X>
+            <Y>24.609997</Y>
+            <Z>127.881539</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">1579549</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>2.600006</X>
+            <Y>0.41999817</Y>
+            <Z>0.05000305</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="141">
+        <Properties>
+          <string name="Name">ProgressSocket1</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.996767</X>
+            <Y>24.609997</Y>
+            <Z>127.894485</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">921104</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.05999756</X>
+            <Y>0.3600006</Y>
+            <Z>0.3600006</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="142">
+        <Properties>
+          <string name="Name">ProgressPeg1</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.998197</X>
+            <Y>24.609997</Y>
+            <Z>127.864519</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">2236964</Color3uint8>
+          <token name="Material">272</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.2400055</Y>
+            <Z>0.2400055</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="143">
+        <Properties>
+          <string name="Name">ProgressSocket2</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.397442</X>
+            <Y>24.609997</Y>
+            <Z>127.865877</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">921104</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.05999756</X>
+            <Y>0.3600006</Y>
+            <Z>0.3600006</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="144">
+        <Properties>
+          <string name="Name">ProgressPeg2</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.398873</X>
+            <Y>24.609997</Y>
+            <Z>127.835911</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">2236964</Color3uint8>
+          <token name="Material">272</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.2400055</Y>
+            <Z>0.2400055</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="145">
+        <Properties>
+          <string name="Name">ProgressSocket3</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>34.798119</X>
+            <Y>24.609997</Y>
+            <Z>127.837268</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">921104</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.05999756</X>
+            <Y>0.3600006</Y>
+            <Z>0.3600006</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="146">
+        <Properties>
+          <string name="Name">ProgressPeg3</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>34.799549</X>
+            <Y>24.609997</Y>
+            <Z>127.807303</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">2236964</Color3uint8>
+          <token name="Material">272</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.2400055</Y>
+            <Z>0.2400055</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="147">
+        <Properties>
+          <string name="Name">ProgressSocket4</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>34.19881</X>
+            <Y>24.609997</Y>
+            <Z>127.808661</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">921104</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.05999756</X>
+            <Y>0.3600006</Y>
+            <Z>0.3600006</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="148">
+        <Properties>
+          <string name="Name">ProgressPeg4</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>34.20024</X>
+            <Y>24.609997</Y>
+            <Z>127.778695</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">2236964</Color3uint8>
+          <token name="Material">272</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.1000061</X>
+            <Y>0.2400055</Y>
+            <Z>0.2400055</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="149">
+        <Properties>
+          <string name="Name">ButtonBezelRed</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>36.295936</X>
+            <Y>23.710003</Y>
+            <Z>127.918777</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">1579549</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.13999939</X>
+            <Y>0.80000305</Y>
+            <Z>0.80000305</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="150">
+        <Properties>
+          <string name="Name">ButtonRed</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>36.302611</X>
+            <Y>23.710003</Y>
+            <Z>127.778937</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">true</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">12196892</Color3uint8>
+          <token name="Material">272</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.2599945</X>
+            <Y>0.6199951</Y>
+            <Z>0.6199951</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+        <Item class="ProximityPrompt" referent="151">
+          <Properties>
+            <string name="Name">PressPrompt</string>
+            <string name="ActionText">Press</string>
+            <float name="HoldDuration">0</float>
+            <token name="KeyboardKeyCode">101</token>
+            <float name="MaxActivationDistance">7</float>
+            <string name="ObjectText">Red Button</string>
+            <bool name="RequiresLineOfSight">false</bool>
+          </Properties>
+        </Item>
+        <Item class="ClickDetector" referent="152">
+          <Properties>
+            <string name="Name">PressClick</string>
+            <float name="MaxActivationDistance">10</float>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="153">
+        <Properties>
+          <string name="Name">ButtonLabelRed</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>36.294982</X>
+            <Y>23.010006</Y>
+            <Z>127.938755</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">14078142</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>0.7200012</X>
+            <Y>0.27999878</Y>
+            <Z>0.039993286</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+        <Item class="SurfaceGui" referent="154">
+          <Properties>
+            <string name="Name">Label</string>
+            <bool name="AlwaysOnTop">false</bool>
+            <token name="Face">5</token>
+            <float name="LightInfluence">1</float>
+            <float name="PixelsPerStud">100</float>
+            <token name="SizingMode">1</token>
+          </Properties>
+          <Item class="TextLabel" referent="155">
+            <Properties>
+              <string name="Name">Text</string>
+              <float name="BackgroundTransparency">1</float>
+              <Font name="FontFace">
+                <Family>
+                  <url>rbxasset://fonts/families/GothamSSm.json</url>
+                </Family>
+                <Weight>900</Weight>
+                <Style>Normal</Style>
+              </Font>
+              <UDim2 name="Position">
+                <XS>0.04</XS>
+                <XO>0</XO>
+                <YS>0.08</YS>
+                <YO>0</YO>
+              </UDim2>
+              <UDim2 name="Size">
+                <XS>0.92</XS>
+                <XO>0</XO>
+                <YS>0.84</YS>
+                <YO>0</YO>
+              </UDim2>
+              <string name="Text">RED</string>
+              <Color3 name="TextColor3">
+                <R>0.7294118</R>
+                <G>0.10980392</G>
+                <B>0.10980392</B>
+              </Color3>
+              <bool name="TextScaled">true</bool>
+              <bool name="TextWrapped">true</bool>
+            </Properties>
+          </Item>
+        </Item>
+      </Item>
+      <Item class="Part" referent="156">
+        <Properties>
+          <string name="Name">ButtonBezelBlue</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.496859</X>
+            <Y>23.710003</Y>
+            <Z>127.880634</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">1579549</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.13999939</X>
+            <Y>0.80000305</Y>
+            <Z>0.80000305</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="157">
+        <Properties>
+          <string name="Name">ButtonBlue</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.503534</X>
+            <Y>23.710003</Y>
+            <Z>127.740793</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">true</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">1855172</Color3uint8>
+          <token name="Material">272</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.2599945</X>
+            <Y>0.6199951</Y>
+            <Z>0.6199951</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+        <Item class="ProximityPrompt" referent="158">
+          <Properties>
+            <string name="Name">PressPrompt</string>
+            <string name="ActionText">Press</string>
+            <float name="HoldDuration">0</float>
+            <token name="KeyboardKeyCode">101</token>
+            <float name="MaxActivationDistance">7</float>
+            <string name="ObjectText">Blue Button</string>
+            <bool name="RequiresLineOfSight">false</bool>
+          </Properties>
+        </Item>
+        <Item class="ClickDetector" referent="159">
+          <Properties>
+            <string name="Name">PressClick</string>
+            <float name="MaxActivationDistance">10</float>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="160">
+        <Properties>
+          <string name="Name">ButtonLabelBlue</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>35.495905</X>
+            <Y>23.010006</Y>
+            <Z>127.900611</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">14078142</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>0.7200012</X>
+            <Y>0.27999878</Y>
+            <Z>0.039993286</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+        <Item class="SurfaceGui" referent="161">
+          <Properties>
+            <string name="Name">Label</string>
+            <bool name="AlwaysOnTop">false</bool>
+            <token name="Face">5</token>
+            <float name="LightInfluence">1</float>
+            <float name="PixelsPerStud">100</float>
+            <token name="SizingMode">1</token>
+          </Properties>
+          <Item class="TextLabel" referent="162">
+            <Properties>
+              <string name="Name">Text</string>
+              <float name="BackgroundTransparency">1</float>
+              <Font name="FontFace">
+                <Family>
+                  <url>rbxasset://fonts/families/GothamSSm.json</url>
+                </Family>
+                <Weight>900</Weight>
+                <Style>Normal</Style>
+              </Font>
+              <UDim2 name="Position">
+                <XS>0.04</XS>
+                <XO>0</XO>
+                <YS>0.08</YS>
+                <YO>0</YO>
+              </UDim2>
+              <UDim2 name="Size">
+                <XS>0.92</XS>
+                <XO>0</XO>
+                <YS>0.84</YS>
+                <YO>0</YO>
+              </UDim2>
+              <string name="Text">BLUE</string>
+              <Color3 name="TextColor3">
+                <R>0.10980392</R>
+                <G>0.30588236</G>
+                <B>0.76862746</B>
+              </Color3>
+              <bool name="TextScaled">true</bool>
+              <bool name="TextWrapped">true</bool>
+            </Properties>
+          </Item>
+        </Item>
+      </Item>
+      <Item class="Part" referent="163">
+        <Properties>
+          <string name="Name">ButtonBezelGreen</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>34.697765</X>
+            <Y>23.710003</Y>
+            <Z>127.842489</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">1579549</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.13999939</X>
+            <Y>0.80000305</Y>
+            <Z>0.80000305</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="164">
+        <Properties>
+          <string name="Name">ButtonGreen</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>34.70444</X>
+            <Y>23.710003</Y>
+            <Z>127.702649</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">true</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">2004540</Color3uint8>
+          <token name="Material">272</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.2599945</X>
+            <Y>0.6199951</Y>
+            <Z>0.6199951</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+        <Item class="ProximityPrompt" referent="165">
+          <Properties>
+            <string name="Name">PressPrompt</string>
+            <string name="ActionText">Press</string>
+            <float name="HoldDuration">0</float>
+            <token name="KeyboardKeyCode">101</token>
+            <float name="MaxActivationDistance">7</float>
+            <string name="ObjectText">Green Button</string>
+            <bool name="RequiresLineOfSight">false</bool>
+          </Properties>
+        </Item>
+        <Item class="ClickDetector" referent="166">
+          <Properties>
+            <string name="Name">PressClick</string>
+            <float name="MaxActivationDistance">10</float>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="167">
+        <Properties>
+          <string name="Name">ButtonLabelGreen</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>34.696811</X>
+            <Y>23.010006</Y>
+            <Z>127.862467</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">14078142</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>0.7200012</X>
+            <Y>0.27999878</Y>
+            <Z>0.039993286</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+        <Item class="SurfaceGui" referent="168">
+          <Properties>
+            <string name="Name">Label</string>
+            <bool name="AlwaysOnTop">false</bool>
+            <token name="Face">5</token>
+            <float name="LightInfluence">1</float>
+            <float name="PixelsPerStud">100</float>
+            <token name="SizingMode">1</token>
+          </Properties>
+          <Item class="TextLabel" referent="169">
+            <Properties>
+              <string name="Name">Text</string>
+              <float name="BackgroundTransparency">1</float>
+              <Font name="FontFace">
+                <Family>
+                  <url>rbxasset://fonts/families/GothamSSm.json</url>
+                </Family>
+                <Weight>900</Weight>
+                <Style>Normal</Style>
+              </Font>
+              <UDim2 name="Position">
+                <XS>0.04</XS>
+                <XO>0</XO>
+                <YS>0.08</YS>
+                <YO>0</YO>
+              </UDim2>
+              <UDim2 name="Size">
+                <XS>0.92</XS>
+                <XO>0</XO>
+                <YS>0.84</YS>
+                <YO>0</YO>
+              </UDim2>
+              <string name="Text">GREEN</string>
+              <Color3 name="TextColor3">
+                <R>0.11764706</R>
+                <G>0.5882353</G>
+                <B>0.23529412</B>
+              </Color3>
+              <bool name="TextScaled">true</bool>
+              <bool name="TextWrapped">true</bool>
+            </Properties>
+          </Item>
+        </Item>
+      </Item>
+      <Item class="Part" referent="170">
+        <Properties>
+          <string name="Name">ButtonBezelYellow</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>33.898671</X>
+            <Y>23.710003</Y>
+            <Z>127.804345</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">1579549</Color3uint8>
+          <token name="Material">1088</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.13999939</X>
+            <Y>0.80000305</Y>
+            <Z>0.80000305</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="171">
+        <Properties>
+          <string name="Name">ButtonYellow</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>33.905347</X>
+            <Y>23.710003</Y>
+            <Z>127.664504</Z>
+            <R00>0.04768</R00>
+            <R01>0</R01>
+            <R02>0.998863</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.998863</R20>
+            <R21>0</R21>
+            <R22>0.04768</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">true</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">16042526</Color3uint8>
+          <token name="Material">272</token>
+          <token name="shape">2</token>
+          <Vector3 name="size">
+            <X>0.2599945</X>
+            <Y>0.6199951</Y>
+            <Z>0.6199951</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+        <Item class="ProximityPrompt" referent="172">
+          <Properties>
+            <string name="Name">PressPrompt</string>
+            <string name="ActionText">Press</string>
+            <float name="HoldDuration">0</float>
+            <token name="KeyboardKeyCode">101</token>
+            <float name="MaxActivationDistance">7</float>
+            <string name="ObjectText">Yellow Button</string>
+            <bool name="RequiresLineOfSight">false</bool>
+          </Properties>
+        </Item>
+        <Item class="ClickDetector" referent="173">
+          <Properties>
+            <string name="Name">PressClick</string>
+            <float name="MaxActivationDistance">10</float>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="174">
+        <Properties>
+          <string name="Name">ButtonLabelYellow</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>33.897718</X>
+            <Y>23.010006</Y>
+            <Z>127.824322</Z>
+            <R00>0.998863</R00>
+            <R01>0</R01>
+            <R02>-0.04768</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.04768</R20>
+            <R21>0</R21>
+            <R22>0.998863</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">14078142</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>0.7200012</X>
+            <Y>0.27999878</Y>
+            <Z>0.039993286</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+        </Properties>
+        <Item class="SurfaceGui" referent="175">
+          <Properties>
+            <string name="Name">Label</string>
+            <bool name="AlwaysOnTop">false</bool>
+            <token name="Face">5</token>
+            <float name="LightInfluence">1</float>
+            <float name="PixelsPerStud">100</float>
+            <token name="SizingMode">1</token>
+          </Properties>
+          <Item class="TextLabel" referent="176">
+            <Properties>
+              <string name="Name">Text</string>
+              <float name="BackgroundTransparency">1</float>
+              <Font name="FontFace">
+                <Family>
+                  <url>rbxasset://fonts/families/GothamSSm.json</url>
+                </Family>
+                <Weight>900</Weight>
+                <Style>Normal</Style>
+              </Font>
+              <UDim2 name="Position">
+                <XS>0.04</XS>
+                <XO>0</XO>
+                <YS>0.08</YS>
+                <YO>0</YO>
+              </UDim2>
+              <UDim2 name="Size">
+                <XS>0.92</XS>
+                <XO>0</XO>
+                <YS>0.84</YS>
+                <YO>0</YO>
+              </UDim2>
+              <string name="Text">YELLOW</string>
+              <Color3 name="TextColor3">
+                <R>0.5882353</R>
+                <G>0.43137255</G>
+                <B>0</B>
+              </Color3>
+              <bool name="TextScaled">true</bool>
+              <bool name="TextWrapped">true</bool>
+            </Properties>
+          </Item>
+        </Item>
+      </Item>
+    </Item>
+      <Item class="Part" referent="177">
+      <Properties>
+        <string name="Name">GolfSafePlatform</string>
+        <bool name="Anchored">true</bool>
+        <token name="BottomSurface">0</token>
+        <CoordinateFrame name="CFrame">
+          <X>36.5952</X>
+          <Y>8.95</Y>
+          <Z>127.9421</Z>
+          <R00>0.998863</R00>
+          <R01>0</R01>
+          <R02>-0.04768</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0.04768</R20>
+          <R21>0</R21>
+          <R22>0.998863</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">true</bool>
+        <bool name="CanQuery">true</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">2236962</Color3uint8>
+        <token name="Material">816</token>
+        <Vector3 name="size">
+          <X>11</X>
+          <Y>18.1</Y>
+          <Z>8.5</Z>
+        </Vector3>
+        <token name="TopSurface">0</token>
+        <float name="Transparency">0</float>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="178">
+      <Properties>
+        <string name="Name">GolfSafeBackstop</string>
+        <bool name="Anchored">true</bool>
+        <token name="BottomSurface">0</token>
+        <CoordinateFrame name="CFrame">
+          <X>34.792912</X>
+          <Y>20.45</Y>
+          <Z>134.238369</Z>
+          <R00>0.998863</R00>
+          <R01>0</R01>
+          <R02>-0.04768</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0.04768</R20>
+          <R21>0</R21>
+          <R22>0.998863</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">true</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">2236962</Color3uint8>
+        <token name="Material">272</token>
+        <Vector3 name="size">
+          <X>12</X>
+          <Y>41.1</Y>
+          <Z>4.25</Z>
+        </Vector3>
+        <token name="TopSurface">0</token>
+        <float name="Transparency">1</float>
+      </Properties>
+    </Item>
+</Item>
+</roblox>

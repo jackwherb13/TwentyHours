@@ -1,0 +1,10 @@
+<roblox version="4">
+  <Item class="MaterialVariant" referent="RBX_RacGymHardwood">
+    <Properties>
+      <string name="Name">RacGymHardwood</string>
+      <token name="BaseMaterial">528</token>
+      <token name="MaterialPattern">0</token>
+      <float name="StudsPerTile">8</float>
+    </Properties>
+  </Item>
+</roblox>

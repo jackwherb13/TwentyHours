@@ -1,0 +1,2 @@
+-- Placeholder: replaces the leftover TwentyHours DanAppearance script in Studio,
+-- which repainted Workspace.Dan navy every second. Intentionally does nothing.

@@ -1,0 +1,22 @@
+{
+  "className": "Part",
+  "properties": {
+    "Anchored": true,
+    "CanCollide": false,
+    "Size": [
+      0.08,
+      0.18,
+      0.2
+    ],
+    "Position": [
+      12.02,
+      3.6,
+      19.95
+    ],
+    "Color": [
+      0.627,
+      0.647,
+      0.686
+    ]
+  }
+}
