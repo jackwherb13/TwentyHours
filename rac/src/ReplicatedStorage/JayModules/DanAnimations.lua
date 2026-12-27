@@ -43,9 +43,6 @@ DanAnimations.PublishedIds = {
 	PatrolWalk = "",
 	ChaseRun = "",
 	OutstretchedHands = "",
-	InternIdle = "",
-	InternChase = "",
-	InternDrag = "",
 }
 
 -- +1: +X swings limbs forward (Rig Builder R15). Set -1 if the stride is backward.
@@ -56,7 +53,6 @@ local KNEE_BEND_SIGN = -1
 -- Reach poses. Degrees forward. Flip the sign of these two if arms reach backward
 -- even when LIMB_FORWARD_SIGN is correct for the legs (unusual).
 local ARM_FORWARD_DEG = 92 -- outstretched, about 80-100 forward, both arms
-local DRAG_REACH_DEG = 70 -- escort pull, still clearly forward
 
 local PRIORITY = {
 	Idle = Enum.AnimationPriority.Idle,
@@ -191,38 +187,6 @@ local function locomotionJoints(s, spec)
 	}
 end
 
--- Both arms stay forward. shoR/shoL are a few degrees of sway on top of DRAG_REACH_DEG.
-local function dragJoints(s)
-	local function arm(side, sway)
-		local reach = DRAG_REACH_DEG + sway
-		return {
-			swingX(reach),
-			side * 6, -- open the hands slightly outward in yaw
-			side * 12, -- abduct
-			0,
-		}
-	end
-	local r = arm(1, s.shoR)
-	local l = arm(-1, s.shoL)
-	return {
-		LowerTorso = { 0, 0, 0, s.bob },
-		UpperTorso = { leanX(s.lean), s.yaw, s.roll, 0 },
-		Head = { 8, -s.yaw * 0.5, 0, 0 },
-		RightUpperArm = r,
-		RightLowerArm = { 32, 0, 0, 0 }, -- slight elbow flexion, not locked straight
-		RightHand = { -12, 0, -10, 0 }, -- wrists open, palms a little up
-		LeftUpperArm = l,
-		LeftLowerArm = { 32, 0, 0, 0 },
-		LeftHand = { -12, 0, 10, 0 },
-		RightUpperLeg = { swingX(s.hipR), 0, 0, 0 },
-		RightLowerLeg = { kneeX(s.kneeR), 0, 0, 0 },
-		RightFoot = { ankleX(s.ankR), 0, 0, 0 },
-		LeftUpperLeg = { swingX(s.hipL), 0, 0, 0 },
-		LeftLowerLeg = { kneeX(s.kneeL), 0, 0, 0 },
-		LeftFoot = { ankleX(s.ankL), 0, 0, 0 },
-	}
-end
-
 -- Hold. breath is 0 at the first and last key so the loop does not pop.
 -- The 0.35s ease-in is the track fade in Play / DanAnimator, not a rest pose
 -- at t=0 (that would replay every loop).
@@ -271,29 +235,6 @@ local function idleJoints(s)
 	}
 end
 
-local function internIdleJoints(s)
-	-- weight shift: roll > 0 leans onto the left leg, so the right knee softens
-	local rightKnee = 4 + math.max(s.shift, 0) * 10
-	local leftKnee = 4 + math.max(-s.shift, 0) * 10
-	return {
-		LowerTorso = { 0, 0, 0, 0 },
-		UpperTorso = { s.chest * LIMB_FORWARD_SIGN, s.yaw, s.roll, s.lift },
-		Head = { -2, s.neckY, -s.roll * 0.35, 0 },
-		RightUpperArm = { swingX(4 + s.arm * 0.3), 0, 6, 0 },
-		RightLowerArm = { 16, 0, 0, 0 },
-		RightHand = { -4, 0, -5, 0 },
-		LeftUpperArm = { swingX(4 - s.arm * 0.3), 0, -6, 0 },
-		LeftLowerArm = { 16, 0, 0, 0 },
-		LeftHand = { -4, 0, 5, 0 },
-		RightUpperLeg = { 0, 0, 0, 0 },
-		RightLowerLeg = { kneeX(rightKnee), 0, 0, 0 },
-		RightFoot = { 0, 0, 0, 0 },
-		LeftUpperLeg = { 0, 0, 0, 0 },
-		LeftLowerLeg = { kneeX(leftKnee), 0, 0, 0 },
-		LeftFoot = { 0, 0, 0, 0 },
-	}
-end
-
 local function makeKeyframe(time, joints, easing)
 	local kf = Instance.new("Keyframe")
 	kf.Time = time
@@ -318,9 +259,6 @@ end
 -- CLIPMETA	PatrolWalk	1.0	true	Movement	9
 -- CLIPMETA	ChaseRun	0.55	true	Movement	9
 -- CLIPMETA	OutstretchedHands	1.2	true	Action	9
--- CLIPMETA	InternIdle	2.0	true	Idle	9
--- CLIPMETA	InternChase	0.48	true	Movement	9
--- CLIPMETA	InternDrag	1.15	true	Action	9
 
 local CLIPS = {}
 
@@ -424,84 +362,11 @@ CLIPS.OutstretchedHands = {
 	},
 }
 
--- Intern mill: a little faster than Dan's idle, looks around, shifts weight.
--- CLIPMETA	InternIdle	2.0	true	Idle	9
-CLIPS.InternIdle = {
-	priority = "Idle",
-	loop = true,
-	fade = 0.16,
-	easing = "Cubic",
-	kind = "iidle",
-	keys = {
-		{t=0, chest=0, yaw=0, roll=0, lift=0, neckY=0, arm=0, shift=0},
-		{t=0.25, chest=0.8, yaw=2.1213, roll=3.5355, lift=0.015, neckY=5.6569, arm=3.5355, shift=0.7071},
-		{t=0.5, chest=0, yaw=3, roll=5, lift=0, neckY=8, arm=5, shift=1},
-		{t=0.75, chest=-0.8, yaw=2.1213, roll=3.5355, lift=0.015, neckY=5.6569, arm=3.5355, shift=0.7071},
-		{t=1, chest=0, yaw=0, roll=0, lift=0, neckY=0, arm=0, shift=0},
-		{t=1.25, chest=0.8, yaw=-2.1213, roll=-3.5355, lift=0.015, neckY=-5.6569, arm=-3.5355, shift=-0.7071},
-		{t=1.5, chest=0, yaw=-3, roll=-5, lift=0, neckY=-8, arm=-5, shift=-1},
-		{t=1.75, chest=-0.8, yaw=-2.1213, roll=-3.5355, lift=0.015, neckY=-5.6569, arm=-3.5355, shift=-0.7071},
-		{t=2, chest=0, yaw=0, roll=0, lift=0, neckY=0, arm=0, shift=0},
-	},
-}
-
--- Intern chase. Shorter cycle than Dan's run, arms pump a bit harder.
--- CLIPMETA	InternChase	0.48	true	Movement	9
-CLIPS.InternChase = {
-	priority = "Movement",
-	loop = true,
-	fade = 0.14,
-	easing = "Cubic",
-	kind = "loco",
-	armOut = 7,
-	neckX = 10,
-	elbowBackBase = 20,
-	elbowBackScale = 0.50,
-	elbowFwdBase = 14,
-	elbowFwdScale = 0.14,
-	keys = {
-		{t=0, hipR=40, kneeR=16, ankR=16, hipL=-38, kneeL=14, ankL=-20, shoR=-44, shoL=40, yaw=-10, lean=12, roll=-4, bob=0.02},
-		{t=0.06, hipR=26, kneeR=24, ankR=4, hipL=-14, kneeL=64, ankL=-2, shoR=-26, shoL=22, yaw=-5, lean=11, roll=-2, bob=0.07},
-		{t=0.12, hipR=0, kneeR=30, ankR=-12, hipL=8, kneeL=74, ankL=14, shoR=2, shoL=0, yaw=0, lean=10, roll=0, bob=0.12},
-		{t=0.18, hipR=-26, kneeR=18, ankR=-18, hipL=24, kneeL=28, ankL=6, shoR=26, shoL=-24, yaw=6, lean=11, roll=2, bob=0.06},
-		{t=0.24, hipR=-38, kneeR=14, ankR=-20, hipL=40, kneeL=16, ankL=16, shoR=40, shoL=-44, yaw=10, lean=12, roll=4, bob=0.02},
-		{t=0.3, hipR=-14, kneeR=64, ankR=-2, hipL=26, kneeL=24, ankL=4, shoR=22, shoL=-26, yaw=5, lean=11, roll=2, bob=0.07},
-		{t=0.36, hipR=8, kneeR=74, ankR=14, hipL=0, kneeL=30, ankL=-12, shoR=0, shoL=2, yaw=0, lean=10, roll=0, bob=0.12},
-		{t=0.42, hipR=24, kneeR=28, ankR=6, hipL=-26, kneeL=18, ankL=-18, shoR=-24, shoL=26, yaw=-6, lean=11, roll=-2, bob=0.06},
-		{t=0.48, hipR=40, kneeR=16, ankR=16, hipL=-38, kneeL=14, ankL=-20, shoR=-44, shoL=40, yaw=-10, lean=12, roll=-4, bob=0.02},
-	},
-}
-
--- Intern escort. Slow walk, both arms reaching forward the whole cycle.
--- shoR/shoL are sway on top of DRAG_REACH_DEG, so the arms never drop.
--- CLIPMETA	InternDrag	1.15	true	Action	9
-CLIPS.InternDrag = {
-	priority = "Action",
-	loop = true,
-	fade = 0.2,
-	easing = "Cubic",
-	kind = "drag",
-	keys = {
-		{t=0, hipR=22, kneeR=8, ankR=10, hipL=-20, kneeL=6, ankL=-12, shoR=-4, shoL=5, yaw=-4, lean=10, roll=-1, bob=0.01},
-		{t=0.1437, hipR=14, kneeR=12, ankR=2, hipL=-8, kneeL=36, ankL=-2, shoR=-2, shoL=3, yaw=-2, lean=9, roll=0, bob=0.04},
-		{t=0.2875, hipR=0, kneeR=16, ankR=-6, hipL=2, kneeL=48, ankL=8, shoR=0, shoL=0, yaw=0, lean=8, roll=0, bob=0.06},
-		{t=0.4312, hipR=-14, kneeR=10, ankR=-12, hipL=12, kneeL=18, ankL=4, shoR=3, shoL=-2, yaw=2, lean=9, roll=1, bob=0.03},
-		{t=0.575, hipR=-20, kneeR=6, ankR=-12, hipL=22, kneeL=8, ankL=10, shoR=5, shoL=-4, yaw=4, lean=10, roll=1, bob=0.01},
-		{t=0.7188, hipR=-8, kneeR=36, ankR=-2, hipL=14, kneeL=12, ankL=2, shoR=3, shoL=-2, yaw=2, lean=9, roll=0, bob=0.04},
-		{t=0.8625, hipR=2, kneeR=48, ankR=8, hipL=0, kneeL=16, ankL=-6, shoR=0, shoL=0, yaw=0, lean=8, roll=0, bob=0.06},
-		{t=1.0062, hipR=12, kneeR=18, ankR=4, hipL=-14, kneeL=10, ankL=-12, shoR=-2, shoL=3, yaw=-2, lean=9, roll=-1, bob=0.03},
-		{t=1.15, hipR=22, kneeR=8, ankR=10, hipL=-20, kneeL=6, ankL=-12, shoR=-4, shoL=5, yaw=-4, lean=10, roll=-1, bob=0.01},
-	},
-}
-
 DanAnimations.Order = {
 	"Idle",
 	"PatrolWalk",
 	"ChaseRun",
 	"OutstretchedHands",
-	"InternIdle",
-	"InternChase",
-	"InternDrag",
 }
 
 local R15_PARTS = {
@@ -545,14 +410,10 @@ DanAnimations.PartToMotor = {
 local function jointsFor(clip, sample)
 	if clip.kind == "loco" then
 		return locomotionJoints(sample, clip)
-	elseif clip.kind == "drag" then
-		return dragJoints(sample)
 	elseif clip.kind == "hold" then
 		return holdJoints(sample)
 	elseif clip.kind == "idle" then
 		return idleJoints(sample)
-	elseif clip.kind == "iidle" then
-		return internIdleJoints(sample)
 	end
 	error("Unknown clip kind " .. tostring(clip.kind))
 end

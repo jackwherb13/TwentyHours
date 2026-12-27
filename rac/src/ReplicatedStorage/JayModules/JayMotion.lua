@@ -78,4 +78,13 @@ end
 Motion.Duration={Pickup=3.25,LockerGrab=3.85,Carry=30,Hang=1.1,Threat=1.2}
 Motion.Contact={Pickup=.72,LockerGrab=1.35}
 Motion.Release={Pickup=2.7,LockerGrab=3.3}
+function Motion.Doorway(p,weight,running)
+    local a=math.clamp(weight,0,1)
+    p.Waist=p.Waist*ang((running and -10 or -17)*a,15*a,3*a)
+    p.Neck=p.Neck*ang(-5*a,-12*a,0)
+    p.LeftShoulder=p.LeftShoulder*ang(12*a,0,5*a)
+    p.RightShoulder=p.RightShoulder*ang(-8*a,0,-5*a)
+    p.LeftElbow=p.LeftElbow*ang(12*a)
+    p.RightElbow=p.RightElbow*ang(12*a)
+end
 return Motion

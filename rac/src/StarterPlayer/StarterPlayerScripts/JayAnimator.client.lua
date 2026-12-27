@@ -2,7 +2,7 @@ local RunService=game:GetService("RunService")
 local CollectionService=game:GetService("CollectionService")
 local Modules=game:GetService("ReplicatedStorage"):WaitForChild("JayModules")
 local Motion=require(Modules:WaitForChild("JayMotion"))
-local Config=require(Modules.Config)
+local Movement=require(Modules:WaitForChild("NpcMotion"))
 local bound=setmetatable({},{__mode="k"})
 local function bind(jay)
     if bound[jay] then return end
@@ -11,7 +11,7 @@ local function bind(jay)
     bound[jay]=true
     local motors={}
     for _,m in ipairs(visual:GetDescendants()) do if m:IsA("Motor6D") then motors[m.Name]=m end end
-    local previous={}; local gaitPhase=0; local filteredSpeed=0; local movingLastFrame=false
+    local previous={}; local gaitPhase=0; local filteredSpeed=0; local gait="Idle"; local duck=0
     local root=jay:FindFirstChild("HumanoidRootPart")
     local lastPosition=root and root.Position
     local conn
@@ -35,13 +35,9 @@ local function bind(jay)
             local physicalSpeed=Vector3.new(velocity.X,0,velocity.Z).Magnitude
             if physicalSpeed<100 then speed=physicalSpeed*.85+math.min(speed,50)*.15 end
         end
-        filteredSpeed+=(speed-filteredSpeed)*(1-math.exp(-math.min(dt,.1)*7))
-        local requested=jay:GetAttribute("JayLocomotion") or "Idle"
-        local state="Idle"
-        if filteredSpeed>(movingLastFrame and .35 or .85) then
-            state=(requested=="Run" or filteredSpeed>18) and "Run" or "Walk"
-        end
-        movingLastFrame=state~="Idle"
+        filteredSpeed=Movement.smooth(filteredSpeed,speed,dt,13)
+        gait=Movement.gait(filteredSpeed,gait,jay:GetAttribute("JayLocomotion")=="Run" or filteredSpeed>18)
+        local state=gait
         if active then state=action end
         local run=state=="Run"
         if state=="Walk" or run then
@@ -50,7 +46,14 @@ local function bind(jay)
         end
         local start=jay:GetAttribute("JayActionStart") or now
         local pose=Motion.Pose(state,active and math.max(0,now-start) or now,not active and gaitPhase or nil)
-        local transition=1-math.exp(-dt*14)
+        -- One local pose writer. Lead with the shoulder, keep the feet on their gait,
+        -- counter-rotate the head and let capture actions take priority.
+        local target=if active then 0 else (jay:GetAttribute("DoorwayBlend") or 0)
+        duck=Movement.smooth(duck,target,dt,if target>duck then 19 else 11)
+        if not active and duck>0.005 then
+            Motion.Doorway(pose,duck,run)
+        end
+        local transition=1-math.exp(-dt*18)
         for name,m in pairs(motors) do
             local result=(previous[name] or CFrame.identity):Lerp(pose[name] or CFrame.identity,transition)
             m.Transform=result; previous[name]=result

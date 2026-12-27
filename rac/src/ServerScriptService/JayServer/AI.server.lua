@@ -578,7 +578,10 @@ local function gymExitStep(token)
 	gymGuideLeaf = leafId
 	local speed = Config.JayWanderSpeed or 8
 	humanoid.WalkSpeed = speed
-	if flat(gymSide - root.Position).Magnitude > 1.6 then
+	local normal = flat(hallSide - gymSide).Unit
+	local fromFront = flat(root.Position - gymSide)
+	local aligned = fromFront:Dot(normal) >= 0 and math.abs(fromFront:Dot(Vector3.new(-normal.Z,0,normal.X))) < 0.8
+	if not aligned and flat(gymSide - root.Position).Magnitude > 1.6 then
 		JayPatrol.LogStuck(root.Position, leafId, "guide-to-leaf-front")
 		-- beside the jamb the straight line to the leaf front can clip the open leaf / jamb: first step
 		-- straight into the gym, perpendicular to the wall, to get clear of it
@@ -624,13 +627,13 @@ local function gymExitStep(token)
 			return false
 		end
 	end
+	if token ~= wanderToken then return true end
 	-- straight through the leaf centre (the opening is 3.99 wide; going straight keeps him off the jambs)
 	JayPatrol.LogStuck(root.Position, leafId, "cross-leaf")
 	local t0 = os.clock()
 	humanoid:MoveTo(hallSide)
 	while token == wanderToken and os.clock() - t0 < 5 do
 		if flat(hallSide - root.Position).Magnitude < 1.5 then break end
-		humanoid:MoveTo(hallSide)
 		task.wait(0.08)
 	end
 	if flat(hallSide - root.Position).Magnitude < 2.5 then

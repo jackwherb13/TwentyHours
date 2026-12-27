@@ -13,12 +13,8 @@
 --   1. Finds the header slab(s) over each gym exit leaf and gives them PathfindingModifier PassThrough (the lower
 --      wall and jambs under 5.1 still block navmesh everywhere else), adds a bidirectional PathfindingLink per leaf,
 --      and NoCollisionConstraints between Jay's root and those headers only.
---   2. Procedural "squeeze": near any tight, low-header opening (the gym exit portals, or any doorway detected by
---      raycasts ahead of Jay), Jay hunches under the header, twists his shoulders sideways, pulls his arms in and
---      slows to SqueezeSpeedFactor of his speed, then bursts back to full speed on the other side. Server-side
---      Motor6D.C0 overlay (cached original C0, always restored); the client JayAnimator's Motor6D.Transform layers
---      on top. While squeezing, Jay's non-root parts stop colliding (restored after); the root still collides, so
---      he can never pass through a wall or fall through a floor.
+--   2. Detect actual crossings. Send a blend weight to the client animator. Never rewrite joint
+--      rest frames or WalkSpeed. Keep the root solid while temporarily clearing body collision.
 --   3. [JayGymExit] logs: headers found, opening width/height, path self-test from the gym to the hallway.
 local CollectionService = game:GetService("CollectionService")
 local PathfindingService = game:GetService("PathfindingService")
@@ -41,12 +37,9 @@ local CFG = {
 	SelfTestTo = { Vector3.new(52.8, 1.5, 46.6), Vector3.new(52.8, 1.5, 42.0) }, -- hallway outside the gym
 	-- squeeze animation
 	SqueezeRadius = 5, -- studs: starts blending in this far from a tight opening
-	SqueezeFull = 1.2, -- fully squeezed this close
 	LowHeaderMax = 6.4, -- an opening counts as tight when its header is below this (studs above Jay's feet)
 	NarrowMax = 6, -- ...and both side walls are within this total width
-	SqueezeSpeedFactor = 0.7,
-	HunchDeg = 24, DropStuds = 0.55, TwistDeg = 45, NeckDeg = 22, WaistDeg = 12,
-	ShoulderFwdDeg = 40, ShoulderInDeg = 22, ElbowDeg = 50,
+
 }
 
 local function log(fmt, ...) print("[JayGymExit] " .. string.format(fmt, ...)) end
@@ -200,78 +193,24 @@ end)
 end
 
 ---------------------------------------------------------------- 2. squeeze animation
-local SKIP_JOINT = {}
-local joints = {} -- { m = JointInstance, kind = "root"|name, orig = CFrame? }
-local function collectJoints()
-	joints = {}
-	for _, m in ipairs(jay:GetDescendants()) do
-		if (m:IsA("Motor6D") or m:IsA("Weld")) and m.Part0 and m.Part1 then
-			local kind
-			if m.Part0 == root and m.Part1 ~= root then kind = "root"
-			elseif m:IsA("Motor6D") and (m.Name == "Waist" or m.Name == "Neck" or m.Name == "LeftShoulder" or m.Name == "RightShoulder"
-				or m.Name == "LeftElbow" or m.Name == "RightElbow") then kind = m.Name end
-			if kind and not SKIP_JOINT[m] then table.insert(joints, { m = m, kind = kind }) end
-		end
-	end
-end
-collectJoints()
-local kinds = {}
-for _, j in ipairs(joints) do kinds[j.kind] = (kinds[j.kind] or 0) + 1 end
-local kt = {}
-for k, n in pairs(kinds) do table.insert(kt, k .. "=" .. n) end
-table.sort(kt)
-log("squeeze rig: %d joints (%s)", #joints, table.concat(kt, " "))
-
-local R = math.rad
--- desired rotations, expressed in Jay's root space (forward = -Z, up = +Y, right = +X)
-local function rootOverlay(a)
-	return CFrame.new(0, -CFG.DropStuds * a, 0) * CFrame.Angles(0, R(CFG.TwistDeg) * a, 0) * CFrame.Angles(-R(CFG.HunchDeg) * a, 0, 0)
-end
-local function jointRot(kind, a)
-	if kind == "Waist" then return CFrame.Angles(-R(CFG.WaistDeg) * a, 0, 0) end
-	if kind == "Neck" then return CFrame.Angles(-R(CFG.NeckDeg) * a, 0, R(8) * a) end
-	if kind == "LeftShoulder" then return CFrame.Angles(R(CFG.ShoulderFwdDeg) * a, 0, R(CFG.ShoulderInDeg) * a) end
-	if kind == "RightShoulder" then return CFrame.Angles(R(CFG.ShoulderFwdDeg) * a, 0, -R(CFG.ShoulderInDeg) * a) end
-	if kind == "LeftElbow" or kind == "RightElbow" then return CFrame.Angles(R(CFG.ElbowDeg) * a, 0, 0) end
-	return CFrame.identity
-end
-
-local alpha, squeezing = 0, false
+local Motion = require(ReplicatedStorage.JayModules.NpcMotion)
 local savedCollide = {}
-local speedBase, speedSet = nil, nil
-local lastReason = ""
-
-local function beginSqueeze()
-	squeezing = true
-	collectJoints()
-	for _, j in ipairs(joints) do
-		j.orig = j.m.C0
-		local p0 = j.m.Part0
-		j.space = root.CFrame:ToObjectSpace(p0.CFrame).Rotation -- parent part orientation in root space
-	end
-	for _, p in ipairs(jay:GetDescendants()) do
-		if p:IsA("BasePart") and p ~= root and p.CanCollide then savedCollide[p] = true; p.CanCollide = false end
-	end
-end
-local function endSqueeze()
-	squeezing = false
-	for _, j in ipairs(joints) do if j.orig and j.m.Parent then j.m.C0 = j.orig end j.orig = nil end
-	for p in pairs(savedCollide) do if p.Parent then p.CanCollide = true end end
-	savedCollide = {}
-	if speedSet and math.abs(humanoid.WalkSpeed - speedSet) < 0.01 and speedBase then humanoid.WalkSpeed = speedBase end
-	speedBase, speedSet = nil, nil
-end
-local function applyPose(a)
-	for _, j in ipairs(joints) do
-		if j.orig and j.m.Parent then
-			local c0 = j.orig
-			if j.kind == "root" then
-				j.m.C0 = rootOverlay(a) * c0 -- in root space (Part0 is the root)
-			else
-				local rot = j.space:Inverse() * jointRot(j.kind, a) * j.space -- root-space rotation -> parent part space
-				j.m.C0 = CFrame.new(c0.Position) * rot * c0.Rotation
+local squeezing = false
+local function setClearance(enabled)
+	if enabled == squeezing then return end
+	squeezing = enabled
+	if enabled then
+		for _, part in ipairs(jay:GetDescendants()) do
+			if part:IsA("BasePart") and part ~= root and part.CanCollide then
+				savedCollide[part] = true
+				part.CanCollide = false
 			end
 		end
+	else
+		for part in pairs(savedCollide) do
+			if part.Parent then part.CanCollide = true end
+		end
+		table.clear(savedCollide)
 	end
 end
 
@@ -292,60 +231,49 @@ local function tightAt(p, feetY, side)
 	return l ~= nil and r ~= nil and (l.Position - r.Position).Magnitude <= CFG.NarrowMax
 end
 
-local acc, filterAt, target = 0, 0, 0
-local inGymExit = false
-RunService.PreSimulation:Connect(function(dt)
-	if not jay.Parent or not root.Parent then if squeezing then endSqueeze() end return end
+local acc, filterAt, holdUntil = 0, 0, 0
+local connection
+local function reset()
+	setClearance(false)
+	jay:SetAttribute("DoorwayBlend", nil)
+	if connection then connection:Disconnect() end
+end
+script.Destroying:Connect(reset)
+connection = RunService.Heartbeat:Connect(function(dt)
+	if not jay.Parent or not root.Parent or humanoid.Health <= 0 then reset(); return end
 	acc += dt
+	if acc < 0.05 then return end
+	acc = 0
 	local now = os.clock()
-	if acc >= 0.1 then
-		acc = 0
-		if now - filterAt > 2 then rp.FilterDescendantsInstances = excludeList(); filterAt = now end
-		local feetY = root.Position.Y - root.Size.Y / 2 - humanoid.HipHeight
-		local pos = Vector3.new(root.Position.X, feetY, root.Position.Z)
-		local vel = root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)
-		local busy = (jay:GetAttribute("JayAction") ~= nil and workspace:GetServerTimeNow() < (jay:GetAttribute("JayActionEnd") or 0))
-		local best, reason = math.huge, ""
-		-- gym exit portals
-		for _, pt in ipairs(CFG.Portals) do
-			local d = pos - pt.center
-			local lateral = math.abs(d:Dot(pt.along or CFG.WallAlong))
-			local depth = math.abs(d:Dot(pt.inward or Vector3.zAxis))
-			if lateral < pt.width / 2 + 1 and math.abs(d.Y) < 4 and depth < best then best, reason = depth, pt.id end
+	if now >= filterAt then rp.FilterDescendantsInstances = excludeList(); filterAt = now + 2 end
+	local feetY = root.Position.Y - root.Size.Y / 2 - humanoid.HipHeight
+	local pos = Vector3.new(root.Position.X, feetY, root.Position.Z)
+	local vel = root.AssemblyLinearVelocity * Vector3.new(1,0,1)
+	local dir = if vel.Magnitude > 0.5 then vel.Unit else Vector3.zero
+	local target = 0
+	local atPortal = false
+	for _, pt in ipairs(CFG.Portals) do
+		local d = pos - pt.center
+		local along = pt.along or CFG.WallAlong
+		local normal = pt.inward or Vector3.new(-along.Z,0,along.X)
+		local depth, lateral = math.abs(d:Dot(normal)), math.abs(d:Dot(along))
+		if math.abs(d.Y) < 4 and lateral < pt.width / 2 + 1 and depth <= CFG.SqueezeRadius then
+			atPortal = true
+			target = math.max(target, Motion.doorWeight(depth, lateral, pt.width / 2, math.abs(dir:Dot(normal))))
 		end
-		-- any other tight doorway just ahead of him
-		if best > CFG.SqueezeRadius and vel.Magnitude > 2 then
-			local dir = vel.Unit
-			local side = Vector3.new(-dir.Z, 0, dir.X)
-			for _, ahead in ipairs({ 0, 1.5, 3, 4.5 }) do
-				if tightAt(pos + dir * ahead, feetY, side) then best, reason = ahead, "tight opening"; break end
+	end
+	if not atPortal and vel.Magnitude > 2 then
+		local side = Vector3.new(-dir.Z, 0, dir.X)
+		for _, ahead in ipairs({0, 1, 2, 3, 4}) do
+			if tightAt(pos + dir * ahead, feetY, side) then
+				target = Motion.doorWeight(ahead, 0, 1, 1)
+				break
 			end
 		end
-		target = (not busy and best < CFG.SqueezeRadius) and math.clamp(1 - (best - CFG.SqueezeFull) / (CFG.SqueezeRadius - CFG.SqueezeFull), 0, 1) or 0
-		if target > 0 and reason ~= lastReason then
-			log("SQUEEZE|Jay squeezing through %s at %s", reason, v3(root.Position))
-			lastReason = reason
-		elseif target == 0 then lastReason = "" end
-		-- report the moment he actually crosses out of / into the gym through the exit
-		local insideGym = root.Position.Z > 50.6 and root.Position.X > -27 and root.Position.X < 84 and root.Position.Z < 134 and math.abs(feetY) < 4
-		if inGymExit ~= insideGym then
-			log(insideGym and "Jay entered the RAC Gym at %s" or "EXIT|Jay left the RAC Gym at %s", v3(root.Position))
-			inGymExit = insideGym
-		end
 	end
-	-- smooth blend in/out
-	alpha += (target - alpha) * (1 - math.exp(-dt * (target > alpha and 7 or 5)))
-	if alpha < 0.01 and target == 0 then
-		if squeezing then alpha = 0; endSqueeze() end
-		return
-	end
-	if not squeezing then beginSqueeze() end
-	applyPose(alpha)
-	-- slow while squeezing; full speed back the moment he is through (AI rewrites WalkSpeed, so track its value)
-	if speedSet == nil or math.abs(humanoid.WalkSpeed - speedSet) > 0.01 then speedBase = humanoid.WalkSpeed end
-	speedSet = speedBase * (1 - (1 - CFG.SqueezeSpeedFactor) * alpha)
-	humanoid.WalkSpeed = speedSet
+	if target > 0 then holdUntil = now + 0.14 end
+	if target == 0 and now < holdUntil then return end
+	setClearance(target > 0)
+	local weight = math.round(target * 20) / 20
+	if jay:GetAttribute("DoorwayBlend") ~= weight then jay:SetAttribute("DoorwayBlend", weight) end
 end)
-
-jay.AncestryChanged:Connect(function() if not jay.Parent and squeezing then endSqueeze() end end)
-log("ready: %d gym exit portal(s), squeeze animation armed (radius %.1f, speed x%.2f)", #CFG.Portals, CFG.SqueezeRadius, CFG.SqueezeSpeedFactor)

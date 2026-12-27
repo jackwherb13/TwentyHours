@@ -134,7 +134,7 @@ Config.InternDetectRadius = 10 -- same for interns (spot range)
 Config.ChasePersistRadius = 42 -- (was 36) after spotted/caught attention, chase until beyond this
 Config.EscortArriveDistance = 8 -- escorted player "close enough" to Dan for camera beat
 Config.InternSpawnOffset = Vector3.new(3, 0, 3) -- offset from Dan when spawning
-Config.MaxInternsAlive = 4 -- hard cap
+Config.MaxInternsAlive = 0 -- protect older Studio copies of the spawner
 
 -- Keep Dan on the RAC second floor: he won't spot/chase anyone off that floor,
 -- and gives up a chase if he starts to leave it. Floor height comes from his

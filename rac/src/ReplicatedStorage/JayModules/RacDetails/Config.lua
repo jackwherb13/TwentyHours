@@ -191,7 +191,7 @@ C.Props = {
 		flyers = {
 			{ text = "INTRAMURAL\nVOLLEYBALL\nSIGN UPS", bg = Y, fg = G, x = -1.6, y = 0.7, w = 1.3, h = 1.5, r = -4 },
 			{ text = "SUNRISE YOGA\n6 AM\nRAC 2", bg = "#D6EAF8", x = -1.5, y = -0.9, w = 1.3, h = 1.2, r = 3 },
-			{ photo = true, title = "MISSING", text = "HAVE YOU SEEN THIS INTERN?\nLast seen: RAC floor 1\nworking his 20th hour", x = 0.1, y = 0.05, w = 1.7, h = 2.7, r = 1 },
+			{ photo = true, title = "MISSING", text = "HAVE YOU SEEN THIS ATHLETE?\nLast seen: RAC floor 1\nworking his 20th hour", x = 0.1, y = 0.05, w = 1.7, h = 2.7, r = 1 },
 			{ text = "LOST:\nAIRPODS\nreward", bg = "#FFFFFF", x = 1.7, y = 0.9, w = 1.1, h = 1.0, r = 6 },
 			{ text = "MASON VB\nHOME MATCH\nFRI 7PM", bg = G, fg = Y, x = 1.7, y = -0.6, w = 1.2, h = 1.4, r = -3 },
 		} },

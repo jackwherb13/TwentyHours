@@ -2,7 +2,7 @@
 	Script: RemotesBootstrap
 	Place in: ServerScriptService.20HoursDan.RemotesBootstrap
 
-	IMPORTANT: Name this so it runs before DanAI / InternSystem
+	IMPORTANT: Name this so it runs before DanAI
 	(e.g. keep the name "RemotesBootstrap", or prefix "0_" / "A_").
 
 	Ensures ReplicatedStorage.20HoursDan exists with:
@@ -11,6 +11,15 @@
 ]]
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+-- Older Team Create places preserve scripts outside the current Rojo manifest.
+-- Retire only the known NPC scripts without deleting any Studio instances.
+local server = game:GetService("ServerScriptService")
+for _, item in ipairs({{"20HoursDan","InternSystem"},{"JayServer","InternAnimator"},{"JayServer","InternAppearance"}}) do
+	local folder = server:FindFirstChild(item[1])
+	local legacy = folder and folder:FindFirstChild(item[2])
+	if legacy and legacy:IsA("Script") then legacy.Enabled = false end
+end
 
 local FOLDER = "20HoursDan"
 local REMOTE_NAMES = {
