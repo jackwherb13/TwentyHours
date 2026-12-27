@@ -189,6 +189,7 @@ local cinematicActive = false
 local cinematicStart = 0
 local lastLoggedShot = 0
 local thirdPersonActive = false
+local sprintGui, sprintGuiEnabled
 
 local function saveCameraState()
 	if camSaved then return end
@@ -202,9 +203,19 @@ local function saveCameraState()
 	}
 end
 
+local function bindLivingCameraSubject()
+	local cam = Workspace.CurrentCamera
+	local char = player.Character
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	if cam and hum and hum.Health > 0 and cam.CameraSubject ~= hum then
+		cam.CameraSubject = hum
+	end
+end
+
 local function enterThirdPerson()
 	saveCameraState()
 	thirdPersonActive = true
+	bindLivingCameraSubject()
 	player:SetAttribute(CAM.ForceAttribute, true)
 	player.CameraMode = Enum.CameraMode.Classic
 	player.CameraMaxZoomDistance = CAM.StartZoom
@@ -365,6 +376,7 @@ end
 local endingRenderConn = nil
 local function onEndingRenderStep(dt)
 	if Workspace:GetAttribute("RacEndingActive") == true then
+		if thirdPersonActive and not cinematicActive then bindLivingCameraSubject() end
 		local char = player.Character
 		local id = localDanceId()
 		if char and char.Parent then
@@ -747,6 +759,11 @@ local endingStarted = false
 local function beginShowcase()
 	if endingStarted then return end
 	endingStarted = true
+	sprintGui = player:WaitForChild("PlayerGui"):FindFirstChild("SprintMeterGui")
+	if sprintGui and sprintGui:IsA("ScreenGui") then
+		sprintGuiEnabled = sprintGui.Enabled
+		sprintGui.Enabled = false
+	end
 	ensureEndingRenderLoop()
 	UserInputService.MouseIconEnabled = true
 	buildHud()
@@ -756,6 +773,10 @@ end
 
 local function endShowcase()
 	endingStarted = false
+	if sprintGui and sprintGui.Parent and sprintGuiEnabled ~= nil then
+		sprintGui.Enabled = sprintGuiEnabled
+	end
+	sprintGui, sprintGuiEnabled = nil, nil
 	stopEndingRenderLoop()
 	stopCurrentTrack()
 	restoreCameraAll()
