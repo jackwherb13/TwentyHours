@@ -14,6 +14,8 @@
 local PathfindingService = game:GetService("PathfindingService")
 local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
+local RunService = game:GetService("RunService")
+if not RunService:IsStudio() then return end
 
 local SPAWN_X, SPAWN_Z = 135.4, 44.7
 local ABOVE_FLOOR = 3
@@ -115,7 +117,7 @@ local function findStart(): (Vector3, string)
 	for _, p in ipairs(Players:GetPlayers()) do
 		local ch = p.Character
 		local hrp = ch and ch:FindFirstChild("HumanoidRootPart")
-		if hrp and hrp:IsA("BasePart") then
+		if hrp and hrp:IsA("BasePart") and math.abs(hrp.Position.Y - ABOVE_FLOOR) < 7 then
 			return hrp.Position, "HumanoidRootPart:" .. p.Name
 		end
 	end

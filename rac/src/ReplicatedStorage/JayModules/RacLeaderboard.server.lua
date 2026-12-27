@@ -81,6 +81,7 @@ end
 
 local function saveBoard()
 	publish()
+	if RunService:IsStudio() then return end
 	if not store then
 		warn("[RacLeaderboard] DataStore unavailable; this board lasts only for this server")
 		return
@@ -145,7 +146,7 @@ local function waitForBudget(requestType)
 end
 
 local function wipeOldLeaderboard()
-	if not WIPE_OLD_LEADERBOARD then
+	if RunService:IsStudio() or not WIPE_OLD_LEADERBOARD then
 		return
 	end
 	if ReplicatedStorage:GetAttribute("RacLeaderboardOldWipeStarted") == true then
