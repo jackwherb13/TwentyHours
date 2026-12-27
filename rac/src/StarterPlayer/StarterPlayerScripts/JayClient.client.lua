@@ -35,7 +35,11 @@ local function pickDeathQuote()
 	return Config.DeathQuoteFallback or "GAME OVER"
 end
 
+local function ending()
+	return workspace:GetAttribute("RacEndingActive") or ReplicatedStorage:GetAttribute("RacEndingStarted")
+end
 local function showGameOver()
+	if ending() then return end
 	local gui = Instance.new("ScreenGui")
 	gui.Name = "JayGameOver"
 	gui.IgnoreGuiInset = true; gui.ResetOnSpawn = false; gui.DisplayOrder = 200
@@ -91,8 +95,8 @@ local function showGameOver()
 end
 -- FNAF-style jumpscare: camera locked on Jay's face with heavy shake + scream
 local scaring = false
-local function fnafJumpscare(jay, asset)
-	if scaring or not jay then return end
+local function fnafJumpscare(jay)
+	if ending() or scaring or not jay then return end
 	local root = jay:FindFirstChild("HumanoidRootPart")
 	if not root then return end
 	local visual = jay:FindFirstChild("JayPolishedVisual")
@@ -100,14 +104,8 @@ local function fnafJumpscare(jay, asset)
 	scaring = true
 	local cam = workspace.CurrentCamera
 	local oldType, oldFov, oldSubject = cam.CameraType, cam.FieldOfView, cam.CameraSubject
-	if asset then
-		local s = Instance.new("Sound")
-		s.SoundId = asset; s.Volume = 10
-		s.Parent = player:WaitForChild("PlayerGui")
-		s:Play()
-		task.delay(15, function() s:Destroy() end)
-	end
 	local gui = Instance.new("ScreenGui")
+	gui.Name = "JayCatchCamera"
 	gui.IgnoreGuiInset = true; gui.DisplayOrder = 100
 	gui.Parent = player:WaitForChild("PlayerGui")
 	local tint = Instance.new("Frame")
@@ -120,7 +118,7 @@ local function fnafJumpscare(jay, asset)
 	local conn
 	conn = RunService.RenderStepped:Connect(function()
 		local t = os.clock() - start
-		if t >= duration or not head.Parent then return end
+		if ending() or t >= duration or not head.Parent then return end
 		local face = head.Position
 		local look = root.CFrame.LookVector
 		local lunge = math.max(0, 3.2 - t * 6) -- Jay lunges into the screen
@@ -133,6 +131,7 @@ local function fnafJumpscare(jay, asset)
 	end)
 	task.wait(duration)
 	conn:Disconnect()
+	if ending() then scaring = false; gui:Destroy(); return end
 	tint.BackgroundColor3 = Color3.new(0, 0, 0); tint.BackgroundTransparency = 0
 	cam.CameraType = oldType; cam.FieldOfView = oldFov
 	if oldSubject and oldSubject.Parent then cam.CameraSubject = oldSubject end
@@ -146,13 +145,22 @@ local function fnafJumpscare(jay, asset)
 	task.delay(0.7, function() gui:Destroy() end)
 	scaring = false
 end
-Remotes.JumpScare.OnClientEvent:Connect(function(kind, jay, asset)
+workspace:GetAttributeChangedSignal("RacEndingActive"):Connect(function()
+	if not ending() then return end
+	local pg = player:FindFirstChild("PlayerGui")
+	for _, name in {"JayGameOver", "JayCatchCamera"} do
+		local overlay = pg and pg:FindFirstChild(name)
+		if overlay then overlay.Enabled = false end
+	end
+end)
+Remotes.JumpScare.OnClientEvent:Connect(function(kind, jay)
+	if ending() then return end
 	if kind == "Catch" then
-		task.spawn(fnafJumpscare, jay, asset)
+		task.spawn(fnafJumpscare, jay)
 		return
 	end
 	if kind == "Approach" then
-		flash(Color3.fromRGB(0, 0, 0), 0.35, 0.35)
+		flash(Color3.fromRGB(0, 0, 0), 0.46, 0.86)
 	elseif kind == "GrinKill" then
 		flash(Color3.fromRGB(0, 0, 0), 0.9, 0.15)
 	elseif kind == "Dragged" then

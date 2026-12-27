@@ -1,6 +1,7 @@
 local RunService=game:GetService("RunService")
 local CollectionService=game:GetService("CollectionService")
 local Modules=game:GetService("ReplicatedStorage"):WaitForChild("JayModules")
+local Config=require(Modules:WaitForChild("Config"))
 local Motion=require(Modules:WaitForChild("JayMotion"))
 local Movement=require(Modules:WaitForChild("NpcMotion"))
 local bound=setmetatable({},{__mode="k"})
@@ -8,9 +9,11 @@ local function bind(jay)
     if bound[jay] then return end
     local visual=jay:FindFirstChild("JayPolishedVisual")
     if not visual then return end
-    bound[jay]=true
     local motors={}
     for _,m in ipairs(visual:GetDescendants()) do if m:IsA("Motor6D") then motors[m.Name]=m end end
+    -- Streaming can deliver the visual before its joints. Retry on the next bind pass.
+    if not motors.Waist or not motors.LeftHip or not motors.RightHip then return end
+    bound[jay]=true
     local previous={}; local gaitPhase=0; local filteredSpeed=0; local gait="Idle"; local duck=0
     local root=jay:FindFirstChild("HumanoidRootPart")
     local lastPosition=root and root.Position
@@ -37,20 +40,22 @@ local function bind(jay)
         end
         filteredSpeed=Movement.smooth(filteredSpeed,speed,dt,13)
         gait=Movement.gait(filteredSpeed,gait,jay:GetAttribute("JayLocomotion")=="Run" or filteredSpeed>18)
-        local state=gait
-        if active then state=action end
+        local threat=active and action=="Threat"
+        local fullBody=active and not threat
+        local state=if fullBody then action else gait
         local run=state=="Run"
         if state=="Walk" or run then
-            gaitPhase+=math.min(dt,.1)*(run and 10.5 or 7)*math.clamp(filteredSpeed/(run and 24 or 16),.15,1.6)
-            gaitPhase=gaitPhase%(math.pi*2)
+            gaitPhase=Movement.advance(gaitPhase,filteredSpeed,dt,run)
         end
         local start=jay:GetAttribute("JayActionStart") or now
-        local pose=Motion.Pose(state,active and math.max(0,now-start) or now,not active and gaitPhase or nil)
+        local elapsed=math.max(0,now-start)
+        local pose=Motion.Pose(state,if fullBody then elapsed else now,if fullBody then nil else gaitPhase)
+        if threat then Motion.Threat(pose,elapsed) end
         -- One local pose writer. Lead with the shoulder, keep the feet on their gait,
         -- counter-rotate the head and let capture actions take priority.
-        local target=if active then 0 else (jay:GetAttribute("DoorwayBlend") or 0)
+        local target=if fullBody then 0 else (jay:GetAttribute("DoorwayBlend") or 0)
         duck=Movement.smooth(duck,target,dt,if target>duck then 19 else 11)
-        if not active and duck>0.005 then
+        if not fullBody and duck>0.005 then
             Motion.Doorway(pose,duck,run)
         end
         local transition=1-math.exp(-dt*18)

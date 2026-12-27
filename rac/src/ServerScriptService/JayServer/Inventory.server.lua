@@ -148,7 +148,7 @@ for _, p in ipairs(Players:GetPlayers()) do
 end
 
 Remotes.SelectSlot.OnServerEvent:Connect(function(player, slotIndex)
-	if typeof(slotIndex) ~= "number" then
+	if typeof(slotIndex) ~= "number" or slotIndex ~= slotIndex then
 		return
 	end
 	slotIndex = math.clamp(math.floor(slotIndex), 1, SLOT_COUNT)
@@ -158,6 +158,9 @@ end)
 
 
 local function canPickup(player, itemId)
+	if player:GetAttribute("RacEliminated") or Workspace:GetAttribute("RacEndingActive") then
+		return false, "The run has ended."
+	end
 	if Items.IsFinalQuest and Items.IsFinalQuest(itemId) then
 		if player:GetAttribute("JayFinalQuest") ~= true then
 			return false, "Sam hasn't unlocked that quest yet — bring the other items first"
@@ -193,7 +196,7 @@ local function makePickup(itemId, position)
 	model:SetAttribute("ItemId", itemId)
 
 	prompt.Triggered:Connect(function(player)
-		if model:GetAttribute("Taken") then
+		if model:GetAttribute("Taken") or model:GetAttribute("RacTrialLocked") then
 			return
 		end
 		local allowed, why = canPickup(player, itemId)
@@ -256,7 +259,7 @@ local function setupExistingPickup(model)
 	prompt.RequiresLineOfSight = false
 
 	prompt.Triggered:Connect(function(player)
-		if model:GetAttribute("Taken") then
+		if model:GetAttribute("Taken") or model:GetAttribute("RacTrialLocked") then
 			return
 		end
 		local allowed, why = canPickup(player, itemId)
@@ -299,94 +302,9 @@ print("[JayInventory] Pickup system ready (edit-time models under Workspace.JayP
 -- ExitPrompt, so the "Use RAC Key" prompt on the front doors did nothing. Even with the prompt wired, the front
 -- doorway is sealed by invisible RAC_Tour._Collision parts: one slab across the whole front glass wall
 -- (X 131.9..154.5, Z 54.29..54.69) and the two door-leaf colliders. Unlocking now opens those too.
-local exitUnlocked = false
+local exitUnlocked = Workspace:GetAttribute("RACExitUnlocked") == true
 
--- Front-door opening, world studs (between the door jamb colliders at X ~141.5..142.06 and X ~144.34..144.87)
-local EXIT_OPEN_X0 = 142.08
-local EXIT_OPEN_X1 = 144.32
-local EXIT_ZONE = { x0 = 141.0, x1 = 145.4, y0 = 0.1, y1 = 5.05, z0 = 52.9, z1 = 55.0 }
-
-local function worldBox(p)
-	local cf = p.CFrame
-	local s = p.Size
-	local rv, uv, lv = cf.RightVector, cf.UpVector, cf.LookVector
-	local hx = (math.abs(rv.X) * s.X + math.abs(uv.X) * s.Y + math.abs(lv.X) * s.Z) / 2
-	local hy = (math.abs(rv.Y) * s.X + math.abs(uv.Y) * s.Y + math.abs(lv.Y) * s.Z) / 2
-	local hz = (math.abs(rv.Z) * s.X + math.abs(uv.Z) * s.Y + math.abs(lv.Z) * s.Z) / 2
-	local c = cf.Position
-	return c.X - hx, c.X + hx, c.Y - hy, c.Y + hy, c.Z - hz, c.Z + hz
-end
-
-local function inExitZone(p)
-	local x0, x1, y0, y1, z0, z1 = worldBox(p)
-	local z = EXIT_ZONE
-	return x1 > z.x0 and x0 < z.x1 and y1 > z.y0 and y0 < z.y1 and z1 > z.z0 and z0 < z.z1
-end
-
--- Cut the doorway out of a big axis-aligned collision slab: keep a left and a right piece, switch the original off.
-local function splitSlabAroundOpening(p)
-	local x0, x1, y0, y1, z0, z1 = worldBox(p)
-	local cf = p.CFrame
-	local size = p.Size
-	local c = cf.Position
-	local function piece(a, b, name)
-		if b - a < 0.05 then
-			return
-		end
-		local n = p:Clone()
-		n.Name = name
-		n.Size = Vector3.new(b - a, size.Y, size.Z)
-		n.CFrame = cf.Rotation + Vector3.new((a + b) / 2, c.Y, c.Z)
-		n.CanCollide = true
-		n:SetAttribute("RACExitPiece", true)
-		n.Parent = p.Parent
-	end
-	piece(x0, math.min(EXIT_OPEN_X0, x1), "RACExitWallLeft")
-	piece(math.max(EXIT_OPEN_X1, x0), x1, "RACExitWallRight")
-	p.CanCollide = false
-	p:SetAttribute("RACExitOpened", true)
-end
-
-local function openFrontDoorway()
-	local tour = Workspace:FindFirstChild("RAC_Tour")
-	local col = tour and tour:FindFirstChild("_Collision")
-	if not col then
-		warn("[JayInventory] RAC exit: RAC_Tour._Collision not found; doorway colliders left as they were")
-		return 0, 0
-	end
-	local split, disabled = 0, 0
-	for _, p in ipairs(col:GetChildren()) do
-		if p:IsA("BasePart") and p.CanCollide and not p:GetAttribute("RACExitPiece") and inExitZone(p) then
-			local x0, x1 = worldBox(p)
-			local axisAligned = math.abs(p.CFrame.RightVector.X) > 0.999 or math.abs(p.CFrame.RightVector.Z) > 0.999
-			if (x1 - x0) > 8 and axisAligned and x0 < EXIT_OPEN_X0 and x1 > EXIT_OPEN_X1 then
-				-- wall-wide slab: cut only the doorway out of it
-				splitSlabAroundOpening(p)
-				split += 1
-			else
-				local cx = (x0 + x1) / 2
-				if cx > EXIT_OPEN_X0 and cx < EXIT_OPEN_X1 and (x1 - x0) < 4 then
-					-- door leaf collider inside the opening
-					p.CanCollide = false
-					p:SetAttribute("RACExitOpened", true)
-					disabled += 1
-				end
-			end
-		end
-	end
-	-- also let the player through any exit door leaf that is itself collidable
-	local ga = Workspace:FindFirstChild("GameAdditions")
-	local exitDoor = ga and ga:FindFirstChild("ExitDoor")
-	if exitDoor then
-		for _, d in ipairs(exitDoor:GetDescendants()) do
-			if d:IsA("BasePart") and d.CanCollide and string.find(string.lower(d.Name), "door", 1, true) then
-				d.CanCollide = false
-				d.Transparency = math.max(d.Transparency, 0.7)
-			end
-		end
-	end
-	return split, disabled
-end
+local openFrontDoorway = require(Modules:WaitForChild("RacExitDoor"))
 
 local function playerHasKeycard(player)
 	if _G.JayInventory.HasItem(player, Items.RACKeycard) then
@@ -405,6 +323,7 @@ local function playerHasKeycard(player)
 end
 
 local function tryUnlockExit(player, marker)
+	if player:GetAttribute("RacEliminated") then return false end
 	if exitUnlocked then
 		Remotes.SamStatus:FireClient(player, "The RAC exit is already unlocked")
 		return true
@@ -414,7 +333,12 @@ local function tryUnlockExit(player, marker)
 		print(("RACEXIT|LOCKED|%s|no RAC keycard"):format(player.Name))
 		return false
 	end
-	exitUnlocked = true
+	local ok, split, disabled = pcall(openFrontDoorway, Workspace)
+	if not ok then
+		warn("[JayInventory] Front doorway could not open", split)
+		Remotes.SamStatus:FireClient(player, "The lock jammed. Try the door again.")
+		return false
+	end
 	if marker then
 		marker:SetAttribute("RACUnlocked", true)
 		if marker:IsA("BasePart") and marker.Transparency < 1 then
@@ -422,7 +346,7 @@ local function tryUnlockExit(player, marker)
 			marker.Transparency = math.max(marker.Transparency, 0.7)
 		end
 	end
-	local split, disabled = openFrontDoorway()
+	exitUnlocked = true
 	Workspace:SetAttribute("RACExitUnlockedBy", player.UserId) -- WOR-14: RacEnding gives Spot1 to the keycard user
 	Workspace:SetAttribute("RACExitUnlocked", true)
 	do

@@ -197,7 +197,10 @@ local function jumpscareOnly(jay, player, hideSpot)
         if not Attacks.hideFrontAllowed(jay, player, hideSpot, false) then return end -- seen hider: 3 studs to hide front
     elseif not Attacks.catchAllowed(jay, player, hideExclude, false) then return end -- WOR-60: 3 studs + chest LOS
     local t0 = os.clock()
+    local original = player.Character
     local captured = Capture.Play(jay, player, hideSpot, false)
+    if player.Character ~= original or not original or player:GetAttribute("RacEndingSafe") or player:GetAttribute("DanControlsLocked")
+        or original:GetAttribute("MonsterCaptured") or original:GetAttribute("StephanieCaptured") then return end
     if not captured then
         -- A failed grab animation must not leave a player standing in Jay's hands.
         local char = player.Character
@@ -217,6 +220,7 @@ local function jumpscareOnly(jay, player, hideSpot)
     end
     local left = (Config.JumpScareSeconds or 1.4) - (os.clock() - t0)
     if left > 0 then task.wait(left) end
+    if player.Character ~= original or player:GetAttribute("RacEndingSafe") then return end
     if JaySafeZones.blocksHarm(player, jayRoot(jay), "jumpscareKill", hideExclude) then return end -- rbJAYSAFE -- WOR-40 LOS
     PlayerState.killNow(player, jayRoot(jay), hideExclude) -- WOR-40 LOS
     print("[JayAI] killed " .. player.Name)

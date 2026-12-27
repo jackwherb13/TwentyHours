@@ -48,6 +48,11 @@ end
 for _, state in { "Idle", "Walk", "Run" } do
 	local p = jay.Pose(state, 0.2, 1)
 	local hip, rootCF, waist = p.LeftHip, p.Root, p.Waist
+	local shoulder = p.LeftShoulder
+	jay.Threat(p, 0)
+	assert(p.LeftShoulder == shoulder)
+	jay.Threat(p, 0.6)
+	assert(p.LeftShoulder ~= shoulder and p.LeftHip == hip and p.Root == rootCF)
 	jay.Doorway(p, 1, state == "Run")
 	assert(p.LeftHip == hip and p.Root == rootCF and p.Waist ~= waist)
 end

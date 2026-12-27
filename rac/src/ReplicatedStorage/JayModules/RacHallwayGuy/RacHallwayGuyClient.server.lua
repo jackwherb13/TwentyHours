@@ -3,7 +3,7 @@
 --   * very slow breathing (torso, neck and head rock a hair around the pelvis) and a slow, lazy head sway;
 --   * within 12 studs his head SNAPS round to stare at you (fast), and drifts back slowly once you leave;
 --   * voice: the Sound HallwayGuyVoice in his head plays once when you first come within 10 studs, then re-arms
---     after 20 s (it plays again the next time you step inside 10 studs). Skipped cleanly while VOICE_ID is 0.
+--     after 20 s (it plays again the next time you step inside 10 studs). Uses a hinge creak while the recording is unavailable.
 -- No lights, no GUIs. Output lines: RACHALLGUY|CLIENT|...
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -118,7 +118,6 @@ RunService.RenderStepped:Connect(function(dt)
 				if voiceReady then
 					if now >= armedAt then
 						armedAt = now + VOICE_REARM
-						voice.PlaybackSpeed = 1
 						voice:Play()
 						log("VOICE|played at %.1f studs|re-arms in %ds", dist, VOICE_REARM)
 					end

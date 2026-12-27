@@ -210,10 +210,7 @@ if courtModel then
 			elseif n == "LogoGM" then
 				setPartTopY(part, racGymFloorTop + 0.116)
 				courtPartsLayered += 1
-			elseif n == "Patriots" then
-				setPartTopY(part, racGymFloorTop + 0.074)
-				courtPartsLayered += 1
-			elseif n == "Side1" or n == "Side2" then
+			elseif n == "Patriots" or n == "Side1" or n == "Side2" then
 				setPartTopY(part, racGymFloorTop + 0.074)
 				courtPartsLayered += 1
 			elseif n == "End1" or n == "End2" or n == "Center" or n == "Attack1" or n == "Attack2" then

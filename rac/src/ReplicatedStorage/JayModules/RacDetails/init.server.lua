@@ -2662,7 +2662,7 @@ local function rb13FindSign(SD)
 		end
 	end
 	for _, d in ipairs(workspace:GetDescendants()) do
-		if (d:IsA("Decal") or d:IsA("Texture")) then
+		if d:IsA("Decal") or d:IsA("Texture") then
 			local nm = string.lower(d.Name)
 			if string.find(nm, "wrestl", 1, true) or string.find(nm, "training", 1, true) then
 				print("TRAINING|SIGN|decal|" .. d:GetFullName())
@@ -3430,8 +3430,6 @@ local function rb13Open()
 			if not meshCutOk[m] then
 				table.insert(cannot, string.format("%s [%.0fx%.0fx%.0f not hidden: rb16 never hides a room mesh]", m:GetFullName(), mx.X - mn.X, mx.Y - mn.Y, mx.Z - mn.Z))
 			end
-		elseif faceHere or fromRay then
-			table.insert(cannot, string.format("%s [%.0fx%.0fx%.0f too big to rebuild]", m:GetFullName(), mx.X - mn.X, mx.Y - mn.Y, mx.Z - mn.Z))
 		end
 	end
 	for _, m in ipairs(bigs) do

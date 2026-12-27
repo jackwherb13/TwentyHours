@@ -26,8 +26,11 @@ end
 
 function PlayerState.isCapturable(player)
 	local s = ensure(player)
-	if player:GetAttribute("RacEndingSafe") then return false end -- RacEnding: safe during the finale
+	if player:GetAttribute("RacEndingSafe") or player:GetAttribute("RacEliminated")
+		or player:GetAttribute("DanControlsLocked") then return false end
 	local character = player.Character
+	if character and (character:GetAttribute("MonsterCaptured") or character:GetAttribute("DanCaptured")
+		or character:GetAttribute("StephanieCaptured")) then return false end
 	-- Intro uses JayCaptured as a temporary shield. After the intro is done, that shield must not hide the player.
 	local catchOpen = player:GetAttribute("RacCatchOpen") == true
 	local introShield = character and (character:GetAttribute("RacIntroSetJayCaptured") == true or character:GetAttribute("RacIntroShield") == true)

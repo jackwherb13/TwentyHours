@@ -61,13 +61,11 @@ local function probeFloorY(x, z, jay)
 		local hit = workspace:Raycast(origin, dir, params)
 		if not hit then break end
 		local inst = hit.Instance
-		if inst:IsA("BasePart") and not inst:IsA("Terrain") and not inst.CanCollide then
-			params:AddToFilter(inst)
-		elseif hit.Normal.Y > 0.7 and hit.Position.Y >= -2.5 and hit.Position.Y <= 3.5 then
+		local passThrough = inst:IsA("BasePart") and not inst:IsA("Terrain") and not inst.CanCollide
+		if not passThrough and hit.Normal.Y > 0.7 and hit.Position.Y >= -2.5 and hit.Position.Y <= 3.5 then
 			return hit.Position.Y + 0.1
-		else
-			params:AddToFilter(inst)
 		end
+		params:AddToFilter(inst)
 	end
 	return 0.1
 end

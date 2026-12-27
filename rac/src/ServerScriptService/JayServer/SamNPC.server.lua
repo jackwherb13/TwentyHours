@@ -10,29 +10,42 @@ local Remotes = require(Modules:WaitForChild("Remotes"))
 
 local TAG = "SamGreenslade"
 
-local FINAL_HINT = "Joe Wirth left a cigar on the spot he played volleyball on during his time at George Mason"
+local Run = require(Modules:WaitForChild("RacRun"))
+local delivered = {}
+local recovered = {}
 
--- per-player turned-in set
-local turnedIn = {} -- [userId] = { [itemId]=true }
-
-local function progress(player)
-	local t = turnedIn[player.UserId]
-	if not t then
-		t = {}
-		turnedIn[player.UserId] = t
+local function publish()
+	local count = Run.count(delivered, Items.SamQuest)
+	local ready = count == #Items.SamQuest
+	Workspace:SetAttribute("SamDeliveries", count)
+	Workspace:SetAttribute("RacKeyIssued", delivered[Items.FinalQuest] == true)
+	Workspace:SetAttribute("SamRecovery", next(recovered) ~= nil)
+	for _, p in ipairs(Players:GetPlayers()) do
+		p:SetAttribute("JayFinalQuest", ready)
 	end
-	return t
 end
 
-local function countDone(player)
-	local t = progress(player)
-	local n = 0
-	for _, id in ipairs(Items.SamQuest) do
-		if t[id] then
-			n += 1
+-- A departing or eliminated partner cannot take a unique item out of the run.
+-- Keep only items actually in that inventory. Normal drops stay where they landed.
+local function recover(player)
+	local inv = _G.JayInventory
+	if not inv or not player:FindFirstChild("JayInventory") or Workspace:GetAttribute("RACExitUnlocked") then return end
+	local slots, sel = inv.GetSlots(player)
+	local changed = false
+	for i, id in ipairs(slots) do
+		if not delivered[id] and (Items.IsSamQuest(id) or Items.IsFinalQuest(id) or id == Items.RACKeycard or id == Items.UpstairsKey) then
+			recovered[id] = true
+			slots[i] = ""
+			changed = true
 		end
 	end
-	return n
+	if changed then
+		if player.Parent == Players and player:GetAttribute("RacEliminated") then inv.SetSlots(player, slots, sel) end
+		publish()
+		for _, other in ipairs(Players:GetPlayers()) do
+			if other ~= player then Remotes.SamStatus:FireClient(other, "Sam has your partner's gear. Visit him with a free slot.") end
+		end
+	end
 end
 
 local function ensureSam()
@@ -123,7 +136,7 @@ local function setupSam(sam)
 
 	local prompt = part:FindFirstChild("SamPrompt") or Instance.new("ProximityPrompt")
 	prompt.Name = "SamPrompt"
-	prompt.ActionText = "Give item"
+	prompt.ActionText = "Talk / give item"
 	prompt.ObjectText = "Sam Greenslade"
 	prompt.HoldDuration = 0.15
 	prompt.MaxActivationDistance = 12
@@ -132,118 +145,79 @@ local function setupSam(sam)
 
 	prompt.Triggered:Connect(function(player)
 		local inv = _G.JayInventory
-		if not inv then
+		if not inv or player:GetAttribute("RacEliminated") or Workspace:GetAttribute("RacEndingActive") then
 			return
 		end
 		local slots, sel = inv.GetSlots(player)
 		local itemId = slots[sel]
-		local t = progress(player)
-		local n = countDone(player)
+		local n = Run.count(delivered, Items.SamQuest)
 		local total = #Items.SamQuest
 		local finalUnlocked = n >= total
-		local cigarDone = t[Items.FinalQuest] == true
+		local cigarDone = delivered[Items.FinalQuest] == true
 
 		local function tellHint()
-			Remotes.SamStatus:FireClient(player, 'Sam: "' .. FINAL_HINT .. '"')
+			local text = if cigarDone then "Use the RAC keycard at the front doors."
+				elseif inv.HasItem(player, Items.FinalQuest) then "Select Joe's cigar and give it to Sam."
+				elseif Workspace:GetAttribute("RacCigarGateOpen") then "Choose carefully upstairs. Bring the real cigar back to Sam."
+				else "The brass key opens the cigar room upstairs. Bring the real one back."
+			Remotes.SamStatus:FireClient(player, text)
 		end
 
-		-- Talk to Sam with nothing selected / wrong item after unlock -> repeat hint
-		if itemId == nil or itemId == "" then
-			if finalUnlocked and not cigarDone then
-				tellHint()
-			else
-				Remotes.SamStatus:FireClient(player, "Select an item in your hotbar first")
-			end
+		if itemId and Items.IsSamQuest(itemId) and not delivered[itemId] then
+			local last = n + 1 == total
+			if last then
+				local nextSlots = Run.exchange(slots, sel, itemId, Items.CigarRoomKey)
+				if not nextSlots then return end
+				inv.SetSlots(player, nextSlots, sel)
+				player:SetAttribute("HasCigarRoomKey", true)
+			elseif not inv.RemoveItem(player, itemId) then return end
+			delivered[itemId] = true
+			publish()
+			local msg = if last then ("%d/%d · Brass key received. Open the cigar room upstairs."):format(total, total)
+				else ("Sam took %s (%d/%d)"):format(Items.Labels[itemId] or itemId, n + 1, total)
+			Remotes.SamStatus:FireAllClients(msg)
 			return
 		end
-
-		local label = Items.Labels[itemId] or itemId
-
-		-- Final quest: Joe's cigar -> keycard
-		if Items.IsFinalQuest(itemId) then
-			if n < total then
-				Remotes.SamStatus:FireClient(player, ("Bring Sam the other items first (%d/%d)"):format(n, total))
-				return
-			end
-			if t[itemId] then
-				Remotes.SamStatus:FireClient(player, "Sam already has Joe's cigar")
-				return
-			end
-			if not inv.RemoveItem(player, itemId) then
-				return
-			end
-			t[itemId] = true
-			local ok = inv.GiveItem(player, Items.RACKeycard)
-			if ok then
-				Remotes.SamStatus:FireClient(player, "Sam took Joe's cigar and gave you the RAC keycard — exit the RAC")
-			else
-				Remotes.SamStatus:FireClient(player, "Hotbar full — free a slot for the keycard")
-			end
+		if Items.IsFinalQuest(itemId) and finalUnlocked and not cigarDone then
+			local nextSlots = Run.exchange(slots, sel, itemId, Items.RACKeycard)
+			if not nextSlots then return end
+			inv.SetSlots(player, nextSlots, sel)
+			delivered[itemId] = true
+			publish()
+			Remotes.SamStatus:FireAllClients("RAC keycard received. Get to the front doors.")
 			return
 		end
-
-		if not Items.IsSamQuest(itemId) then
-			if finalUnlocked and not cigarDone then
-				tellHint()
+		local id = next(recovered)
+		if id then
+			if inv.GiveItem(player, id) then
+				recovered[id] = nil
+				publish()
+				Remotes.SamStatus:FireClient(player, "Sam returned " .. (Items.Labels[id] or id))
 			else
-				Remotes.SamStatus:FireClient(player, "Sam doesn't need that")
+				Remotes.SamStatus:FireClient(player, "Free a slot for your partner's gear.")
 			end
-			return
-		end
-		if t[itemId] then
-			if finalUnlocked and not cigarDone then
-				tellHint()
-			else
-				Remotes.SamStatus:FireClient(player, "Sam already has that")
+		elseif finalUnlocked then
+			tellHint()
+		else
+			local missing = {}
+			for _, key in ipairs(Items.SamQuest) do
+				if not delivered[key] then table.insert(missing, Items.Labels[key] or key) end
 			end
-			return
-		end
-
-		if not inv.RemoveItem(player, itemId) then
-			return
-		end
-		t[itemId] = true
-		n = countDone(player)
-		Remotes.SamStatus:FireClient(player, ("Sam took %s (%d/%d)"):format(label, n, total))
-
-		if n >= total then
-			player:SetAttribute("JayFinalQuest", true)
-			-- rev 4 (Grok Bot, Dec 17 2026): Sam hands over Joe Wirth's Brass Key for the upstairs cigar room.
-			-- The 5th item just left the hotbar, so slot 2 is free. The attribute is the fallback if the key
-			-- cannot go into the hotbar, so the player can never be softlocked out of the cigar room.
-			local keyId = Items.CigarRoomKey or "CigarRoomKey"
-			local keyOk = inv.HasItem(player, keyId) or inv.GiveItem(player, keyId)
-			player:SetAttribute("HasCigarRoomKey", true)
-			if keyOk then
-				Remotes.PickupNotify:FireClient(player, keyId)
-				Remotes.SamStatus:FireClient(player, "Sam gave you Joe Wirth Brass Key - it opens the locked cigar room upstairs (all 5 items done)")
-			else
-				Remotes.SamStatus:FireClient(player, "Sam gives you Joe Wirth's Brass Key for the upstairs cigar room (your hotbar is full, but the key will still work)")
-			end
-			-- The location hint follows once the key line has been read
-			task.delay(6.0, function()
-				if player.Parent then
-					tellHint()
-				end
-			end)
+			Remotes.SamStatus:FireClient(player, "Sam still needs " .. table.concat(missing, ", ") .. ".")
 		end
 	end)
 end
 
-
-local function resetQuestAttributes(player)
-	player:SetAttribute("JayFinalQuest", false)
-	player:SetAttribute("HasCigarRoomKey", false)
-	player:SetAttribute("CigarRoomUnlocked", false)
+local function onPlayer(player)
+	player:SetAttribute("JayFinalQuest", Run.count(delivered, Items.SamQuest) == #Items.SamQuest)
+	player:GetAttributeChangedSignal("RacEliminated"):Connect(function()
+		if player:GetAttribute("RacEliminated") then recover(player) end
+	end)
 end
-Players.PlayerAdded:Connect(resetQuestAttributes)
-for _, player in ipairs(Players:GetPlayers()) do
-	resetQuestAttributes(player)
-end
-
-Players.PlayerRemoving:Connect(function(player)
-	turnedIn[player.UserId] = nil
-end)
+Players.PlayerAdded:Connect(onPlayer)
+for _, player in ipairs(Players:GetPlayers()) do onPlayer(player) end
+Players.PlayerRemoving:Connect(recover)
+publish()
 
 local sam = ensureSam()
 setupSam(sam)
@@ -252,4 +226,4 @@ CollectionService:GetInstanceAddedSignal(TAG):Connect(function(inst)
 	setupSam(inst)
 end)
 
-print("[Sam] Ready — 5 items unlock Joe\'s cigar finale")
+print("[Sam] Ready — 5 items unlock Joe's cigar finale")

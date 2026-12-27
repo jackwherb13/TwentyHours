@@ -99,7 +99,12 @@ local status = Instance.new("TextLabel")
 status.Name = "Status"
 status.AnchorPoint = Vector2.new(0.5, 1)
 status.Position = UDim2.new(0.5, 0, 1, -80)
-status.Size = UDim2.fromOffset(420, 28)
+status.Size = UDim2.new(0.9, 0, 0, 68)
+status.TextWrapped = true
+status.TextYAlignment = Enum.TextYAlignment.Bottom
+local bounds = Instance.new("UISizeConstraint")
+bounds.MaxSize = Vector2.new(560, 68)
+bounds.Parent = status
 status.BackgroundTransparency = 1
 status.Font = Enum.Font.GothamBold
 status.TextSize = 16
@@ -667,26 +672,49 @@ Remotes.InventorySync.OnClientEvent:Connect(function(slotsIn, sel)
 	refreshIcons()
 end)
 
+local messageId = 0
+local function notify(text, duration)
+	messageId += 1
+	local id = messageId
+	status.Text = text
+	task.delay(duration, function()
+		if messageId == id then status.Text = "" end
+	end)
+end
+
 Remotes.SamStatus.OnClientEvent:Connect(function(msg)
 	local text = tostring(msg or "")
-	status.Text = text
-	local hold = (#text > 50) and 8 or 3.5
-	task.delay(hold, function()
-		if status.Text == text then
-			status.Text = ""
-		end
-	end)
+	notify(text, if #text > 50 then 7 else 3.5)
 end)
 
 Remotes.PickupNotify.OnClientEvent:Connect(function(itemId)
 	local name = Items.Labels[itemId] or itemId
-	status.Text = "Picked up " .. name
-	task.delay(2.5, function()
-		if string.find(status.Text, "Picked up", 1, true) then
-			status.Text = ""
-		end
-	end)
+	notify("Picked up " .. name, 2.5)
 end)
+
+-- A quiet reminder on entry and respawn. Leave the center of the screen clear during play.
+local function remind()
+	local id = messageId
+	task.delay(4, function()
+		if id ~= messageId or workspace:GetAttribute("RacEndingActive") or player:GetAttribute("RacEliminated") then return end
+		local n = workspace:GetAttribute("SamDeliveries") or 0
+		if workspace:GetAttribute("SamRecovery") then notify("Visit Sam with a free slot to recover your partner's gear.", 6)
+		elseif workspace:GetAttribute("RacKeyIssued") then notify("Use the keycard at the front doors.", 5)
+		elseif n == #Items.SamQuest then notify("The cigar room is upstairs. Take the real cigar to Sam.", 6)
+		else notify(("Find Sam's five items  ·  %d/5 returned  ·  Talk to Sam for the list"):format(n), 6) end
+	end)
+end
+local function syncPhase()
+	local ending = workspace:GetAttribute("RacEndingActive") or ReplicatedStorage:GetAttribute("RacEndingStarted")
+	gui.Enabled = ReplicatedStorage:GetAttribute("RacGameStarted") == true and not ending
+	if gui.Enabled then remind() end
+end
+workspace:GetAttributeChangedSignal("RacEndingActive"):Connect(syncPhase)
+for _, attr in ipairs({"RacGameStarted", "RacEndingStarted"}) do
+	ReplicatedStorage:GetAttributeChangedSignal(attr):Connect(syncPhase)
+end
+player.CharacterAdded:Connect(function() if gui.Enabled then remind() end end)
+syncPhase()
 
 local KEY_TO_SLOT = {
 	[Enum.KeyCode.One] = 1,

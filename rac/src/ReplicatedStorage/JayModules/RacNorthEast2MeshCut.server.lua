@@ -284,9 +284,7 @@ local function cutPart(part, bxs)
 	elseif okB and typeof(b1) == "Content" and b1.SourceType == Enum.ContentSourceType.Opaque then
 		src, baked = b1, true -- in case the call returns the Content directly
 	else
-		if not okB then
-			bakeErr = tostring(b1)
-		elseif typeof(b1) == "EnumItem" then
+		if not okB or typeof(b1) == "EnumItem" then
 			bakeErr = tostring(b1)
 		else
 			bakeErr = "unexpected result " .. typeof(b1)

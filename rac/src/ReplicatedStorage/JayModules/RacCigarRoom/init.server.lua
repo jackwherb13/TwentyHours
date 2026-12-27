@@ -684,6 +684,7 @@ local function suppressPickup()
 end
 local function adoptReal(m)
 	realModel = m
+	m:SetAttribute("RacTrialLocked", true)
 	suppressPickup()
 	m.DescendantAdded:Connect(function(d)
 		if d:IsA("ProximityPrompt") then
@@ -715,6 +716,9 @@ local function standIn()
 	local ok, m = pcall(function() return require(im).Build(C.RealItemId) end)
 	if not ok or not m then return nil end
 	m.Name = "TrueCigar_StandIn"
+	-- Inventory needs both fields to wire the Take prompt if the winner has full hands.
+	m:SetAttribute("ItemId", C.RealItemId)
+	CollectionService:AddTag(m, "JayPickup")
 	for _, d in ipairs(m:GetDescendants()) do
 		if d:IsA("BasePart") then d.Anchored = true; d.CanCollide = false end
 	end
@@ -1607,7 +1611,7 @@ end
 local won = false -- declared here (was below, in section 7) so hasUnlocked reads this upvalue, not a nil global
 -- the room was unlocked by this player earlier (survives death / respawn), or the trial was already won on this server
 local function hasUnlocked(player)
-	return won or player:GetAttribute(KL.UnlockedAttr) == true
+	return won or workspace:GetAttribute("RacCigarGateOpen") == true or player:GetAttribute(KL.UnlockedAttr) == true
 end
 -- may unlock: holds Sam's key, was flagged by Sam (hotbar full fallback), or finished Sam's first 5 items (anti-softlock)
 -- key consume fix (Grok Bot, Dec 17 2026): remove every CigarRoomKey from the player's 2-slot hotbar and push the
@@ -1806,6 +1810,7 @@ local function watchEntering(opener, exitMode)
 end
 
 local function resolve(player, i)
+	local chooser = player.Character
 	gen += 1
 	local my = gen
 	setPrompts(false, "choice made")
@@ -1821,7 +1826,8 @@ local function resolve(player, i)
 			won = true
 			local inv = _G.JayInventory
 			local ok, err = false, "inventory not ready"
-			if inv and inv.GiveItem then ok, err = inv.GiveItem(player, C.RealItemId) end
+			local present = player.Parent == Players and not player:GetAttribute("RacEliminated")
+			if present and inv and inv.GiveItem then ok, err = inv.GiveItem(player, C.RealItemId) end
 			if ok then
 				if realModel then
 					realModel:SetAttribute("Taken", true)
@@ -1834,9 +1840,10 @@ local function resolve(player, i)
 			else
 				-- hotbar full / already has it: leave the true cigar on its cushion with the normal Take prompt
 				pickupOpen = true
+				if realModel then realModel:SetAttribute("RacTrialLocked", false) end
 				suppressPickup()
 				local ss = remotesFolder:FindFirstChild("SamStatus")
-				if ss then ss:FireClient(player, C.Lines.HandsFull) end
+				if present and ss then ss:FireClient(player, C.Lines.HandsFull) end
 				log("GRANT|FAILED|%s|%s|pickup prompt re-enabled", player.Name, tostring(err))
 			end
 			for _, s in ipairs(slots) do s.prompt.Enabled = false end
@@ -1866,7 +1873,9 @@ local function resolve(player, i)
 		task.delay(C.sumHold(C.Lines.Poorly, C.Lines.PoorlyKillAfter), function()
 			if gen ~= my then return end
 			local _, _, hum = alive(player)
-			if hum then
+			-- Never kill a replacement character or a teammate already on the plaza.
+			if hum and player.Character == chooser and player.Parent == Players
+				and not workspace:GetAttribute("RacEndingActive") then
 				if RacScreenShake then
 					-- Shake(player, source, intensity, duration)
 					local okS, errS = pcall(RacScreenShake.Shake, player, "CigarRoom", 1.2, 0.55)
@@ -2055,7 +2064,7 @@ hideUncarvableBackWall()
 -- edits, so a mesh counts as cut when it is tagged for the client carve (or merged into RacClosets); InteriorCut is one
 -- of its holes and covers the whole interior box, so a cut mesh keeps no triangle inside the interior.
 if C.DebugWallDiag then
-	diagAfterExpected = function()
+	local function diagAfterExpected()
 		local box = diagInteriorBox()
 		local tour = workspace:FindFirstChild("RAC_Tour")
 		if not box or not tour then return end
@@ -2475,6 +2484,16 @@ gatePrompt.Triggered:Connect(function(player)
 		-- holdsKey() saw it as an item (it can also unlock through the HasCigarRoomKey / JayFinalQuest fallbacks), and
 		-- re-sync the hotbar so slot 2 is free for JoeWirthCigar. The log prints the real slots afterwards.
 		local consumed, slotsAfter = consumeKey(player)
+		player:SetAttribute(KL.HasKeyAttr, nil)
+		-- Sam's deliveries are shared. Either partner can turn the lock, once.
+		workspace:SetAttribute("RacCigarGateOpen", true)
+		for _, partner in ipairs(Players:GetPlayers()) do
+			if partner ~= player and partner:GetAttribute("JayFinalQuest") then
+				partner:SetAttribute(KL.UnlockedAttr, true)
+				partner:SetAttribute(KL.HasKeyAttr, nil)
+				consumeKey(partner)
+			end
+		end
 		statusTo(player, KL.UnlockedMsg)
 		send({ player }, "KeyTurned", { text = KL.UnlockedMsg })
 		log("KEYLOCK|UNLOCKED|%s|key held as item %s|key removed %s|hotbar after [%s]", player.Name, tostring(holdsItem), tostring(consumed), slotsAfter)

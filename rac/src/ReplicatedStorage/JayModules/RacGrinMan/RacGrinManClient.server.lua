@@ -133,9 +133,7 @@ local function setBeamRigDisabled()
 	local rig = cam and cam:FindFirstChild("JayFlashlightBeam")
 	if rig then
 		for _, c in ipairs(rig:GetDescendants()) do
-			if c:IsA("Light") then
-				c.Enabled = false
-			elseif c:IsA("ParticleEmitter") and c.Name == "CandleFlame" then
+			if c:IsA("Light") or (c:IsA("ParticleEmitter") and c.Name == "CandleFlame") then
 				c.Enabled = false
 			end
 		end
@@ -241,6 +239,7 @@ local function buildFaceClone()
 end
 
 local function playFaceJumpscare(payload)
+	if workspace:GetAttribute("RacEndingActive") then return end
 	if scareActive then return end
 	scareActive = true
 

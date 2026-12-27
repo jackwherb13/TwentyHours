@@ -16,6 +16,7 @@ if not RunService:IsClient() then
 end
 
 local Config = require(script.Parent:WaitForChild("AtmosphereConfig"))
+local Run = require(script.Parent.Parent:WaitForChild("RacRun"))
 if not Config.Enabled then
 	return
 end
@@ -220,22 +221,25 @@ local function suppress(seconds)
 	suppressUntil = math.max(suppressUntil, os.clock() + seconds)
 end
 
-local function jayNear(radius)
+local function jayDistance()
 	local hrp = getHRP()
-	if not hrp then
-		return false
-	end
-	for _, jay in ipairs(CollectionService:GetTagged(Config.JayTag)) do
-		local pp = jay:IsA("Model") and (jay.PrimaryPart or jay:FindFirstChild("HumanoidRootPart")) or (jay:IsA("BasePart") and jay)
-		if pp and (pp.Position - hrp.Position).Magnitude < radius then
-			return true
-		end
-	end
-	return false
+	if not hrp then return math.huge end
+	local jay = Workspace:FindFirstChild("Jay") or CollectionService:GetTagged(Config.JayTag)[1]
+	if not jay then return math.huge end
+	local root = if jay:IsA("BasePart") then jay else jay:FindFirstChild("HumanoidRootPart")
+	return if root then (root.Position - hrp.Position).Magnitude else math.huge
+end
+
+local function jayNear(radius)
+	return jayDistance() < radius
+end
+
+local function ending()
+	return Workspace:GetAttribute("RacEndingActive") or ReplicatedStorage:GetAttribute("RacEndingStarted")
 end
 
 local function isSuppressed()
-	if os.clock() < suppressUntil then
+	if ending() or player:GetAttribute("RacEliminated") or os.clock() < suppressUntil then
 		return true
 	end
 	-- rb31: RacIntro holds the RAC lit (START screen, tour, lit intro, flicker); no flickers/scares until its boom
@@ -278,8 +282,8 @@ task.spawn(function()
 			r.OnClientEvent:Connect(fn)
 		end
 	end
-	task.spawn(hook, "JumpScare", function()
-		suppress(Config.SuppressSecondsAfterCatch)
+	task.spawn(hook, "JumpScare", function(kind)
+		suppress(if kind == "Approach" then 0.6 else Config.SuppressSecondsAfterCatch)
 	end)
 	task.spawn(hook, "AttackFX", function()
 		suppress(Config.SuppressSecondsAfterCatch)
@@ -818,7 +822,7 @@ scareFns.DistantFootsteps = function(k)
 	if not p then
 		return false
 	end
-	local s, part = oneShot("Footsteps", p, { RollOff = { 6, 90 }, Acoustic = "Hall", Seconds = k.Seconds })
+	local s, part = oneShot("SneakerSqueak", p, { Speed = 0.83, Volume = 0.24, RollOff = { 6, 90 }, Acoustic = "Hall", Seconds = k.Seconds })
 	if s and part then
 		-- drift a little sideways so it sounds like someone crossing a hallway out of sight
 		local d = Vector3.new(rand(-1, 1), 0, rand(-1, 1))
@@ -835,6 +839,28 @@ scareFns.DoorCreakBehind = function(k)
 	oneShot(rng:NextNumber() < 0.5 and "MetalDoorCreak" or "WoodDoorCreak", p, { RollOff = { 6, 70 }, Acoustic = "Hall", Speed = rand(0.8, 0.95) })
 	return true
 end
+
+-- At the fourth handoff the gym goes quiet. A pair of rubber squeaks answers
+-- from behind, then stops. Leave Jay's real footsteps to his own emitter.
+local hushUntil = 0
+local function clearForCue()
+	return S.Enabled and not killed() and not isSuppressed() and onFloor1() and not jayNear(S.JaySafeRadius)
+end
+Workspace:GetAttributeChangedSignal("SamDeliveries"):Connect(function()
+	if Workspace:GetAttribute("SamDeliveries") ~= 4 or not clearForCue() then return end
+	local p = behindPlayer(18, 25)
+	if not p then return end
+	hushUntil = os.clock() + 2.2
+	for i, delaySeconds in ipairs({ 2.25, 3.05 }) do
+		task.delay(delaySeconds, function()
+			if not clearForCue() or Workspace:GetAttribute("SamDeliveries") ~= 4 then return end
+			oneShot("SneakerSqueak", p + Vector3.new(3 * (i - 1), 0, 0), {
+				Speed = if i == 1 then 0.78 else 0.95, Volume = 0.32,
+				RollOff = { 5, 60 }, Acoustic = "Gym", Seconds = 1.15,
+			})
+		end)
+	end
+end)
 
 local function rollScare()
 	local pool, total = {}, 0
@@ -878,7 +904,7 @@ if S.Enabled then
 				and not isSuppressed()
 				and not jayNear(S.JaySafeRadius)
 			then
-				if rollScare() then
+				if os.clock() > hushUntil + 2 and rollScare() then
 					lastScare = now
 				end
 			end
@@ -1267,14 +1293,15 @@ end
 task.spawn(function()
 	while folder.Parent do
 		local target
-		if killed() then
+		if killed() or ending() then
 			target = 0
 		elseif isSuppressed() then
 			target = Config.DuckVolume
 		elseif not onFloor1() then
 			target = Config.OffFloorVolume
 		else
-			target = 1
+			target = Run.ambience(Workspace:GetAttribute("SamDeliveries") or 0,
+				Workspace:GetAttribute("RacKeyIssued") == true, jayDistance(), os.clock() < hushUntil)
 		end
 		target *= (Config.MasterVolume or 1)
 		if math.abs(target - currentTarget) > 0.001 then

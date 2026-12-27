@@ -39,9 +39,16 @@ local function pickQuote(idx: number?)
 	return "GAME OVER", 0
 end
 
+workspace:GetAttributeChangedSignal("RacEndingActive"):Connect(function()
+	if not workspace:GetAttribute("RacEndingActive") then return end
+	local overlay = playerGui:FindFirstChild(GUI_NAME)
+	if overlay then overlay.Enabled = false end
+	player:SetAttribute(ATTR, false)
+end)
+
 local showing = false
 local function showGameOver(idx: number?)
-	if showing then
+	if showing or workspace:GetAttribute("RacEndingActive") then
 		return
 	end
 	showing = true

@@ -182,9 +182,7 @@ local function unGrayBody(model: Model, facePlateName: string)
 		if d:IsA("BasePart") and d.Name ~= "HumanoidRootPart" and d.Name ~= facePlateName then
 			if isSkinPart(d.Name) then
 				d.Color = SKIN_TONE
-			elseif isTorsoPart(d.Name) then
-				d.Color = NAVY
-			elseif isLegPart(d.Name) then
+			elseif not isTorsoPart(d.Name) and isLegPart(d.Name) then
 				d.Color = PANTS
 			else
 				-- Generic MeshPart body (e.g. single gray mesh): navy so not gray.

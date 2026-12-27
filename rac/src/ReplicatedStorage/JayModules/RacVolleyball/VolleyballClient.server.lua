@@ -186,9 +186,7 @@ end
 
 UserInputService.InputBegan:Connect(function(input, gameProcessed)
 	if gameProcessed then return end
-	if input.UserInputType == Enum.UserInputType.MouseButton1 then
-		triggerThrow(nil)
-	elseif input.KeyCode == Enum.KeyCode.F then
+	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.KeyCode == Enum.KeyCode.F then
 		triggerThrow(nil)
 	end
 end)

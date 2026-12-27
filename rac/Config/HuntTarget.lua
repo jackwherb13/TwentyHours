@@ -10,11 +10,14 @@ local Players = game:GetService("Players")
 local HuntTarget = {}
 
 local function isAlive(player: Player): boolean
-	if player:GetAttribute("RacEndingSafe") then
+	if player:GetAttribute("RacEndingSafe") or player:GetAttribute("RacEliminated")
+		or player:GetAttribute("DanControlsLocked") then
 		return false -- RacEnding: nobody is hunted during the finale outside the RAC
 	end
 	local character = player.Character
-	if not character then
+	if not character or character:GetAttribute("RacIntroShield") or character:GetAttribute("JayCaptured")
+		or character:GetAttribute("MonsterCaptured") or character:GetAttribute("StephanieCaptured")
+		or character:GetAttribute("DanCaptured") then
 		return false
 	end
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
@@ -26,7 +29,7 @@ function HuntTarget.IsHuntPlayer(player: Player): boolean
 end
 
 -- Optional fromPosition (Vector3): prefer the nearest alive player to that point (e.g. Dan).
-function HuntTarget.GetHuntPlayer(fromPosition: Vector3?): Player?
+function HuntTarget.GetHuntPlayer(fromPosition: Vector3?, eligible: ((Player, Model?, BasePart?) -> boolean)?): Player?
 	local best: Player? = nil
 	local bestDist = math.huge
 
@@ -38,7 +41,7 @@ function HuntTarget.GetHuntPlayer(fromPosition: Vector3?): Player?
 			return player
 		end
 		local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
-		if root then
+		if root and (not eligible or eligible(player, player.Character, root)) then
 			local d = (root.Position - fromPosition).Magnitude
 			if d < bestDist then
 				bestDist = d

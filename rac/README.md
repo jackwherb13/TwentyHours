@@ -2,7 +2,7 @@
 
 Drop-in Luau scripts for **Dan** in Gabe’s Roblox game *20 hours*.
 
-Dan patrols the second floor and carries caught players to the Echo Bike. Use the RAC Rojo project on a copy of the existing place. The server disables legacy intern scripts retained by Studio.
+Dan patrols the second floor and carries caught players to the Echo Bike. The RAC Rojo project overlays the existing Team Create map. Its build alone does not include the full building or the Studio-owned NPCs. The server disables legacy intern scripts retained by Studio.
 
 ---
 

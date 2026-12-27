@@ -98,10 +98,14 @@ local function heldByCapture(player, char)
 		or player:GetAttribute("DanControlsLocked") == true
 end
 
+local function ending()
+	return workspace:GetAttribute("RacEndingActive") == true or ReplicatedStorage:GetAttribute("RacEndingStarted") == true
+end
+
 local function removeEliminatedCharacter(player, char)
 	local deadline = os.clock() + 15
 	local warned = false
-	while char.Parent and player.Parent and state.eliminated[player.UserId] and not resettingRound do
+	while char.Parent and player.Parent and Logic.shouldRemoveCharacter(state, player.UserId, ending()) and not resettingRound do
 		-- Only ever act on the player's CURRENT character; a stale one is left alone.
 		if player.Character ~= char then return end
 		local hum = char:FindFirstChildOfClass("Humanoid")
@@ -127,10 +131,7 @@ local function hookCharacter(player, char)
 	-- Only remove it once it is dead AND no capture/carry holds it (JayCapture: character "JayCaptured";
 	-- DanCarry: character "MonsterCaptured"/"DanCaptured", player "DanControlsLocked"). Otherwise re-check every
 	-- 0.5 s, up to 15 s, then remove it -- but never while a capture/carry flag is still set.
-	if state.selectedMode == Logic.MODES.Hardcore
-		and state.eliminated[player.UserId]
-		and not resettingRound
-	then
+	if Logic.shouldRemoveCharacter(state, player.UserId, ending()) and not resettingRound then
 		task.spawn(removeEliminatedCharacter, player, char)
 		return
 	end
@@ -147,7 +148,7 @@ local function hookCharacter(player, char)
 		if not state.gameStarted and ReplicatedStorage:GetAttribute("RacGameStarted") == true then
 			state.gameStarted = true
 		end
-		if not Logic.shouldCountDeath(state) then return end
+		if not Logic.shouldCountDeath(state, ending()) then return end
 		if resettingRound then return end
 		if state.selectedMode == Logic.MODES.Hardcore and state.eliminated[player.UserId] then
 			return

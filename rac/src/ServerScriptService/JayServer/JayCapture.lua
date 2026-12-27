@@ -11,23 +11,23 @@ local Config=require(Modules.Config)
 local JaySafeZones=require(Modules:WaitForChild("JaySafeZones")) -- rbJAYSAFE
 local Debris=game:GetService("Debris")
 
--- Super loud scream when Jay catches someone (Config.CatchScreamSoundId)
+-- One spatial scream when Jay catches someone (Config.CatchScreamSoundId)
 local function playScream(jay,player)
 	local id=tonumber(Config.CatchScreamSoundId) or 0
 	if id<=0 then warn("[JayCapture] CatchScreamSoundId not set - no scream"); Remotes.JumpScare:FireClient(player,"Catch",jay,nil) return end
 	local asset="rbxassetid://"..id
-	local vol=Config.CatchScreamVolume or 10
+	local vol=Config.CatchScreamVolume or 1.45
 	-- 3D scream from Jay so everyone nearby hears it
 	local src=jay:FindFirstChild("HumanoidRootPart")
 	if src then
 		local s=Instance.new("Sound")
 		s.Name="JayCatchScream"; s.SoundId=asset; s.Volume=vol
 		s.RollOffMode=Enum.RollOffMode.Linear
-		s.RollOffMinDistance=40; s.RollOffMaxDistance=Config.CatchScreamHearDistance or 250
+		s.RollOffMinDistance=9; s.RollOffMaxDistance=Config.CatchScreamHearDistance or 95
 		s.Parent=src; s:Play(); Debris:AddItem(s,15)
 	end
-	-- FNAF-style jumpscare + full-volume scream on the caught player's screen
-	Remotes.JumpScare:FireClient(player,"Catch",jay,asset)
+	-- The camera effect must not play a second copy of the scream.
+	Remotes.JumpScare:FireClient(player,"Catch",jay)
 end
 function Capture.Play(jay,player,locker,carryAfter)
     local char=player.Character
@@ -36,6 +36,8 @@ function Capture.Play(jay,player,locker,carryAfter)
     local root=jay:FindFirstChild("HumanoidRootPart")
     local hum=jay:FindFirstChildOfClass("Humanoid")
     if not char or not victim or not vh or not root or not hum or vh.Health<=0 then return false end
+    if player:GetAttribute("RacEndingSafe") or player:GetAttribute("RacEliminated") or player:GetAttribute("DanControlsLocked")
+        or char:GetAttribute("DanCaptured") or char:GetAttribute("MonsterCaptured") or char:GetAttribute("StephanieCaptured") then return false end
     local lockerExclude = locker and (locker.Instance or locker.Part) -- WOR-40 LOS
     if JaySafeZones.blocksHarm(player, root, "capture", lockerExclude) then return false end -- rbJAYSAFE -- WOR-40 LOS: no grab, no scream
     local introShield = char:GetAttribute("RacIntroSetJayCaptured")==true or char:GetAttribute("RacIntroShield")==true
@@ -64,7 +66,7 @@ function Capture.Play(jay,player,locker,carryAfter)
         AnimPlayer.play(jay,locker and "Jay_LockerGrab" or "Jay_GrabSlam_Grab")
         local start=workspace:GetServerTimeNow()
         local endTime=carryAfter and (locker and 2.85 or 2.2) or Motion.Duration[state]
-        while jay.Parent and player.Character==char and char.Parent and vh.Health>0 and hum.Health>0 do
+        while jay.Parent and player.Character==char and char.Parent and vh.Health>0 and hum.Health>0 and not player:GetAttribute("RacEndingSafe") do
             local t=workspace:GetServerTimeNow()-start
             if t>=endTime then completed=true; break end
             if t>=Motion.Contact[state] then

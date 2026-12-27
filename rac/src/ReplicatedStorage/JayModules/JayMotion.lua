@@ -78,6 +78,15 @@ end
 Motion.Duration={Pickup=3.25,LockerGrab=3.85,Carry=30,Hang=1.1,Threat=1.2}
 Motion.Contact={Pickup=.72,LockerGrab=1.35}
 Motion.Release={Pickup=2.7,LockerGrab=3.3}
+-- Keep running through the approach cue. Blend only the reaching joints.
+function Motion.Threat(p, elapsed)
+    local weight=math.sin(math.clamp(elapsed/Motion.Duration.Threat,0,1)*math.pi)
+    if weight<0.001 then return end
+    local reach=Motion.Pose("Threat",Motion.Duration.Threat/2)
+    for name, target in pairs(reach) do
+        p[name]=p[name]:Lerp(target,weight)
+    end
+end
 function Motion.Doorway(p,weight,running)
     local a=math.clamp(weight,0,1)
     p.Waist=p.Waist*ang((running and -10 or -17)*a,15*a,3*a)

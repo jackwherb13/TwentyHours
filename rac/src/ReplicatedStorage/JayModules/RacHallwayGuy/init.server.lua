@@ -565,7 +565,10 @@ local voiceOk = typeof(VOICE_ID) == "string" and VOICE_ID ~= "" and VOICE_ID ~= 
 if voiceOk then
 	voice.SoundId = VOICE_ID
 else
-	log("VOICE missing id|paste the uploaded HallwayGuy_bleeped asset id into VOICE_ID at the top of RacHallwayGuy/init.server.lua; voice playback skipped")
+	-- Use the existing metal hinge cue for the turn until Gabe's VO is available.
+	voice.SoundId = "rbxassetid://9116604192"
+	voice.PlaybackSpeed = 0.67
+	voice.Volume = 0.32
 end
 voice.Parent = CRANIUM or root
 
@@ -576,7 +579,7 @@ root:SetAttribute("PivotSpine", SPINE)
 root:SetAttribute("PivotNeck", NECK)
 root:SetAttribute("AxisSide", left)
 root:SetAttribute("HeadFwdFlat", headFlat)
-root:SetAttribute("VoiceReady", voiceOk)
+root:SetAttribute("VoiceReady", voice.SoundId ~= "")
 root.Parent = workspace
 
 local maxF, maxTop, minBottom = -math.huge, -math.huge, math.huge

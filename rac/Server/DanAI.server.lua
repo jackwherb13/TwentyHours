@@ -363,9 +363,9 @@ local function tryCatchNearby()
 	if state.busy then
 		return
 	end
-	local character = HuntTarget.GetHuntCharacter(danRoot.Position)
+	local player = HuntTarget.GetHuntPlayer(danRoot.Position, catchable)
+	local character = player and player.Character
 	local root = HuntTarget.GetRootPart(character)
-	local player = HuntTarget.GetHuntPlayer(danRoot.Position)
 	if not catchable(player, character, root) then
 		return
 	end
@@ -547,8 +547,8 @@ local function endChase()
 end
 
 local function chaseTick(points)
-	local player = HuntTarget.GetHuntPlayer(danRoot.Position)
-	local character = HuntTarget.GetHuntCharacter(danRoot.Position)
+	local player = HuntTarget.GetHuntPlayer(danRoot.Position, catchable)
+	local character = player and player.Character
 	local root = HuntTarget.GetRootPart(character)
 	if not catchable(player, character, root) or not onDanFloor(danRoot.Position) then
 		endChase() -- never follow anyone off the second floor
@@ -1042,9 +1042,9 @@ end
 
 local function patrolTick(_points)
 	-- Spot the hunt target
-	local character = HuntTarget.GetHuntCharacter(danRoot.Position)
+	local player = HuntTarget.GetHuntPlayer(danRoot.Position, catchable)
+	local character = player and player.Character
 	local root = HuntTarget.GetRootPart(character)
-	local player = HuntTarget.GetHuntPlayer(danRoot.Position)
 	if catchable(player, character, root) and Vision.CanSee(danRoot, root :: BasePart, Config.DetectRadius, false) then
 		startChase(root :: BasePart)
 		return

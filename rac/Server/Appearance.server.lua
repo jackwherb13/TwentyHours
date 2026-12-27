@@ -139,14 +139,7 @@ local function applyDescription(model: Model, look: any, hairAssetId: number?)
 	for _, name in { "Head", "UpperTorso", "LowerTorso", "LeftUpperArm", "RightUpperArm", "LeftLowerArm", "RightLowerArm", "LeftHand", "RightHand", "LeftUpperLeg", "RightUpperLeg", "LeftLowerLeg", "RightLowerLeg", "LeftFoot", "RightFoot", "Torso", "Left Arm", "Right Arm", "Left Leg", "Right Leg" } do
 		local part = model:FindFirstChild(name)
 		if part and part:IsA("BasePart") then
-			if string.find(name, "Torso") or name == "Torso" then
-				-- torso will be covered by shirt; still paint skin at neckline
-				part.Color = look.Skin
-			elseif string.find(name, "Leg") or string.find(name, "Foot") then
-				part.Color = look.Skin
-			else
-				part.Color = look.Skin
-			end
+			part.Color = look.Skin
 		end
 	end
 end

@@ -8,6 +8,7 @@ local PathfindingService = game:GetService("PathfindingService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Modules = ReplicatedStorage:WaitForChild("JayModules")
+local Run = require(Modules:WaitForChild("RacRun"))
 local Config = require(Modules:WaitForChild("Config"))
 local Remotes = require(Modules:WaitForChild("Remotes"))
 local AnimPlayer = require(Modules:WaitForChild("AnimPlayer"))
@@ -251,26 +252,20 @@ end
 
 print(("JAYSIGHT|range=fallback|fallback=%d|cap=%d|minClose=%d"):format(JaySight.Fallback, JaySight.Cap, JaySight.MinClose)) -- rbJAYSIGHT startup
 
-local function pickTarget()
-	local bestLos, bestLosDist -- WOR-40 LOS
-	local bestAny, bestAnyDist -- WOR-40 LOS
+local function pickTarget(ignore)
+	local best, nearest = nil, math.huge
 	for _, player in ipairs(Players:GetPlayers()) do
-		if PlayerState.isCapturable(player) and not spawnProtected(player) and not JaySafeZones.isJaySafe(player) then -- rbJAYSAFE
-			local _, _, hrp = living(player)
-			if groundFloorCharacter(hrp) and JaySight.canAcquire(player, hrp) then -- rbJAYSIGHT: only within the player's candle light, with LOS
-				local d = (hrp.Position - root.Position).Magnitude
-				-- Prefer players with clear LOS; fall back to nearest so pathfinding still works. -- WOR-40 LOS
-				if JaySafeZones.hasLineOfSight(jay, player) then -- WOR-40 LOS
-					if not bestLosDist or d < bestLosDist then -- WOR-40 LOS
-						bestLos, bestLosDist = player, d -- WOR-40 LOS
-					end -- WOR-40 LOS
-				elseif not bestAnyDist or d < bestAnyDist then -- WOR-40 LOS
-					bestAny, bestAnyDist = player, d -- WOR-40 LOS
-				end -- WOR-40 LOS
-			end
+		if player == ignore or not PlayerState.isCapturable(player)
+			or spawnProtected(player) or JaySafeZones.isJaySafe(player) then continue end
+		local _, _, hrp = living(player)
+		if not groundFloorCharacter(hrp) then continue end
+		local d = (hrp.Position - root.Position).Magnitude
+		-- canAcquire checks both candle range and sight. One scan per tick is sufficient.
+		if d < nearest and JaySight.canAcquire(player, hrp) then
+			best, nearest = player, d
 		end
 	end
-	return bestLos or bestAny -- WOR-40 LOS
+	return best
 end
 
 -- Keep a route alive while the next path is computed; never block the AI loop.
@@ -966,7 +961,7 @@ task.spawn(function()
 					and char:GetAttribute("StephanieCaptured") ~= true
 					and char:GetAttribute("DanCaptured") ~= true
 					and char:GetAttribute("MonsterCaptured") ~= true then
-					if char:GetAttribute("RacIntroSetJayCaptured") == true or char:GetAttribute("RacIntroShield") == true or char:GetAttribute("JayCaptured") == true then
+					if char:GetAttribute("RacIntroSetJayCaptured") == true or char:GetAttribute("RacIntroShield") == true then
 						char:SetAttribute("JayCaptured", nil)
 						char:SetAttribute("RacIntroSetJayCaptured", nil)
 						char:SetAttribute("RacIntroShield", nil)
@@ -975,74 +970,26 @@ task.spawn(function()
 			end
 			if machine.Target and JaySafeZones.isJaySafe(machine.Target) then -- rbJAYSAFE: target reached a safe zone
 				machine.Target = nil
-				machine.HuntingUntil = nil
 			end
 			if not machine.Target or not PlayerState.isCapturable(machine.Target) or spawnProtected(machine.Target) then
 				machine.Target = pickTarget()
 			elseif not JaySafeZones.hasLineOfSight(jay, machine.Target) then -- WOR-40 LOS
-				local alt = pickTarget() -- WOR-40 LOS
-				if alt and alt ~= machine.Target and JaySafeZones.hasLineOfSight(jay, alt) then -- WOR-40 LOS
-					machine.Target = alt -- WOR-40 LOS
+				local alt = pickTarget(machine.Target)
+				if alt then
+					machine.Target = alt
+				elseif machine.LastSeenTarget == machine.Target and machine.LastSeenPos
+					and Run.canSearch(os.clock() - machine.LastSeenTime, flatDist(root.Position, machine.LastSeenPos), Config.JayChaseMemorySeconds) then
+					-- Commit to the corner, not to the player's new position behind it.
+					stopWander()
+					humanoid.WalkSpeed = 12
+					pathTo(machine.LastSeenPos)
+					task.wait(Config.PathRecompute)
+					continue
+				else
+					machine.Target = nil
+					cancelChase()
 				end -- WOR-40 LOS
 			end -- WOR-40 LOS
-			if not machine.Target then
-				for _, player in ipairs(Players:GetPlayers()) do
-					local _, _, hrp = living(player)
-					if hrp and PlayerState.isCapturable(player) and not spawnProtected(player)
-						and not JaySafeZones.isJaySafe(player) -- rbJAYSAFE
-						and math.abs(hrp.Position.Y - root.Position.Y) < JaySafeZones.MaxVerticalGap -- rbJAYSAFE: not through a floor
-						and JaySafeZones.hasLineOfSight(jay, player) -- WOR-40 LOS
-						and (hrp.Position - root.Position).Magnitude <= Config.ContactRange + 1.5
-						and JaySight.canAcquire(player, hrp) then -- rbJAYSIGHT
-						machine.Target = player
-						machine.HuntingUntil = os.clock() + (Config.JayHuntSeconds or 20)
-						print("[JayAI] contact target " .. player.Name)
-						break
-					end
-				end
-			end
-			if not machine.Target and os.clock() - (machine.LastHunt or 0) > 1.5 then
-				machine.LastHunt = os.clock()
-				local bestLos, bestLosDist -- WOR-40 LOS
-				local bestAny, bestAnyDist -- WOR-40 LOS
-				local skip = nil
-				for _, player in ipairs(Players:GetPlayers()) do
-					local char, _, hrp = living(player)
-					if not PlayerState.isCapturable(player) then
-						skip = "not capturable"
-					elseif spawnProtected(player) then
-						skip = "spawn protected"
-					elseif not groundFloorCharacter(hrp) then
-						skip = hrp and string.format("floor y=%.1f", hrp.Position.Y) or "no root"
-					elseif JaySafeZones.isJaySafe(player) then -- rbJAYSAFE
-						skip = "safe zone"
-					elseif hrp and not JaySight.canAcquire(player, hrp) then -- rbJAYSIGHT: outside the player's candle light (or no LOS)
-						skip = "outside candle light"
-					else
-						local d = (hrp.Position - root.Position).Magnitude
-						if JaySafeZones.hasLineOfSight(jay, player) then -- WOR-40 LOS
-							if not bestLosDist or d < bestLosDist then bestLos, bestLosDist = player, d end -- WOR-40 LOS
-						elseif not bestAnyDist or d < bestAnyDist then -- WOR-40 LOS
-							bestAny, bestAnyDist = player, d -- WOR-40 LOS
-						end -- WOR-40 LOS
-					end
-				end
-				local best, bestDist = bestLos or bestAny, bestLos and bestLosDist or bestAnyDist -- WOR-40 LOS
-				if best then
-					machine.Target = best
-					machine.HuntingUntil = os.clock() + (Config.JayHuntSeconds or 14)
-					print(("[JayAI] hunting %s dist=%.1f"):format(best.Name, bestDist))
-				elseif skip and os.clock() - (machine.LastSkipLog or 0) > 4 then
-					machine.LastSkipLog = os.clock()
-					print("[JayAI] no target: " .. skip)
-				end
-			end
-			-- Keep chasing a living player. Losing sight is not a reason to give up.
-			if machine.Target and (not PlayerState.isCapturable(machine.Target) or not living(machine.Target)) then
-				machine.Target = nil
-				machine.HuntingUntil = nil
-			end
-
 			if root.Anchored and machine.State ~= "Attacking" and machine.State ~= "Carrying" then
 				root.Anchored = false
 			end
@@ -1060,6 +1007,7 @@ task.spawn(function()
 				local _, _, hrp = living(machine.Target)
 				if hrp then
 					stopWander()
+					machine.LastSeenTarget = machine.Target
 					machine.LastSeenPos = hrp.Position
 					machine.LastSeenTime = os.clock()
 					AnimPlayer.stop(jay, "Jay_Idle")

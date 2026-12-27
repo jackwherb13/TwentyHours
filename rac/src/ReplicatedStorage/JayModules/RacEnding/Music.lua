@@ -75,8 +75,8 @@ function Music.new(Config, epoch)
 	folder.Name = "RacEndingMusic"
 	folder.Parent = SoundService
 	self.folder = folder
-	if type(M.CustomSoundId) == "string" and M.CustomSoundId ~= "" then
-		if self:_buildCustom() then self.mode = "custom" end
+	if type(M.CustomSoundId) == "string" and M.CustomSoundId ~= "" and self:_buildCustom() then
+		self.mode = "custom"
 	elseif M.UseSynth ~= false and self:_buildSynth() then
 		self.mode = "synth"
 	elseif self:_buildSamples() then
@@ -113,7 +113,7 @@ function Music:_buildSynth()
 		assert(wire(self.folder, master, out), "no Wire")
 		self.out, self.masterFader = out, master
 		local function voice(name, waveform, filterType, cutoff, q)
-			local osc = Instance.new("AudioOscillator")
+			local osc = assert(try(Instance.new, "AudioOscillator"), "Oscillator unavailable")
 			osc.Name = name .. "Osc"
 			local wf = enumItem("AudioWaveform", waveform) or enumItem("AudioWaveform", "Sine")
 			if wf then setProp(osc, "Waveform", wf) end
@@ -154,6 +154,7 @@ function Music:_buildSynth()
 	end)
 	if not ok then
 		self.folder:ClearAllChildren()
+		self.out, self.masterFader = nil, nil
 		self.voices = {}
 		return false
 	end

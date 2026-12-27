@@ -230,9 +230,14 @@ function Logic.canRestart(state, userId)
 	return true, nil
 end
 
+-- A Hardcore spectator gets a new character on the plaza. It belongs to the finale.
+function Logic.shouldRemoveCharacter(state, userId, ending)
+	return not ending and state.selectedMode == Logic.MODES.Hardcore and state.eliminated[userId] == true
+end
+
 -- GM-7: deaths only count once the boom set RacGameStarted
-function Logic.shouldCountDeath(state)
-	return state.gameStarted == true
+function Logic.shouldCountDeath(state, ending)
+	return state.gameStarted == true and not ending
 end
 
 -- GM-10: duo = the round's snapshot once Play was pressed; before that, the current lobby count

@@ -278,8 +278,9 @@ local function build()
 		-- Front face (-Z) looks along `normal`, into the hallway. Built explicitly
 		-- rather than with CFrame.lookAt so the orientation is unambiguous.
 		local back = -normal
-		local right = Vector3.yAxis:Cross(back)
-		carrier.CFrame = CFrame.fromMatrix(center, right, Vector3.yAxis, back)
+		local up = Vector3.yAxis
+		local right = up:Cross(back)
+		carrier.CFrame = CFrame.fromMatrix(center, right, up, back)
 		carrier.Transparency = 1
 		carrier.Anchored = true
 		carrier.CanCollide = false

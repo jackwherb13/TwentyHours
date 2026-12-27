@@ -791,6 +791,7 @@ player.CharacterAdded:Connect(function(char)
 end)
 
 local function startSpectating(targetUserId, targetName)
+	if endingActive() then return end
 	ensureHud()
 	spectatingUserId = targetUserId
 	spectateMissingSince = nil
@@ -1212,7 +1213,10 @@ ReplicatedStorage:GetAttributeChangedSignal("RacGameStarted"):Connect(function()
 	end
 	updateHud()
 end)
-workspace:GetAttributeChangedSignal("RacEndingActive"):Connect(updateHud)
+workspace:GetAttributeChangedSignal("RacEndingActive"):Connect(function()
+	if endingActive() then stopSpectating() end
+	updateHud()
+end)
 player:GetAttributeChangedSignal("RacDeaths"):Connect(updateHud)
 Players.PlayerAdded:Connect(function()
 	if menuVisible then updateMenuVisuals() end

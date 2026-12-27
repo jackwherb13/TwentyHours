@@ -539,9 +539,9 @@ do
 		end
 		wasStarted = nowStarted
 	end)
-	local wasEnding = ReplicatedStorage:GetAttribute("RacEndingActive") == true
-	ReplicatedStorage:GetAttributeChangedSignal("RacEndingActive"):Connect(function()
-		local nowEnding = ReplicatedStorage:GetAttribute("RacEndingActive") == true
+	local wasEnding = workspace:GetAttribute("RacEndingActive") == true
+	workspace:GetAttributeChangedSignal("RacEndingActive"):Connect(function()
+		local nowEnding = workspace:GetAttribute("RacEndingActive") == true
 		if wasEnding and not nowEnding then
 			table.clear(caughtByUserId)
 		end
@@ -608,7 +608,7 @@ local function isLitByAnyPlayer(guyPos, now)
 		local rep = lightReports[plr]
 		if rep and rep.isOn and (now - rep.at) <= LIGHT_REPORT_TTL then
 			local char, hrp = isPlayerAliveAndFree(plr)
-			if char and hrp and inBasement(hrp.Position) then
+			if char and hrp and not plr:GetAttribute("RacEndingSafe") and not plr:GetAttribute("RacEliminated") and inBasement(hrp.Position) then
 				if (rep.origin - hrp.Position).Magnitude <= 10 then
 					local maxRange = (rep.kind == "spot") and 60 or 22
 					local range = math.clamp(rep.range, 0, maxRange)
@@ -760,7 +760,7 @@ task.spawn(function()
 		local anyInBasement = false
 		for _, plr in ipairs(Players:GetPlayers()) do
 			local char, hrp = isPlayerAliveAndFree(plr)
-			if char and hrp and inBasement(hrp.Position) then
+			if char and hrp and not plr:GetAttribute("RacEndingSafe") and not plr:GetAttribute("RacEliminated") and inBasement(hrp.Position) then
 				anyInBasement = true
 				-- Ignore players already caught once this round (no chasing, targeting, or catching)
 				if not caughtByUserId[plr.UserId] and not isInStairZone(hrp.Position) then

@@ -285,9 +285,7 @@ local function updateFrame()
 	lastOffset, lastWrittenCF = nil, nil
 
 	-- FOV base: if someone else changed FOV since our last write, adopt their value as the new base
-	if baseFov == nil then
-		baseFov = cam.FieldOfView
-	elseif lastWrittenFov and math.abs(cam.FieldOfView - lastWrittenFov) > 1e-3 then
+	if baseFov == nil or (lastWrittenFov and math.abs(cam.FieldOfView - lastWrittenFov) > 1e-3) then
 		baseFov = cam.FieldOfView
 	end
 

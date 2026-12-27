@@ -172,9 +172,7 @@ end
 -- rb47: while lit, keep Bloom / SunRays off and atmosphere glare/haze at 0 (only writes on change)
 local function applyLitPostFx()
 	for _, c in ipairs(Lighting:GetChildren()) do
-		if c:IsA("BloomEffect") and RL.DisableBloom and c.Enabled then
-			c.Enabled = false
-		elseif c:IsA("SunRaysEffect") and RL.DisableSunRays and c.Enabled then
+		if ((c:IsA("BloomEffect") and RL.DisableBloom) or (c:IsA("SunRaysEffect") and RL.DisableSunRays)) and c.Enabled then
 			c.Enabled = false
 		elseif c:IsA("Atmosphere") and RL.ZeroAtmosphereGlare then
 			if c.Glare ~= 0 then c.Glare = 0 end

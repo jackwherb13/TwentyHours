@@ -9,6 +9,10 @@ function Carry.Run(dan,player,character,bike,controls,config)
     local dr=dan:FindFirstChild("HumanoidRootPart")
     local seat=(bike:IsA("Seat") or bike:IsA("VehicleSeat")) and bike or bike:FindFirstChildWhichIsA("Seat",true) or bike:FindFirstChildWhichIsA("VehicleSeat",true)
     if not hum or not root or not dh or not dr or not seat then return false,"Missing rig or bike seat" end
+    local function ending()
+        return player:GetAttribute("RacEndingSafe") or workspace:GetAttribute("RacEndingActive")
+    end
+    if ending() or player:GetAttribute("RacEliminated") or character:GetAttribute("JayCaptured") or character:GetAttribute("StephanieCaptured") then return false,"Unavailable player" end
     if hum.Health<=0 or root.Anchored or hum.Sit or character:GetAttribute("MonsterCaptured") or player:GetAttribute("DanControlsLocked") then return false,"Unavailable player" end
     if seat.Occupant or bike:GetAttribute("DanReservedBy") then return false,"Bike occupied" end
     if (player:GetAttribute("DanCatchImmuneUntil") or 0)>workspace:GetServerTimeNow() then return false,"Cooldown" end
@@ -167,7 +171,7 @@ function Carry.Run(dan,player,character,bike,controls,config)
         quoteEvent=Instance.new("RemoteEvent");quoteEvent.Name="DanDeathQuote";quoteEvent.Parent=remotes
     end
     local function valid()
-        return dan:IsDescendantOf(workspace) and dh.Health>0 and player.Parent and player.Character==character and character.Parent and hum.Health>0 and seat:IsDescendantOf(workspace)
+        return not ending() and dan:IsDescendantOf(workspace) and dh.Health>0 and player.Parent and player.Character==character and character.Parent and hum.Health>0 and seat:IsDescendantOf(workspace)
     end
     local function alive() assert(valid(),"Carry cancelled") end
     local function phase(name,a)
@@ -181,6 +185,7 @@ function Carry.Run(dan,player,character,bike,controls,config)
     end
     local follow
     local ok,err=xpcall(function()
+        alive()
         bike:SetAttribute("DanReservedBy",player.UserId)
         character:SetAttribute("MonsterCaptured",true);character:SetAttribute("DanCaptured",true)
         player:SetAttribute("DanControlsLocked",true)
@@ -256,6 +261,7 @@ function Carry.Run(dan,player,character,bike,controls,config)
             dan:SetAttribute("DanCarryAlpha",1-a);root.CFrame=from:Lerp(mount,a)
             RunService.Heartbeat:Wait()
         end
+        alive()
         root.CFrame=mount;root.AssemblyLinearVelocity=Vector3.zero;root.AssemblyAngularVelocity=Vector3.zero
         root.Anchored=false;hum.PlatformStand=false;hum:ChangeState(Enum.HumanoidStateType.GettingUp)
         for _=1,12 do
@@ -287,6 +293,7 @@ function Carry.Run(dan,player,character,bike,controls,config)
         character:SetAttribute("DanBikePedaling",true)
         -- Bike death is the ride and the kill. The looped scream read as a random moan, so it stays off.
         ride(pedalSeconds)
+        alive()
         if character.Parent then character:SetAttribute("DanBikePedaling",nil) end
         completed=true
         hum.Health=0
@@ -298,7 +305,8 @@ function Carry.Run(dan,player,character,bike,controls,config)
         print("RACDANCATCH|quote|idx="..tostring(idx).."|"..who)
     end,debug.traceback)
     if follow then follow:Disconnect() end
-    if not ok and not seated and root.Parent and dr.Parent then
+    if ending() and hum.Parent then hum.Sit = false end
+    if not ok and not ending() and not seated and root.Parent and dr.Parent then
         -- Carry failed: stand the player on clear floor next to Dan instead of
         -- dropping them from overhead into whatever is below.
         pcall(function()

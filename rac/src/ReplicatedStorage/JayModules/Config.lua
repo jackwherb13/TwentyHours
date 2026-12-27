@@ -63,8 +63,8 @@ Config.Animations = {
 
 -- Scream when Jay catches you: paste a Roblox audio id here (0 = off)
 Config.CatchScreamSoundId = 9114826037 -- "Horrific Scream 2 (SFX)" (Roblox licensed library); old 88722624570010 was rejected by moderation
-Config.CatchScreamVolume = 10 -- 10 is Roblox's max
-Config.CatchScreamHearDistance = 250
+Config.CatchScreamVolume = 1.45
+Config.CatchScreamHearDistance = 95
 Config.JumpScareSeconds = 1.4 -- FNAF-style catch jumpscare length
 Config.GameOverStaticSeconds = 1.2 -- TV static before death quote
 Config.GameOverSeconds = 5 -- how long the death quote stays up
