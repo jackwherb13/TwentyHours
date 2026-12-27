@@ -69,9 +69,6 @@
         "DanAI": {
           "$path": "Server/DanAI.server.lua"
         },
-        "InternSystem": {
-          "$path": "Server/InternSystem.server.lua"
-        },
         "SpawnFix": {
           "$path": "Server/SpawnFix.server.lua"
         }
@@ -105,12 +102,6 @@
         },
         "HideUtil": {
           "$path": "src/ServerScriptService/JayServer/HideUtil.lua"
-        },
-        "InternAnimator": {
-          "$path": "src/ServerScriptService/JayServer/InternAnimator.server.lua"
-        },
-        "InternAppearance": {
-          "$path": "src/ServerScriptService/JayServer/InternAppearance.server.lua"
         },
         "Inventory": {
           "$path": "src/ServerScriptService/JayServer/Inventory.server.lua"

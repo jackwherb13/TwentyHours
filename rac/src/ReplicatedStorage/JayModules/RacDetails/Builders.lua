@@ -346,8 +346,8 @@ function B.LostFound(m, e)
 	P(m, "Hoodie", 1.4, 0.5, 1.1, -0.5, 2.3, 1.0, GREEN, Mat.Fabric, { rot = CFrame.Angles(0, 0.3, 0.2) })
 	P(m, "Shoe", 0.9, 0.35, 0.4, 0.7, 2.25, 0.8, "#EEEEEE", nil, { rot = CFrame.Angles(0, 0.8, 0) })
 	P(m, "Bottle", 0.3, 0.9, 0.3, 0.9, 2.5, 1.4, "#4A90D9", nil, { t = 0.2 })
-	local id = P(m, "InternID", 0.55, 0.02, 0.36, 0.1, 2.24, 1.55, "#FFFFFF", nil, { rot = CFrame.Angles(0, 0.4, 0) })
-	T(id, "MASON INTERN\nACCESS: ALL HOURS", { face = Enum.NormalId.Top, color = GREEN })
+	local id = P(m, "StaffID", 0.55, 0.02, 0.36, 0.1, 2.24, 1.55, "#FFFFFF", nil, { rot = CFrame.Angles(0, 0.4, 0) })
+	T(id, "MASON STAFF\nACCESS: ALL HOURS", { face = Enum.NormalId.Top, color = GREEN })
 end
 
 function B.GymBag(m, e)

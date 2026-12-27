@@ -2,12 +2,11 @@
 	Script: Appearance
 	Place in: ServerScriptService.20HoursDan.Appearance
 
-	Runs early: styles Workspace.Dan and ensures ReplicatedStorage.InternTemplate
-	exists with skinny blonde/blue-eyed intern look.
+	Styles Workspace.Dan.
 
 	Face:
 	  - ALWAYS builds a procedural Parts/Decals overlay (skin, eyes, smile/teeth, hair)
-	  - If Config.DanFaceDecalId / InternFaceDecalId > 0, also applies that Decal
+	  - If Config.DanFaceDecalId > 0, also applies that Decal
 	  - assets/dan-face.png is for Gabe to upload later (cannot upload from here)
 
 	Clothing without uploaded shirts: Part-based shirt/pants welded to torso/legs
@@ -397,81 +396,6 @@ local function buildDanOutfit(model: Model, look: any)
 	end
 end
 
-local function buildInternOutfit(model: Model, look: any)
-	local upper, lower = getTorso(model)
-	if not upper then
-		return
-	end
-	clearFolder(model, OUTFIT_FOLDER)
-	local folder = Instance.new("Folder")
-	folder.Name = OUTFIT_FOLDER
-	folder.Parent = model
-
-	-- Light polo / button-up (not navy gym tee)
-	local shirt = makePart({
-		Name = "InternPolo",
-		Size = Vector3.new(upper.Size.X * 1.12, upper.Size.Y * 1.2, upper.Size.Z * 1.15),
-		Color = look.Shirt,
-		CFrame = upper.CFrame * CFrame.new(0, -0.05, 0),
-		Parent = folder,
-	})
-	weldTo(upper, shirt)
-	addLogoGui(shirt, "INTERN", "20 HOUR WEEKS", look.ShirtAccent)
-
-	-- Collar tip
-	local collar = makePart({
-		Name = "Collar",
-		Size = Vector3.new(upper.Size.X * 0.7, 0.12, upper.Size.Z * 0.5),
-		Color = Color3.fromRGB(250, 250, 255),
-		CFrame = upper.CFrame * CFrame.new(0, upper.Size.Y * 0.45, -upper.Size.Z * 0.15),
-		Parent = folder,
-	})
-	weldTo(upper, collar)
-
-	-- Lanyard badge
-	local lanyard = makePart({
-		Name = "Lanyard",
-		Size = Vector3.new(0.12, upper.Size.Y * 0.9, 0.04),
-		Color = look.Lanyard,
-		CFrame = upper.CFrame * CFrame.new(0, 0, -upper.Size.Z * 0.55),
-		Parent = folder,
-	})
-	weldTo(upper, lanyard)
-	local badge = makePart({
-		Name = "Badge",
-		Size = Vector3.new(0.55, 0.35, 0.06),
-		Color = Color3.fromRGB(255, 255, 255),
-		CFrame = upper.CFrame * CFrame.new(0, -upper.Size.Y * 0.25, -upper.Size.Z * 0.58),
-		Parent = folder,
-	})
-	weldTo(upper, badge)
-
-	-- Charcoal trousers (fuller than Dan shorts)
-	if lower then
-		local pants = makePart({
-			Name = "TrousersTop",
-			Size = Vector3.new(lower.Size.X * 1.15, lower.Size.Y * 1.05, lower.Size.Z * 1.15),
-			Color = look.Pants,
-			CFrame = lower.CFrame,
-			Parent = folder,
-		})
-		weldTo(lower, pants)
-	end
-	for _, legName in { "LeftUpperLeg", "RightUpperLeg", "LeftLowerLeg", "RightLowerLeg" } do
-		local leg = model:FindFirstChild(legName)
-		if leg and leg:IsA("BasePart") then
-			local pant = makePart({
-				Name = legName .. "Pant",
-				Size = Vector3.new(leg.Size.X * 1.15, leg.Size.Y * 0.95, leg.Size.Z * 1.15),
-				Color = look.Pants,
-				CFrame = leg.CFrame,
-				Parent = folder,
-			})
-			weldTo(leg, pant)
-		end
-	end
-end
-
 local function styleDan(dan: Model)
     if Config.RestyleDan ~= true or dan:FindFirstChild("DanAuthoredRig") then dan:SetAttribute("AppearanceReady",true);return end -- keep Studio-built Dan as-is (set Config.RestyleDan = true to re-enable gym look)
 	local look = Config.Appearance.Dan
@@ -484,129 +408,6 @@ local function styleDan(dan: Model)
 		.. ")")
 end
 
-local function styleIntern(model: Model)
-	local look = Config.Appearance.Intern
-	applyDescription(model, look, nil)
-	buildProceduralFace(model, look, resolveDecalId(Config.InternFaceDecalId))
-	buildInternOutfit(model, look)
-	model:SetAttribute(ATTR, true)
-end
-
-local function getInternParent(): Instance
-	if Config.InternTemplateParent == "Workspace" then
-		return Workspace
-	end
-	return ReplicatedStorage
-end
-
---[[
-	Create a skinny R15 InternTemplate via HumanoidDescription if missing.
-	Anchored in storage so it doesn't fall through the world when parented to RS.
-]]
-local function ensureInternTemplate(): Model
-	local parent = getInternParent()
-	local name = Config.Workspace.InternTemplate
-	local existing = parent:FindFirstChild(name)
-	if existing and existing:IsA("Model") then
-		styleIntern(existing)
-		-- Keep storage template anchored
-		for _, d in existing:GetDescendants() do
-			if d:IsA("BasePart") then
-				d.Anchored = true
-			end
-		end
-		print("[Appearance] InternTemplate restyled at", existing:GetFullName())
-		return existing
-	end
-
-	local look = Config.Appearance.Intern
-	local desc = Instance.new("HumanoidDescription")
-	desc.HeightScale = look.HeightScale
-	desc.WidthScale = look.WidthScale
-	desc.DepthScale = look.DepthScale
-	desc.HeadScale = look.HeadScale
-	desc.BodyTypeScale = look.BodyTypeScale
-	desc.ProportionScale = look.ProportionScale
-	desc.HeadColor = look.Skin
-	desc.TorsoColor = look.Skin
-	desc.LeftArmColor = look.Skin
-	desc.RightArmColor = look.Skin
-	desc.LeftLegColor = look.Skin
-	desc.RightLegColor = look.Skin
-	desc.Shirt = 0
-	desc.Pants = 0
-	desc.Face = 0
-
-	local model: Model
-	local ok, result = pcall(function()
-		return Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R15)
-	end)
-	if ok and result and result:IsA("Model") then
-		model = result
-	else
-		warn("[Appearance] CreateHumanoidModelFromDescription failed — building minimal R15 stub:", result)
-		model = Instance.new("Model")
-		local function stub(partName: string, size: Vector3, cf: CFrame)
-			local p = Instance.new("Part")
-			p.Name = partName
-			p.Size = size
-			p.CFrame = cf
-			p.Anchored = true
-			p.Color = look.Skin
-			p.Parent = model
-			return p
-		end
-		local hrp = stub("HumanoidRootPart", Vector3.new(2, 2, 1), CFrame.new(0, 3, 0))
-		model.PrimaryPart = hrp
-		stub("Head", Vector3.new(1.2, 1.2, 1.2), CFrame.new(0, 5.5, 0))
-		stub("UpperTorso", Vector3.new(2, 1.6, 1), CFrame.new(0, 4.2, 0))
-		stub("LowerTorso", Vector3.new(1.6, 0.8, 0.8), CFrame.new(0, 3.2, 0))
-		stub("LeftUpperArm", Vector3.new(0.6, 1.2, 0.6), CFrame.new(-1.4, 4.2, 0))
-		stub("RightUpperArm", Vector3.new(0.6, 1.2, 0.6), CFrame.new(1.4, 4.2, 0))
-		stub("LeftLowerArm", Vector3.new(0.55, 1.0, 0.55), CFrame.new(-1.4, 3.2, 0))
-		stub("RightLowerArm", Vector3.new(0.55, 1.0, 0.55), CFrame.new(1.4, 3.2, 0))
-		stub("LeftHand", Vector3.new(0.5, 0.4, 0.5), CFrame.new(-1.4, 2.5, 0))
-		stub("RightHand", Vector3.new(0.5, 0.4, 0.5), CFrame.new(1.4, 2.5, 0))
-		stub("LeftUpperLeg", Vector3.new(0.7, 1.3, 0.7), CFrame.new(-0.45, 2.2, 0))
-		stub("RightUpperLeg", Vector3.new(0.7, 1.3, 0.7), CFrame.new(0.45, 2.2, 0))
-		stub("LeftLowerLeg", Vector3.new(0.65, 1.2, 0.65), CFrame.new(-0.45, 1.0, 0))
-		stub("RightLowerLeg", Vector3.new(0.65, 1.2, 0.65), CFrame.new(0.45, 1.0, 0))
-		stub("LeftFoot", Vector3.new(0.7, 0.3, 0.9), CFrame.new(-0.45, 0.3, 0))
-		stub("RightFoot", Vector3.new(0.7, 0.3, 0.9), CFrame.new(0.45, 0.3, 0))
-		local hum = Instance.new("Humanoid")
-		hum.RigType = Enum.HumanoidRigType.R15
-		hum.Parent = model
-	end
-
-	model.Name = name
-	styleIntern(model)
-
-	for _, d in model:GetDescendants() do
-		if d:IsA("BasePart") then
-			d.Anchored = true
-			d.Massless = false
-		end
-	end
-
-	-- Outfit/face overlay parts must stay Massless when cloned — mark them
-	local face = model:FindFirstChild(FACE_FOLDER, true)
-	local outfit = model:FindFirstChild(OUTFIT_FOLDER)
-	for _, root in { face, outfit } do
-		if root then
-			for _, d in root:GetDescendants() do
-				if d:IsA("BasePart") then
-					d.Massless = true
-					d.CanCollide = false
-				end
-			end
-		end
-	end
-
-	model.Parent = parent
-	print("[Appearance] Created InternTemplate in", parent:GetFullName())
-	return model
-end
-
 -- ── Main ────────────────────────────────────────────────────────────────────
 local danName = Config.Workspace.DanModel
 local dan = Workspace:WaitForChild(danName, 90)
@@ -617,11 +418,6 @@ if dan and dan:IsA("Model") then
 	end
 else
 	warn("[Appearance] Workspace." .. danName .. " not found — Dan appearance skipped")
-end
-
-local okI, errI = pcall(ensureInternTemplate)
-if not okI then
-	warn("[Appearance] InternTemplate ensure failed:", errI)
 end
 
 print("[Appearance] Ready")

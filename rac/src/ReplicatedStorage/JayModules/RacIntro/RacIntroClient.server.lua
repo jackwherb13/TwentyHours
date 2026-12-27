@@ -936,14 +936,10 @@ local function startHide()
 		local rm = rb:FindFirstChild("RatMan")
 		if rm then hideModel(rm) end
 	end
-	for _, ch in ipairs(workspace:GetChildren()) do
-		if string.sub(ch.Name, 1, 6) == "Intern" then hideModel(ch) end
-	end
 	table.insert(hide.conns, workspace.ChildAdded:Connect(function(ch)
 		if not hide.on then return end
 		if ch.Name == "Dan" or ch.Name == "Jay" or ch.Name == "Kyle"
-			or ch.Name == "RacHallwayGuy" or ch.Name == "RacCaptive"
-			or string.sub(ch.Name, 1, 6) == "Intern" then
+			or ch.Name == "RacHallwayGuy" or ch.Name == "RacCaptive" then
 			task.defer(hideModel, ch)
 		end
 	end))

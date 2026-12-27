@@ -1298,8 +1298,9 @@ function Nav:_sideStep(dir: Vector3): boolean
 	local h, r = self.humanoid, self.root
 	local feet = feetPosition(h, r)
 	local minY = floorMinFor(h)
-	local sign = math.random() < 0.5 and 1 or -1
-	for _, deg in { 75, -75, 120, -120, 40, -40, 180 } do
+	-- Keep the last successful side during repeated avoidance, instead of flipping at each retry.
+	local sign = self.avoidSign or 1
+	for _, deg in { 40, -40, 75, -75, 120, -120, 180 } do
 		local d = CFrame.Angles(0, math.rad(deg * sign), 0):VectorToWorldSpace(dir)
 		if not PathUtil.ObstacleAhead(h, r, d, 3.5, self.ignore) then
 			local p = r.Position + d * 3
@@ -1307,6 +1308,7 @@ function Nav:_sideStep(dir: Vector3): boolean
 			if gp and math.abs(gp.Y - feet.Y) <= 1 and (not minY or gp.Y >= minY)
 				and not insideStairZone(gp + Vector3.new(0, 1, 0)) then
 				self.sideTarget = Vector3.new(p.X, r.Position.Y, p.Z)
+				self.avoidSign = if deg < 0 then -sign else sign
 				self.sideUntil = os.clock() + 0.45
 				self:_moveTo(self.sideTarget, true)
 				self.blocked = true
@@ -1574,10 +1576,11 @@ function Nav:Step(goals: { Vector3 }, opts: any?): string
 			return "arrived"
 		end
 	end
-	if now < self.sideUntil and self.sideTarget then
+	if now < self.sideUntil and self.sideTarget and flatDist(pos, self.sideTarget) > 0.9 then
 		self:_moveTo(self.sideTarget)
 		return "moving"
 	end
+	self.sideTarget = nil
 	local goal = goals[1]
 	local nearest, nd = nil, math.huge
 	for i, g in goals do

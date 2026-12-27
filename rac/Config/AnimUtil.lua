@@ -212,12 +212,32 @@ function AnimUtil.Attach(character: Model, animIds: { [string]: number }): Contr
 		return current
 	end
 
+	local step: RBXScriptConnection? = nil
 	function controller:Destroy()
+		if step then step:Disconnect() end
 		self:Stop()
 		for _, track in tracks do
 			track:Destroy()
 		end
 		table.clear(tracks)
+	end
+
+	-- Standard rig fallback. Leave the authored rig to DanMotion above.
+	local root = character:FindFirstChild("HumanoidRootPart")
+	if root and root:IsA("BasePart") then
+		local filtered = 0
+		step = game:GetService("RunService").Heartbeat:Connect(function(dt)
+			local v = root.AssemblyLinearVelocity
+			local speed = math.min(Vector3.new(v.X, 0, v.Z).Magnitude, 32)
+			filtered += (speed - filtered) * (1 - math.exp(-14 * dt))
+			if current == "Walk" or current == "Run" then
+				local track = tracks[current]
+				if track and track.IsPlaying then
+					track:AdjustSpeed(math.clamp(filtered / (if current == "Run" then 20 else 17), 0, 1.45))
+				end
+			end
+		end)
+		character.Destroying:Once(function() if step then step:Disconnect() end end)
 	end
 
 	-- Default idle if available

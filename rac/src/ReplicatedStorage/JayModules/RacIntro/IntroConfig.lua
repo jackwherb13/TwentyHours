@@ -15,7 +15,7 @@ C.FrontLookAt = Vector3.new(128, 0, 46) -- look toward this point (flattened)
 C.FrontSearchRadius = 6 -- if the spot is blocked, try nearby spots up to this far
 
 -- While the START screen is up the character waits on an invisible pad high above the front of the RAC,
--- out of reach of Dan, Jay and the interns (Jay only targets Y -3..7, Dan only his floor).
+-- out of reach of Dan and Jay (Jay only targets Y -3..7, Dan only his floor).
 C.HoldHeight = 260
 C.HoldPadName = "RacIntroHoldPad"
 
@@ -169,7 +169,7 @@ C.Sounds = {
 -- Keeps all 11 existing locations and adds 4 real-map shots (Second Floor Corridor + 3 Basement rooms)
 -- so every monster bio card follows a shot of the real room where that monster lives:
 --   Front Desk -> RAC Gym -> [JAY] -> RAC Gym Hallway -> RAC Gym Court ->
---   Second Floor Corridor -> [DAN] -> Multi-Use Room -> [THE INTERNS] ->
+--   Second Floor Corridor -> [DAN] -> Multi-Use Room ->
 --   Linn Gym -> Mens VB Locker Room -> Womens VB Locker Room ->
 --   Athletic Training Room -> [KYLE] -> Athletic Recovery Corridor -> West Stair Hall ->
 --   Basement Dead-End Corridor -> [THE HALLWAY GUY] ->
@@ -234,7 +234,6 @@ C.Tour = {
 			from = Vector3.new(143, 5, 57.5), fromLook = Vector3.new(143, 3.5, 76),
 			to = Vector3.new(143, 5, 60), toLook = Vector3.new(143, 3.5, 76),
 		},
-		-- -> Bio Card: THE INTERNS
 		{
 			name = "Linn Gym", caption = "LINN GYM  -  COURT A",
 			from = Vector3.new(88, 12, -45), fromLook = Vector3.new(34, 3, -62),

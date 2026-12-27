@@ -1,17 +1,22 @@
-if workspace:WaitForChild("Dan",60):FindFirstChild("DanAuthoredRig") then return end
+-- DanAI owns both authored and stock rigs through AnimUtil. Do not run two animation controllers.
+local group = game:GetService("ServerScriptService"):FindFirstChild("20HoursDan")
+local driver = group and group:FindFirstChild("DanAI")
+if driver and driver:IsA("Script") and driver.Enabled then return end
+local existing = workspace:WaitForChild("Dan",60)
+if not existing or existing:FindFirstChild("DanAuthoredRig") then return end
 --[[
 	Script: DanAnimator
 	Place in: ServerScriptService.20HoursDan.DanAnimator
 
-	NEW script. Do not replace DanAI, InternSystem, Config, or anything else.
+	NEW script. Standalone fallback when DanAI is absent.
 
 	Drives Workspace.Dan (or Config.Workspace.DanModel, read-only) from:
 	  - attribute DanPose == "OutstretchedHands"  (Action, holds, does not walk)
-	  - else moving and WalkSpeed > 16           -> ChaseRun
-	  - else moving and WalkSpeed <= 16          -> PatrolWalk
+	  - else moving and WalkSpeed > 19           -> ChaseRun
+	  - else moving and WalkSpeed <= 19          -> PatrolWalk
 	  - else still                               -> Idle
 
-	Existing DanAI already sets WalkSpeed to 14 (patrol) and 20 (chase), so
+	Existing DanAI already sets WalkSpeed to 17 (patrol) and 23 (chase), so
 	those clips follow it with no edits to DanAI.
 
 	Also listens to the bindables DanAI already uses:
@@ -27,7 +32,7 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("JayModules")
 local DanAnimations = require(Shared:WaitForChild("DanAnimations"))
 
-local RUN_ABOVE = 16
+local RUN_ABOVE = 19
 local STILL_TIME = 0.6 -- (was 0.3) no Idle flicker on brief pauses
 local MOVE_DIR = 0.05
 local MOVE_SPEED = 1.25
