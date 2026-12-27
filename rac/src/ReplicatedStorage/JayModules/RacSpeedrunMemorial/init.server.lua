@@ -9,6 +9,7 @@
 -- Measured offline (sim rebuilt2): floor collision top Y 12.27 (floor collider Y 11.87..12.27), ceiling underside
 -- Y 20.79. Urinal dividers along the south wall reach Z 3.74. East wall inner face X 48.51.
 --
+-- v12 (Gabe Dec 26 7:30 PM ET): time changed to 2:36:00.
 -- v4 (Gabe 7:15 PM): record renamed to LUKE METCALF / 2:45:31 (plaque, banner, splits FINAL line).
 -- The four toilet stalls along the north wall (RAC_Tour.stall_walls24..27 + toilet24..27, base map geometry that is
 -- not in the Rojo source) are removed at runtime, only inside this room. No _Collision part belongs to them.
@@ -149,7 +150,7 @@ local function build()
 	label(plaque, Enum.NormalId.Left, {
 		{ text = "FASTEST TIME USING GLITCHES EVER", weight = 1.0 },
 		{ text = "LUKE METCALF", color = GOLD, font = Enum.Font.Garamond, weight = 1.2 },
-		{ text = "2:45:31", color = GOLD, font = Enum.Font.GothamBold, weight = 1.5 },
+		{ text = "2:36:00", color = GOLD, font = Enum.Font.GothamBold, weight = 1.5 },
 	})
 
 	-- gold trophy on top
@@ -189,7 +190,7 @@ local function build()
 	label(banner, Enum.NormalId.Left, {
 		{ text = "WORLD RECORD", color = GOLD, weight = 1.2 },
 		{ text = "GLITCHED%", weight = 1.0 },
-		{ text = "LUKE METCALF  -  2:45:31", weight = 0.8 },
+		{ text = "LUKE METCALF  -  2:36:00", weight = 0.8 },
 	})
 
 	-- splits board on the east wall, north of the banner, facing west
@@ -201,7 +202,7 @@ local function build()
 		{ text = "START", weight = 0.8 },
 		{ text = "JOE WIRTH ROOM", weight = 0.8 },
 		{ text = "THE GAP IN THE WALL", weight = 0.8 },
-		{ text = "FINAL  2:45:31", color = GOLD, font = Enum.Font.GothamBold, weight = 1.1 },
+		{ text = "FINAL  2:36:00", color = GOLD, font = Enum.Font.GothamBold, weight = 1.1 },
 	})
 	-------------------------------------------------------------------- empty gold frames on the north wall
 	buildFrames()
@@ -567,7 +568,7 @@ task.spawn(function()
 			parts += 1
 		end
 	end
-	log("placed|room=%s|pos=%.2f,%.2f,%.2f|yaw=%d|parts=%d|enclosed=%s|missingFloorOrCeiling=%d|record=LUKE METCALF 2:45:31|entrance gap kept X %.2f..%.2f Z %.2f..%.2f|walls added 0|west strip placement removed",
+	log("placed|room=%s|pos=%.2f,%.2f,%.2f|yaw=%d|parts=%d|enclosed=%s|missingFloorOrCeiling=%d|record=LUKE METCALF 2:36:00|entrance gap kept X %.2f..%.2f Z %.2f..%.2f|walls added 0|west strip placement removed",
 		ROOM, PED_X, FLOOR_Y, CZ, YAW, parts, enclosed, missing, GAP.x0, GAP.x1, GAP.z0, GAP.z1)
 	local cy0 = FLOOR_Y + 4.20 - 1.75
 	for _, sp in ipairs({ { "Conrad", "ConradCanvas", 38.60, "JAMES CONRAD / 2021 WORLD CHAMPION" }, { "Buhr", "BuhrCanvas", 44.60, "GANNON BUHR / 2025 WORLD CHAMPION" } }) do
