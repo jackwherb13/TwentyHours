@@ -1,0 +1,10 @@
+<roblox version="4">
+  <Item class="MaterialVariant" referent="RBX_RacPaintedCinderblock">
+    <Properties>
+      <string name="Name">RacPaintedCinderblock</string>
+      <token name="BaseMaterial">848</token>
+      <token name="MaterialPattern">0</token>
+      <float name="StudsPerTile">6</float>
+    </Properties>
+  </Item>
+</roblox>

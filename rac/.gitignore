@@ -1,0 +1,6 @@
+*.bak*
+*.log
+*.rbxl
+*.rbxlx
+backups/
+*.rb38-*
